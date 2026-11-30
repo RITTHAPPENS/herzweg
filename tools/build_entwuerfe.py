@@ -855,7 +855,7 @@ def startseite():
   </div>
 </section>
 
-<section class="section services" id="leistungen" style="padding-top:0">
+<section class="section services" id="leistungen">
   <div class="wrap">
     <div class="svc-layout rise">
       <div class="svc-intro"><h2>Was Ihre Betreuungskraft übernimmt</h2><p class="lead">Sie lebt mit im Haushalt und ist da, bei den kleinen Handgriffen genauso wie in schwierigen Momenten.</p></div>
