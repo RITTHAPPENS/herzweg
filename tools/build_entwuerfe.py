@@ -787,8 +787,12 @@ F_CSS = A_CSS + """
 .sit-card .txt { flex: 1; padding: 1.5rem 1.6rem 1.75rem; }
 .sit-card h3 { margin-bottom: .35rem; }
 .sit-card p { color: var(--ink-soft); font-size: 1.02rem; }
-.services { background: #fff; }
-.svc-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); }
+/* Einheitlicher Rhythmus: jede Sektion hat oben und unten den vollen Abstand. */
+.services { background: transparent; }
+#kosten { padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.area-box { padding-top: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.short-band { padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.svc-layout { background: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); }
 .svc-layout > div { padding: clamp(1.75rem, 3vw, 2.5rem); }
 .svc-layout > div + div { border-left: 1px solid var(--line); }
 .svc-layout h3 { margin-bottom: 1.1rem; }
@@ -902,7 +906,7 @@ def startseite():
   </div>
 </section>
 
-<section class="section" id="betreuungskraefte" style="padding-top:0">
+<section class="section" id="betreuungskraefte">
   <div class="wrap qa-grid">
     <div class="photo rise">{img("team-duo", "Alexandra und Elena Fanderl am Stehtisch mit Herzweg24-Tassen", 1800, 1301)}</div>
     <div class="rise"><h2>Was Familien uns zuerst fragen</h2><dl class="qa">{qa}</dl></div>
