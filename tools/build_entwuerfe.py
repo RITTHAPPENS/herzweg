@@ -768,6 +768,190 @@ def entwurf_c():
 """
     return page(C_CSS, "v-c", main)
 
+
+# ---------------------------------------------------------------- Startseite (finale Version)
+# Zusammengeführt nach Kundenwunsch (28.11.2026): Grundgerüst und Stil aus A,
+# Situationen aus B, Leistungen und Kurzzeitpflege aus C, plus Alltagsbegleitung und Infoband.
+INFO = "Platz für aktuelle Infos, zum Beispiel Urlaubszeiten oder freie Plätze in der Kurzzeitpflege."
+ALLTAGSBEGLEITUNG = ["Gesellschaft, Gespräche und Spaziergänge", "Begleitung zu Arztterminen und Einkäufen", "Hilfe im Haushalt", "Entlastung für pflegende Angehörige"]
+
+F_CSS = A_CSS + """
+.infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
+.infobar .wrap { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.6rem; padding-block: .45rem; text-align: center; }
+.infobar .ph { font-size: 1.15rem; flex-shrink: 0; }
+.center-head { text-align: center; max-width: 44rem; margin-inline: auto; }
+.center-head .lead { margin: 1rem auto 0; }
+.sit-cards { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.sit-card { border-radius: var(--radius); overflow: hidden; background: var(--cream); display: flex; flex-direction: column; height: 100%; }
+.sit-card .photo { border-radius: 0; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.sit-card .txt { flex: 1; padding: 1.5rem 1.6rem 1.75rem; }
+.sit-card h3 { margin-bottom: .35rem; }
+.sit-card p { color: var(--ink-soft); font-size: 1.02rem; }
+.services { background: #fff; }
+.svc-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); }
+.svc-layout > div { padding: clamp(1.75rem, 3vw, 2.5rem); }
+.svc-layout > div + div { border-left: 1px solid var(--line); }
+.svc-layout h3 { margin-bottom: 1.1rem; }
+.svc-intro .lead { margin-top: 1rem; font-size: 1.1rem; }
+.short-band { padding-inline: clamp(0rem, 2vw, 1.25rem); }
+.short-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: var(--red); color: #fff; border-radius: var(--radius); overflow: hidden; max-width: 1400px; margin-inline: auto; }
+.short-grid .photo { border-radius: 0; min-height: 480px; }
+.short-copy { position: relative; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5rem); align-self: center; }
+.short-copy h2 { color: #fff; max-width: 14ch; }
+.short-copy p { color: rgb(255 255 255 / .92); margin: 1rem 0 1.5rem; max-width: 44ch; }
+.short-copy .check-list { margin-bottom: 2rem; }
+.short-copy .check-list .ph { color: #fff; }
+.short-logo { position: absolute; top: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem); width: clamp(96px, 9vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px -12px rgb(36 31 30 / .45); }
+.short-logo img { width: 100%; height: 100%; }
+.everyday { background: var(--cream); }
+.everyday-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.everyday-grid .lead { margin-top: 1rem; }
+.everyday-box { background: #fff; border-radius: var(--radius); padding: clamp(1.75rem, 3vw, 2.5rem); box-shadow: 0 10px 30px -22px rgb(122 53 54 / .45); }
+.everyday-box h3 { margin-bottom: 1.1rem; }
+.everyday-box .kasse { display: flex; gap: .75rem; align-items: flex-start; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 1rem; }
+.everyday-box .kasse .ph { color: var(--red); font-size: 1.5rem; flex-shrink: 0; }
+.everyday-box .kasse strong { color: var(--ink); }
+.everyday .hero-actions { margin-top: 2rem; }
+@media (max-width: 960px) {
+  .sit-cards, .svc-layout, .short-grid, .everyday-grid { grid-template-columns: 1fr; }
+  .svc-layout > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .short-band { padding-inline: 0; }
+  .short-grid { border-radius: 0; }
+  .short-grid .photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .short-logo { position: static; display: block; width: 92px; margin-bottom: 1.5rem; }
+  .infobar { font-size: .92rem; }
+}
+"""
+
+def startseite():
+    facts = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{s}</span></li>'
+                    for (t, s), ic in zip(FACTS, ["ph-hand-heart", "ph-house", "ph-calendar-check"]))
+    pics = [("rollator-betreuerin", "Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer"),
+            ("fotoalbum", "Ältere Dame blättert in einem Fotoalbum"),
+            ("beratung-tisch", "Tochter und Mutter am Küchentisch")]
+    sit = "".join(f'<article class="sit-card r"><div class="photo">{img(p, a, 1800, 1350)}</div><div class="txt"><h3>{t}</h3><p>{d}</p></div></article>'
+                  for (t, d), (p, a) in zip(SITUATIONS, pics))
+    steps = "".join(f'<li class="r"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
+    qa = "".join(f'<div><dt>{q}</dt><dd>{a}</dd></div>' for q, a in QUESTIONS)
+    main = f"""
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rise">{H1}</h1>
+      <p class="lead rise">{SUB}</p>
+      <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
+    </div>
+    <div class="hero-media rise">{img("beratung-tisch", "Tochter und Mutter besprechen Unterlagen am Küchentisch", 1800, 1200, eager=True)}</div>
+  </div>
+</section>
+<section class="facts" aria-label="Das Wichtigste auf einen Blick"><div class="wrap"><ul data-group>{facts}</ul></div></section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center-head rise"><h2>Wenn es zuhause allein nicht mehr geht</h2><p class="lead">Eine 24-Stunden-Betreuung hilft, damit Ihre Angehörigen in ihrem Zuhause bleiben können.</p></div>
+    <div class="sit-cards" data-group>{sit}</div>
+  </div>
+</section>
+
+<section class="section services" id="leistungen" style="padding-top:0">
+  <div class="wrap">
+    <div class="svc-layout rise">
+      <div class="svc-intro"><h2>Was Ihre Betreuungskraft übernimmt</h2><p class="lead">Sie lebt mit im Haushalt und ist da, bei den kleinen Handgriffen genauso wie in schwierigen Momenten.</p></div>
+      <div><h3>Im Alltag</h3>{checks(ALLTAG)}</div>
+      <div><h3>In der Betreuung</h3>{checks(BETREUUNG)}</div>
+    </div>
+    <p class="svc-note">Medizinische Behandlungspflege wie Spritzen oder Wundversorgung übernimmt weiterhin Ihr ambulanter Pflegedienst.</p>
+  </div>
+</section>
+
+<section class="short-band" id="kurzzeitpflege">
+  <div class="short-grid rise">
+    <div class="photo">{img("sohn-vater", "Sohn hilft seinem Vater mit dem Rollator", 1800, 1350)}</div>
+    <div class="short-copy">
+      <span class="short-logo"><img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Logo Betreuungsdienst Herzweg24" loading="lazy"></span>
+      <h2>Kurzzeitbetreuung zuhause</h2>
+      <p>Nicht jede Situation ist auf Dauer. Eine Betreuungskraft unterstützt auch für einen begrenzten Zeitraum, zum Beispiel für acht Wochen.</p>
+      {checks(["Nach einer OP oder Krankheit", "Als Auszeit für pflegende Angehörige", "Bis ein Heimplatz frei wird"])}
+      {btn_form("btn-light")}
+    </div>
+  </div>
+</section>
+
+<section class="section everyday" id="alltagsbegleitung">
+  <div class="wrap everyday-grid">
+    <div class="rise">
+      <h2>Alltagsbegleitung mit Kassenzulassung</h2>
+      <p class="lead">Nicht jeder braucht gleich eine Betreuung rund um die Uhr. Unsere Alltagsbegleiter kommen stundenweise zu Ihren Angehörigen nach Hause.</p>
+      <div class="hero-actions">{btn_call()}</div>
+    </div>
+    <div class="everyday-box rise">
+      <h3>Dabei unterstützen wir</h3>
+      {checks(ALLTAGSBEGLEITUNG)}
+      <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="steps-head rise"><h2>So einfach geht’s</h2><p class="lead">Vom ersten Anruf bis zur Anreise begleiten wir Sie persönlich.</p></div>
+    <ol class="steps" data-group>{steps}</ol>
+    <div class="steps-cta">{btn_call()}</div>
+  </div>
+</section>
+
+<section class="section" id="betreuungskraefte" style="padding-top:0">
+  <div class="wrap qa-grid">
+    <div class="photo rise">{img("team-duo", "Alexandra und Elena Fanderl am Stehtisch mit Herzweg24-Tassen", 1800, 1301)}</div>
+    <div class="rise"><h2>Was Familien uns zuerst fragen</h2><dl class="qa">{qa}</dl></div>
+  </div>
+</section>
+
+<section class="section team" id="ueber-uns">
+  <div class="wrap team-grid">
+    <div class="rise">
+      <h2>Wir sind Herzweg24</h2>
+      <p class="lead">Ein Familienbetrieb, entstanden aus eigener Erfahrung.</p>
+      <p>Als in unserer Familie Pflege nötig wurde, haben wir erlebt, wie viele Fragen offen bleiben und wie schwer gute Hilfe zu finden ist. Deshalb haben wir Herzweg24 gegründet.</p>
+      <p>Alexandra bringt über acht Jahre Erfahrung aus der Pflege mit, Elena ist Sozialpädagogin. Gemeinsam mit Ralf sind wir Ihre festen Ansprechpartner, auch über die Bürozeiten hinaus.</p>
+    </div>
+    <figure class="team-photo rise"><div class="photo">{img("team-gruppe", "Alexandra, Ralf und Elena Fanderl vor dem Herzweg24-Logo", 1800, 1301)}</div><figcaption>Alexandra, Ralf und Elena Fanderl</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="kosten">
+  <div class="wrap costs-grid">
+    <div class="rise">
+      <h2>Was kostet <span class="nowrap">24-Stunden-Pflege</span>?</h2>
+      <p class="lead">Jede Situation ist anders, deshalb gibt es keinen Pauschalpreis. Nach dem Beratungsgespräch erhalten Sie ein klares Angebot.</p>
+      <p class="hint"><strong>Gut zu wissen:</strong> Ab Pflegegrad 2 zahlt die Pflegekasse Pflegegeld. Viele Familien nutzen es, um einen Teil der Betreuung zu finanzieren.</p>
+    </div>
+    <div class="factors rise"><h3>Der Preis hängt vor allem ab von</h3>{checks(["dem Pflegeaufwand", "den Deutschkenntnissen der Betreuungskraft", "Einsätzen in der Nacht", "einem Führerschein", "der Betreuung von zwei Personen"])}<a href="#kosten">Mehr zu Kosten und Zuschüssen</a></div>
+  </div>
+</section>
+
+<section class="section area">
+  <div class="wrap area-box rise">
+    <div><h2>Für Familien in der ganzen Oberpfalz</h2><p class="lead">Zum Beratungsgespräch kommen wir im Umkreis von etwa 50 km um Amberg zu Ihnen. Betreuungskräfte vermitteln wir in ganz Deutschland.</p></div>
+    <p class="places"><strong>Unter anderem in:</strong> {PLACES}.</p>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rise"><h2>Häufige Fragen zur <span class="nowrap">24-Stunden-Pflege</span></h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.</p></div>
+    <div class="rise">{faq_block()}</div>
+  </div>
+</section>
+
+<section class="section contact" id="kontakt"><div class="wrap">{contact_block(dark=True)}</div></section>
+"""
+    info = f'<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></div></div>\n'
+    html = HEAD.format(css=F_CSS, body="v-a v-final") + info + HEADER + main + FOOTER
+    html = html.replace('<a href="#betreuungskraefte"><span>Betreuungskräfte</span>', '<a href="#kurzzeitpflege"><span>Kurzzeitpflege</span>')
+    html = html.replace('<li><a href="#betreuungskraefte">Betreuungskräfte</a></li>', '<li><a href="#kurzzeitpflege">Kurzzeitpflege</a></li><li><a href="#alltagsbegleitung">Alltagsbegleitung</a></li>')
+    return html
+
 INDEX = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herzweg24 Startseite: Entwürfe</title><meta name="robots" content="noindex">
@@ -784,9 +968,10 @@ a.card span { color: var(--ink-soft); font-size: 1rem; }
 a.card:hover { border-color: var(--red); }
 </style></head>
 <body><div class="wrap">
-<h1>Herzweg24: Startseite in drei Entwürfen</h1>
-<p>Gleiche Inhalte, drei unterschiedliche Gestaltungen. Fotos sind Platzhalter aus Magnific, die Teamfotos folgen.</p>
+<h1>Herzweg24: Startseite</h1>
+<p>Die zusammengeführte Startseite mit euren Änderungswünschen. Darunter zum Vergleich die drei ursprünglichen Entwürfe.</p>
 <ul>
+<li><a class="card" href="startseite.html" style="border-color:var(--red)"><strong>Startseite (aktuelle Version)</strong><span>Zusammengeführt aus A, B und C, mit Kurzzeitpflege, Alltagsbegleitung und Infoband.</span></a></li>
 <li><a class="card" href="entwurf-a.html"><strong>Entwurf A: Geteilter Hero</strong><span>Text links auf Creme, großes Foto rechts, ruhig und warm. Schrift Figtree.</span></a></li>
 <li><a class="card" href="entwurf-b.html"><strong>Entwurf B: Foto mit Karte</strong><span>Großes Foto mit weißer Textkarte, weiche Formen, Ablauf auf roter Fläche. Schrift Lexend.</span></a></li>
 <li><a class="card" href="entwurf-c.html"><strong>Entwurf C: Klar und kantig</strong><span>Große Überschrift, Fotomosaik, feine Linien, eckige Formen. Schrift Albert Sans.</span></a></li>
@@ -797,5 +982,6 @@ if __name__ == "__main__":
     (ROOT / "entwurf-a.html").write_text(entwurf_a(), encoding="utf-8")
     (ROOT / "entwurf-b.html").write_text(entwurf_b(), encoding="utf-8")
     (ROOT / "entwurf-c.html").write_text(entwurf_c(), encoding="utf-8")
+    (ROOT / "startseite.html").write_text(startseite(), encoding="utf-8")
     (ROOT / "index.html").write_text(INDEX, encoding="utf-8")
     print("ok")
