@@ -823,6 +823,8 @@ F_CSS = A_CSS + """
 }
 """
 
+H1_OPF = '24-Stunden-Pflege zuhause in der <span class="accent">ganzen Oberpfalz</span>'
+
 def startseite():
     facts = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{s}</span></li>'
                     for (t, s), ic in zip(FACTS, ["ph-hand-heart", "ph-house", "ph-calendar-check"]))
@@ -837,7 +839,7 @@ def startseite():
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1 class="rise">{H1}</h1>
+      <h1 class="rise">{H1_OPF}</h1>
       <p class="lead rise">{SUB}</p>
       <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
     </div>
@@ -950,6 +952,8 @@ def startseite():
     html = HEAD.format(css=F_CSS, body="v-a v-final") + info + HEADER + main + FOOTER
     html = html.replace('<a href="#betreuungskraefte"><span>Betreuungskräfte</span>', '<a href="#kurzzeitpflege"><span>Kurzzeitpflege</span>')
     html = html.replace('<li><a href="#betreuungskraefte">Betreuungskräfte</a></li>', '<li><a href="#kurzzeitpflege">Kurzzeitpflege</a></li><li><a href="#alltagsbegleitung">Alltagsbegleitung</a></li>')
+    html = html.replace("<title>24 Stunden Pflege Amberg &amp; Oberpfalz | Herzweg24</title>", "<title>24 Stunden Pflege Oberpfalz | Herzweg24</title>")
+    html = html.replace("Persönliche Beratung vor Ort im Raum Amberg.", "Persönliche Beratung vor Ort in der Oberpfalz.")
     return html
 
 INDEX = """<!doctype html>
