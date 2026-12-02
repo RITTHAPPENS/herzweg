@@ -843,7 +843,7 @@ def startseite():
                     for (t, s), ic in zip(FACTS, ["ph-hand-heart", "ph-house", "ph-calendar-check"]))
     pics = [("rollator-betreuerin", "Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer"),
             ("fotoalbum", "Ältere Dame blättert in einem Fotoalbum"),
-            ("beratung-tisch", "Tochter und Mutter am Küchentisch")]
+            ("kraft-ehepaar", "Ältere Frau tröstet ihren erschöpften Mann auf dem Sofa")]
     sit = "".join(f'<article class="sit-card r"><div class="photo">{img(p, a, 1800, 1350)}</div><div class="txt"><h3>{t}</h3><p>{d}</p></div></article>'
                   for (t, d), (p, a) in zip(SITUATIONS, pics))
     steps = "".join(f'<li class="r"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
