@@ -773,7 +773,8 @@ def entwurf_c():
 # Zusammengeführt nach Kundenwunsch (28.11.2026): Grundgerüst und Stil aus A,
 # Situationen aus B, Leistungen und Kurzzeitpflege aus C, plus Alltagsbegleitung und Infoband.
 INFO = "Platz für aktuelle Infos, zum Beispiel Urlaubszeiten oder freie Plätze in der Kurzzeitpflege."
-ALLTAGSBEGLEITUNG = ["Gesellschaft, Gespräche und Spaziergänge", "Begleitung zu Arztterminen und Einkäufen", "Hilfe im Haushalt", "Entlastung für pflegende Angehörige"]
+ALLTAG_REGIONEN = ["Stadt Amberg", "Landkreis Amberg-Sulzbach", "Stadt Weiden", "Landkreis Neustadt a. d. Waldnaab", "Landkreis Schwandorf"]
+ALLTAGSBEGLEITUNG = ["Gesellschaft, Gespräche und Spaziergänge", "Begleitung zu Arztterminen und Einkäufen", "Entlastung für pflegende Angehörige"]
 
 F_CSS = A_CSS + """
 .infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
@@ -808,7 +809,14 @@ F_CSS = A_CSS + """
 .short-logo { position: absolute; top: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem); width: clamp(96px, 9vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px -12px rgb(36 31 30 / .45); }
 .short-logo img { width: 100%; height: 100%; }
 .everyday { background: var(--cream); }
-.everyday-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.everyday-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.everyday-copy .everyday-box { margin-top: 2rem; }
+.everyday-media .photo { aspect-ratio: 4 / 3; }
+.everyday-area { margin-top: 1.5rem; }
+.everyday-area-title { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); margin-bottom: .85rem; }
+.everyday-area-title .ph { color: var(--red); font-size: 1.35rem; }
+.everyday-area ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+.everyday-area li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-size: .95rem; color: var(--ink); }
 .everyday-grid .lead { margin-top: 1rem; }
 .everyday-box { background: #fff; border-radius: var(--radius); padding: clamp(1.75rem, 3vw, 2.5rem); box-shadow: 0 10px 30px -22px rgb(122 53 54 / .45); }
 .everyday-box h3 { margin-bottom: 1.1rem; }
@@ -818,6 +826,7 @@ F_CSS = A_CSS + """
 .everyday .hero-actions { margin-top: 2rem; }
 @media (max-width: 960px) {
   .sit-cards, .svc-layout, .short-grid, .everyday-grid { grid-template-columns: 1fr; }
+  .everyday-media { order: -1; }
   .svc-layout > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .short-band { padding-inline: 0; }
   .short-grid { border-radius: 0; }
@@ -885,15 +894,22 @@ def startseite():
 
 <section class="section everyday" id="alltagsbegleitung">
   <div class="wrap everyday-grid">
-    <div class="rise">
+    <div class="everyday-copy rise">
       <h2>Alltagsbegleitung mit Kassenzulassung</h2>
       <p class="lead">Nicht jeder braucht gleich eine Betreuung rund um die Uhr. Unsere Alltagsbegleiter kommen stundenweise zu Ihren Angehörigen nach Hause.</p>
+      <div class="everyday-box">
+        <h3>Dabei unterstützen wir</h3>
+        {checks(ALLTAGSBEGLEITUNG)}
+        <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
+      </div>
       <div class="hero-actions">{btn_call()}</div>
     </div>
-    <div class="everyday-box rise">
-      <h3>Dabei unterstützen wir</h3>
-      {checks(ALLTAGSBEGLEITUNG)}
-      <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
+    <div class="everyday-media rise">
+      <div class="photo">{img("einkauf-begleitung", "Alltagsbegleiterin hilft einer Seniorin beim Einkaufen", 1800, 1350)}</div>
+      <div class="everyday-area">
+        <p class="everyday-area-title"><i class="ph ph-map-pin" aria-hidden="true"></i>Alltagsbegleitung bieten wir an in</p>
+        <ul>{"".join(f"<li>{r}</li>" for r in ALLTAG_REGIONEN)}</ul>
+      </div>
     </div>
   </div>
 </section>
@@ -954,7 +970,7 @@ def startseite():
 """
     info = f'<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></div></div>\n'
     html = HEAD.format(css=F_CSS, body="v-a v-final") + info + HEADER + main + FOOTER
-    html = html.replace('<a href="#betreuungskraefte"><span>Betreuungskräfte</span>', '<a href="#kurzzeitpflege"><span>Kurzzeitpflege</span>')
+    html = html.replace('<a href="#betreuungskraefte"><span>Betreuungskräfte</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>', '<a href="#kurzzeitpflege"><span>Kurzzeitpflege</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#alltagsbegleitung"><span>Alltagsbegleitung</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>')
     html = html.replace('<li><a href="#betreuungskraefte">Betreuungskräfte</a></li>', '<li><a href="#kurzzeitpflege">Kurzzeitpflege</a></li><li><a href="#alltagsbegleitung">Alltagsbegleitung</a></li>')
     html = html.replace("<title>24 Stunden Pflege Amberg &amp; Oberpfalz | Herzweg24</title>", "<title>24 Stunden Pflege Oberpfalz | Herzweg24</title>")
     html = html.replace("Persönliche Beratung vor Ort im Raum Amberg.", "Persönliche Beratung vor Ort in der Oberpfalz.")

@@ -146,7 +146,14 @@
 .short-logo { position: absolute; top: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem); width: clamp(96px, 9vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px -12px rgb(36 31 30 / .45); }
 .short-logo img { width: 100%; height: 100%; }
 .everyday { background: var(--cream); }
-.everyday-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.everyday-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.everyday-copy .everyday-box { margin-top: 2rem; }
+.everyday-media .photo { aspect-ratio: 4 / 3; }
+.everyday-area { margin-top: 1.5rem; }
+.everyday-area-title { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); margin-bottom: .85rem; }
+.everyday-area-title .ph { color: var(--red); font-size: 1.35rem; }
+.everyday-area ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+.everyday-area li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-size: .95rem; color: var(--ink); }
 .everyday-grid .lead { margin-top: 1rem; }
 .everyday-box { background: #fff; border-radius: var(--radius); padding: clamp(1.75rem, 3vw, 2.5rem); box-shadow: 0 10px 30px -22px rgb(122 53 54 / .45); }
 .everyday-box h3 { margin-bottom: 1.1rem; }
@@ -156,6 +163,7 @@
 .everyday .hero-actions { margin-top: 2rem; }
 @media (max-width: 960px) {
   .sit-cards, .svc-layout, .short-grid, .everyday-grid { grid-template-columns: 1fr; }
+  .everyday-media { order: -1; }
   .svc-layout > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .short-band { padding-inline: 0; }
   .short-grid { border-radius: 0; }
@@ -174,7 +182,7 @@
   <img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Betreuungsdienst Herzweg24">
 </a>
     <nav class="main-nav" id="nav" aria-label="Hauptnavigation">
-      <a href="#leistungen"><span>Leistungen</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kosten"><span>Kosten</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kurzzeitpflege"><span>Kurzzeitpflege</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#ueber-uns"><span>Über uns</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>
+      <a href="#leistungen"><span>Leistungen</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kosten"><span>Kosten</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kurzzeitpflege"><span>Kurzzeitpflege</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#alltagsbegleitung"><span>Alltagsbegleitung</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#ueber-uns"><span>Über uns</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>
       <div class="nav-extra">
         <a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>09628 7409897</a>
         <a class="btn btn-ghost" href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Per WhatsApp schreiben</a>
@@ -233,15 +241,22 @@
 
 <section class="section everyday" id="alltagsbegleitung">
   <div class="wrap everyday-grid">
-    <div class="rise">
+    <div class="everyday-copy rise">
       <h2>Alltagsbegleitung mit Kassenzulassung</h2>
       <p class="lead">Nicht jeder braucht gleich eine Betreuung rund um die Uhr. Unsere Alltagsbegleiter kommen stundenweise zu Ihren Angehörigen nach Hause.</p>
+      <div class="everyday-box">
+        <h3>Dabei unterstützen wir</h3>
+        <ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Gesellschaft, Gespräche und Spaziergänge</li><li><i class="ph ph-check" aria-hidden="true"></i>Begleitung zu Arztterminen und Einkäufen</li><li><i class="ph ph-check" aria-hidden="true"></i>Entlastung für pflegende Angehörige</li></ul>
+        <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
+      </div>
       <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a></div>
     </div>
-    <div class="everyday-box rise">
-      <h3>Dabei unterstützen wir</h3>
-      <ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Gesellschaft, Gespräche und Spaziergänge</li><li><i class="ph ph-check" aria-hidden="true"></i>Begleitung zu Arztterminen und Einkäufen</li><li><i class="ph ph-check" aria-hidden="true"></i>Hilfe im Haushalt</li><li><i class="ph ph-check" aria-hidden="true"></i>Entlastung für pflegende Angehörige</li></ul>
-      <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
+    <div class="everyday-media rise">
+      <div class="photo"><img src="assets/img/einkauf-begleitung.jpg" width="1800" height="1350" alt="Alltagsbegleiterin hilft einer Seniorin beim Einkaufen" loading="lazy" class=""></div>
+      <div class="everyday-area">
+        <p class="everyday-area-title"><i class="ph ph-map-pin" aria-hidden="true"></i>Alltagsbegleitung bieten wir an in</p>
+        <ul><li>Stadt Amberg</li><li>Landkreis Amberg-Sulzbach</li><li>Stadt Weiden</li><li>Landkreis Neustadt a. d. Waldnaab</li><li>Landkreis Schwandorf</li></ul>
+      </div>
     </div>
   </div>
 </section>
