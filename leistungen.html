@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leistungen: 24-Stunden-Betreuung, Kurzzeitbetreuung, Alltagsbegleitung | Herzweg24</title>
+<meta name="description" content="24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung mit Kassenzulassung in der Oberpfalz. Persönlich begleitet von Herzweg24 aus Ammerthal.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-herzweg24.png">
+<link rel="stylesheet" href="assets/icons/icons.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root { --font: "Figtree", system-ui, sans-serif; --bg: #fdfbf8; }
+.hero { background: var(--cream); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(720px, calc(100dvh - 5.5rem)); }
+.hero-copy { align-self: center; padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem) max(1.25rem, calc((100vw - 1200px) / 2)); }
+.hero-copy h1 { max-width: 17ch; font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem); }
+.hero-copy .lead { margin-top: 1.4rem; max-width: 40ch; color: #4f4744; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+.hero-media { position: relative; }
+.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border-bottom-left-radius: 48px; }
+.facts { background: var(--cream); padding-block: clamp(2.5rem, 4vw, 3.5rem) clamp(3rem, 5vw, 4.5rem); }
+.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.facts li { background: #fff; border-radius: var(--radius); padding: 1.4rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; box-shadow: 0 10px 30px -22px rgb(122 53 54 / .45); }
+.facts .ph { grid-row: span 2; font-size: 1.8rem; color: var(--red); }
+.facts strong { font-weight: 600; font-size: 1.1rem; }
+.facts span { color: var(--ink-soft); font-size: 1rem; }
+.sit-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.sit-photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 1rem; }
+.sit-photos .photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.sit-photos .photo { aspect-ratio: 1; }
+.sit-list { margin-top: 2rem; display: grid; gap: 1.5rem; }
+.sit-list h3 { margin-bottom: .25rem; }
+.sit-list p { color: var(--ink-soft); }
+.services { background: var(--cream); }
+.services-head { max-width: 46rem; }
+.services-head .lead { margin-top: 1rem; }
+.services-grid { margin-top: 2.75rem; display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 1.25rem; align-items: stretch; }
+.svc { background: #fff; border-radius: var(--radius); padding: 1.9rem; }
+.svc h3 { margin-bottom: 1.1rem; }
+.svc-short { background: var(--red); color: #fff; border-radius: var(--radius); padding: 1.9rem; display: flex; flex-direction: column; }
+.svc-short h3 { color: #fff; font-size: 1.5rem; margin-bottom: .6rem; }
+.svc-short p { color: rgb(255 255 255 / .9); margin-bottom: 1.2rem; }
+.svc-short .check-list .ph { color: #fff; }
+.svc-short .btn { margin-top: auto; align-self: flex-start; }
+.svc-note { margin-top: 1.5rem; color: var(--ink-soft); font-size: 1rem; }
+.steps-head { text-align: center; max-width: 40rem; margin-inline: auto; }
+.steps-head .lead { margin: 1rem auto 0; }
+.steps { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; counter-reset: s; position: relative; }
+.steps::before { content: ""; position: absolute; top: 1.5rem; left: 16%; right: 16%; height: 2px; background: var(--line); }
+.steps li { counter-increment: s; text-align: center; position: relative; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 auto 1.2rem; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; box-shadow: 0 0 0 8px var(--bg); }
+.steps h3 { margin-bottom: .4rem; }
+.steps p { color: var(--ink-soft); max-width: 30ch; margin-inline: auto; }
+.steps-cta { text-align: center; margin-top: 3rem; }
+.qa-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.qa-grid .photo { aspect-ratio: 4 / 5; }
+.qa-grid .photo img { object-position: 58% 40%; }
+.qa { margin-top: 2rem; display: grid; gap: 1.6rem; }
+.qa dt { font-weight: 600; font-size: 1.2rem; }
+.qa dd { margin: .3rem 0 0; color: var(--ink-soft); }
+.team { background: var(--cream); }
+.team-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.team-grid p + p { margin-top: 1rem; }
+.team-grid .lead { margin: 1rem 0 1.25rem; }
+.team-photo { margin: 0; }
+.team-photo .photo { aspect-ratio: 4 / 3; }
+.team-photo .photo img { object-position: 50% 30%; }
+.team-photo figcaption { margin-top: .8rem; color: var(--ink-soft); font-size: 1rem; }
+.people figcaption { margin-top: .75rem; }
+.people strong { display: block; font-weight: 600; }
+.people span { color: var(--ink-soft); font-size: .95rem; }
+.costs-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); }
+.costs-grid .lead { margin-top: 1rem; }
+.hint { margin-top: 1.5rem; padding: 1.2rem 1.4rem; background: var(--cream); border-radius: var(--radius); color: var(--ink-soft); font-size: 1.02rem; }
+.hint strong { color: var(--ink); }
+.factors h3 { margin-bottom: 1rem; }
+.factors a { display: inline-block; margin-top: 1.3rem; font-weight: 600; }
+.area { padding-top: 0; }
+#kosten { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+.area-box { border-top: 1px solid var(--line); padding-top: clamp(3rem, 5vw, 4.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+.area-box .lead { margin-top: 1rem; }
+.area-box .places { color: var(--ink-soft); }
+.area-box .places strong { color: var(--ink); }
+.faq { background: var(--cream); }
+.faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5rem); }
+.faq-grid .lead { margin-top: 1rem; }
+.faq .faq-list details { border-color: rgb(36 31 30 / .12); }
+.contact { background: var(--red); color: #fff; }
+.contact-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.contact h2 { color: #fff; }
+.contact .lead { color: rgb(255 255 255 / .9); margin-top: 1rem; }
+.contact-phone { display: inline-block; margin-top: 1.6rem; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 700; color: #fff; text-decoration: none; letter-spacing: -.01em; }
+.contact-meta { margin-top: .5rem; color: rgb(255 255 255 / .85); font-size: 1rem; }
+.contact-meta a { color: #fff; }
+.contact-actions { display: grid; gap: .75rem; }
+.contact-actions .btn { width: 100%; }
+.contact :focus-visible { outline-color: #fff; }
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+  .hero-copy { padding: 2.5rem 1.25rem 2.5rem; }
+  .hero-media { aspect-ratio: 4 / 3; order: -1; }
+  .hero-media img { border-bottom-left-radius: 0; }
+  .facts { padding-top: 0; }
+  .facts ul { gap: .75rem; }
+  .facts li { padding: 1.1rem 1.25rem; }
+  .facts ul, .services-grid, .sit-grid, .qa-grid, .team-grid, .costs-grid, .area-box, .faq-grid, .contact-inner { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; text-align: left; }
+  .steps::before { display: none; }
+  .steps li { text-align: left; display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; }
+  .steps li::before { margin: 0; grid-row: span 2; }
+  .steps p { margin: 0; }
+  .qa-grid .photo { aspect-ratio: 4 / 3; }
+}
+
+.infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
+.infobar .wrap { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.6rem; padding-block: .45rem; text-align: center; }
+.infobar .ph { font-size: 1.15rem; flex-shrink: 0; }
+.center-head { text-align: center; max-width: 44rem; margin-inline: auto; }
+.center-head .lead { margin: 1rem auto 0; }
+.sit-cards { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.sit-card { border-radius: var(--radius); overflow: hidden; background: var(--cream); display: flex; flex-direction: column; height: 100%; }
+.sit-card .photo { border-radius: 0; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.sit-card .txt { flex: 1; padding: 1.5rem 1.6rem 1.75rem; }
+.sit-card h3 { margin-bottom: .35rem; }
+.sit-card p { color: var(--ink-soft); font-size: 1.02rem; }
+/* Einheitlicher Rhythmus: jede Sektion hat oben und unten den vollen Abstand. */
+.services { background: transparent; }
+#kosten { padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.area-box { padding-top: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.short-band { padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.svc-layout { background: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); }
+.svc-layout > div { padding: clamp(1.75rem, 3vw, 2.5rem); }
+.svc-layout > div + div { border-left: 1px solid var(--line); }
+.svc-layout h3 { margin-bottom: 1.1rem; }
+.svc-intro .lead { margin-top: 1rem; font-size: 1.1rem; }
+.short-band { padding-inline: clamp(0rem, 2vw, 1.25rem); }
+.short-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: var(--red); color: #fff; border-radius: var(--radius); overflow: hidden; max-width: 1400px; margin-inline: auto; }
+.short-grid .photo { border-radius: 0; min-height: 480px; }
+.short-copy { position: relative; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5rem); align-self: center; }
+.short-copy h2 { color: #fff; max-width: 14ch; }
+.short-copy p { color: rgb(255 255 255 / .92); margin: 1rem 0 1.5rem; max-width: 44ch; }
+.short-copy .check-list { margin-bottom: 2rem; }
+.short-copy .check-list .ph { color: #fff; }
+.short-logo { position: absolute; top: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem); width: clamp(96px, 9vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px -12px rgb(36 31 30 / .45); }
+.short-logo img { width: 100%; height: 100%; }
+.everyday { background: var(--cream); }
+.photo, .sit-card .photo { position: relative; }
+.ki-label { position: absolute; right: .75rem; bottom: .75rem; z-index: 2; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(28, 24, 22, .72); color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .01em; line-height: 1; pointer-events: none; }
+.ki-label .ph { font-size: .85rem; }
+.everyday-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.everyday-copy .everyday-box { margin-top: 2rem; }
+.everyday-media .photo { aspect-ratio: 4 / 3; }
+.everyday-area { margin-top: 1.5rem; }
+.everyday-area-title { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); margin-bottom: .85rem; }
+.everyday-area-title .ph { color: var(--red); font-size: 1.35rem; }
+.everyday-area ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+.everyday-area li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-size: .95rem; color: var(--ink); }
+.everyday-grid .lead { margin-top: 1rem; }
+.everyday-box { background: #fff; border-radius: var(--radius); padding: clamp(1.75rem, 3vw, 2.5rem); box-shadow: 0 10px 30px -22px rgb(122 53 54 / .45); }
+.everyday-box h3 { margin-bottom: 1.1rem; }
+.everyday-box .kasse { display: flex; gap: .75rem; align-items: flex-start; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 1rem; }
+.everyday-box .kasse .ph { color: var(--red); font-size: 1.5rem; flex-shrink: 0; }
+.everyday-box .kasse strong { color: var(--ink); }
+.everyday .hero-actions { margin-top: 2rem; }
+@media (max-width: 960px) {
+  .sit-cards, .svc-layout, .short-grid, .everyday-grid { grid-template-columns: 1fr; }
+  .everyday-media { order: -1; }
+  .svc-layout > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .short-band { padding-inline: 0; }
+  .short-grid { border-radius: 0; }
+  .short-grid .photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .short-logo { position: static; display: block; width: 92px; margin-bottom: 1.5rem; }
+  .infobar { font-size: .92rem; }
+}
+
+.main-nav > a[aria-current="page"] { color: var(--red-dark); }
+@media (min-width: 901px) { .main-nav > a[aria-current="page"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; } }
+.page-hero { background: var(--cream); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(4.5rem, 3rem + 5vw, 8rem); }
+.page-hero .eyebrow { display: inline-block; font-weight: 600; color: var(--red-dark); margin-bottom: 1rem; }
+.page-hero h1 { max-width: 19ch; font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.5rem); }
+.page-hero .lead { margin-top: 1.25rem; max-width: 48ch; color: #4f4744; }
+.offer-cards { list-style: none; margin: clamp(2.5rem, 4vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.offer-cards a { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: var(--radius); padding: clamp(1.5rem, 2.5vw, 2rem); text-decoration: none; color: var(--ink); box-shadow: 0 10px 30px -22px rgb(122 53 54 / .45); transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out); }
+.offer-cards .ph-ico { font-size: 2rem; color: var(--red); margin-bottom: 1rem; }
+.offer-cards h2 { font-size: 1.35rem; margin-bottom: .2rem; }
+.offer-cards .scope { font-weight: 600; color: var(--red-dark); font-size: 1rem; margin-bottom: .75rem; }
+.offer-cards p { color: var(--ink-soft); font-size: 1.02rem; }
+.offer-cards .more { margin-top: auto; padding-top: 1.25rem; display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--red-dark); }
+.offer-cards .more .ph { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .offer-cards a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(122 53 54 / .5); } .offer-cards a:hover .more .ph { transform: translateX(3px); } }
+.offer-cards a:active { transform: scale(.99); }
+.full-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.full-grid .lead { margin-top: 1rem; }
+.full-grid p + p { margin-top: 1rem; }
+.full-grid .photo { aspect-ratio: 4 / 3; }
+.full-grid .hero-actions { margin-top: 2rem; }
+.full-details { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+.full-details .svc-layout > div h3 { display: flex; align-items: center; gap: .55rem; }
+.full-details .svc-layout > div h3 .ph { color: var(--red); font-size: 1.5rem; }
+.note-row { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.note-row p { display: flex; gap: .75rem; align-items: flex-start; background: var(--cream); border-radius: var(--radius); padding: 1.2rem 1.4rem; color: var(--ink-soft); font-size: 1rem; margin: 0; }
+.note-row .ph { color: var(--red); font-size: 1.45rem; flex-shrink: 0; }
+.note-row strong { color: var(--ink); }
+.short-copy .short-steps { margin: 0 0 2rem; color: rgb(255 255 255 / .92); }
+@media (max-width: 960px) {
+  .offer-cards, .full-grid, .note-row { grid-template-columns: 1fr; }
+  .full-grid .photo { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .offer-cards a, .offer-cards .more .ph { transition: none; } }
+</style>
+</head>
+<body class="v-a v-final">
+<a class="sr-only" href="#inhalt">Zum Inhalt springen</a>
+<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>Platz für aktuelle Infos, zum Beispiel Urlaubszeiten oder freie Plätze in der Kurzzeitpflege.</span></div></div>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="startseite.html" aria-label="Betreuungsdienst Herzweg24, zur Startseite">
+  <img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Betreuungsdienst Herzweg24">
+</a>
+    <nav class="main-nav" id="nav" aria-label="Hauptnavigation">
+      <a href="leistungen.html" aria-current="page"><span>Leistungen</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="startseite.html#kosten"><span>Kosten</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="leistungen.html#kurzzeitbetreuung"><span>Kurzzeitpflege</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="leistungen.html#alltagsbegleitung"><span>Alltagsbegleitung</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="startseite.html#ueber-uns"><span>Über uns</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>
+      <div class="nav-extra">
+        <a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>09628 7409897</a>
+        <a class="btn btn-ghost" href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Per WhatsApp schreiben</a>
+        <p><i class="ph ph-clock" aria-hidden="true"></i>Mo bis Do 9 bis 18, Fr und Sa 9 bis 12 Uhr</p>
+      </div>
+    </nav>
+    <a class="header-phone" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>09628 7409897</a>
+    <a class="btn btn-primary header-cta" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><i class="ph ph-list" aria-hidden="true"></i></button>
+  </div>
+</header>
+<main id="inhalt">
+
+<section class="page-hero hero">
+  <div class="wrap">
+    <span class="eyebrow rise">Unsere Leistungen</span>
+    <h1 class="rise">Betreuung zuhause, <span class="accent">so wie Ihre Familie sie braucht</span></h1>
+    <p class="lead rise">Rund um die Uhr, für ein paar Wochen oder stundenweise. Wir finden mit Ihnen heraus, welche Unterstützung passt, und begleiten Sie persönlich.</p>
+    <ul class="offer-cards" data-group><li class="r"><a href="#24-stunden-betreuung"><i class="ph ph-clock ph-ico" aria-hidden="true"></i><h2>24-Stunden-Betreuung</h2><p class="scope">Rund um die Uhr</p><p>Eine Betreuungskraft zieht bei Ihren Angehörigen ein und unterstützt im Alltag und bei der Grundpflege.</p><span class="more">Mehr erfahren<i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li><li class="r"><a href="#kurzzeitbetreuung"><i class="ph ph-calendar-check ph-ico" aria-hidden="true"></i><h2>Kurzzeitbetreuung zuhause</h2><p class="scope">Für einen begrenzten Zeitraum</p><p>Nach einer OP, als Auszeit für pflegende Angehörige oder bis ein Heimplatz frei wird.</p><span class="more">Mehr erfahren<i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li><li class="r"><a href="#alltagsbegleitung"><i class="ph ph-hand-heart ph-ico" aria-hidden="true"></i><h2>Alltagsbegleitung</h2><p class="scope">Stundenweise, über die Pflegekasse</p><p>Gesellschaft, Begleitung und Entlastung. Abrechenbar über den Entlastungsbetrag, schon ab Pflegegrad 1.</p><span class="more">Mehr erfahren<i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li></ul>
+  </div>
+</section>
+
+<section class="section" id="24-stunden-betreuung">
+  <div class="wrap">
+    <div class="full-grid">
+      <div class="rise">
+        <h2><span class="nowrap">24-Stunden-Betreuung</span> zuhause</h2>
+        <p class="lead">Eine Betreuungskraft wohnt mit im Haushalt Ihres Angehörigen. So kann er oder sie im eigenen Zuhause bleiben, mit vertrauten Menschen und Gewohnheiten.</p>
+        <p>Die Betreuungskraft hat geregelte Pausen und Freizeit, ist aber im Haus und damit da, wenn sie gebraucht wird. Üblich ist ein Wechsel alle 2 bis 3 Monate. Jeden Wechsel begleiten wir persönlich.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a><a class="btn btn-ghost" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a></div>
+      </div>
+      <div class="photo rise"><img src="assets/img/rollator-betreuerin.jpg" width="1800" height="1350" alt="Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer" loading="lazy" class=""></div>
+    </div>
+    <div class="full-details rise">
+      <div class="svc-layout">
+        <div><h3><i class="ph ph-cooking-pot" aria-hidden="true"></i>Im Alltag</h3><ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Haushalt und Wäsche</li><li><i class="ph ph-check" aria-hidden="true"></i>Mahlzeiten zubereiten</li><li><i class="ph ph-check" aria-hidden="true"></i>Einkäufe und Besorgungen</li><li><i class="ph ph-check" aria-hidden="true"></i>Spaziergänge und Begleitung</li><li><i class="ph ph-check" aria-hidden="true"></i>Eine feste Tagesstruktur</li></ul></div>
+        <div><h3><i class="ph ph-heart" aria-hidden="true"></i>In der Betreuung</h3><ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Grundpflege, z. B. Waschen und Anziehen</li><li><i class="ph ph-check" aria-hidden="true"></i>Hilfe beim Toilettengang</li><li><i class="ph ph-check" aria-hidden="true"></i>Betreuung bei Demenz</li><li><i class="ph ph-check" aria-hidden="true"></i>Auch bei höherem Pflegegrad</li><li><i class="ph ph-check" aria-hidden="true"></i>Gesellschaft und Gespräche</li></ul></div>
+        <div><h3><i class="ph ph-house" aria-hidden="true"></i>Das brauchen Sie zuhause</h3><ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Ein eigenes Zimmer für die Betreuungskraft</li><li><i class="ph ph-check" aria-hidden="true"></i>Einen Internetzugang</li><li><i class="ph ph-check" aria-hidden="true"></i>Mitbenutzung von Bad und Küche</li></ul></div>
+      </div>
+      <div class="note-row">
+        <p><i class="ph ph-first-aid" aria-hidden="true"></i><span><strong>Keine Behandlungspflege.</strong> Spritzen oder Wundversorgung übernimmt weiterhin Ihr ambulanter Pflegedienst.</span></p>
+        <p><i class="ph ph-shield-check" aria-hidden="true"></i><span><strong>Legal und abgesichert.</strong> Unsere Betreuungskräfte arbeiten über feste Partneragenturen mit A1-Bescheinigung.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="short-band" id="kurzzeitbetreuung">
+  <div class="short-grid rise">
+    <div class="photo"><img src="assets/img/sohn-vater.jpg" width="1800" height="1350" alt="Sohn hilft seinem Vater mit dem Rollator" loading="lazy" class=""></div>
+    <div class="short-copy">
+      <h2>Kurzzeitbetreuung zuhause</h2>
+      <p>Nicht jede Situation ist auf Dauer. Eine Betreuungskraft unterstützt auch für einen begrenzten Zeitraum, zum Beispiel für acht Wochen. Sie zieht genauso ein wie bei der 24-Stunden-Betreuung, nur eben befristet.</p>
+      <ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Nach einer OP oder Krankheit</li><li><i class="ph ph-check" aria-hidden="true"></i>Als Auszeit für pflegende Angehörige</li><li><i class="ph ph-check" aria-hidden="true"></i>Bis ein Heimplatz frei wird</li></ul>
+      <p class="short-steps">Haben Sie schon einen Termin im Blick, zum Beispiel die Entlassung aus dem Krankenhaus? Dann planen wir darauf hin.</p>
+      <a class="btn btn-light" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+    </div>
+  </div>
+</section>
+
+<section class="section everyday" id="alltagsbegleitung">
+  <div class="wrap everyday-grid">
+    <div class="everyday-copy rise">
+      <h2>Alltagsbegleitung mit Kassenzulassung</h2>
+      <p class="lead">Nicht jeder braucht gleich eine Betreuung rund um die Uhr. Unsere Alltagsbegleiter kommen stundenweise zu Ihren Angehörigen nach Hause.</p>
+      <div class="everyday-box">
+        <h3>Dabei unterstützen wir</h3>
+        <ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Gesellschaft, Gespräche und Spaziergänge</li><li><i class="ph ph-check" aria-hidden="true"></i>Begleitung zu Arztterminen und Einkäufen</li><li><i class="ph ph-check" aria-hidden="true"></i>Entlastung für pflegende Angehörige</li></ul>
+        <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
+      </div>
+      <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a></div>
+    </div>
+    <div class="everyday-media rise">
+      <div class="photo"><img src="assets/img/einkauf-begleitung.jpg" width="1800" height="1350" alt="Alltagsbegleiterin hilft einer Seniorin beim Einkaufen" loading="lazy" class=""></div>
+      <div class="everyday-area">
+        <p class="everyday-area-title"><i class="ph ph-map-pin" aria-hidden="true"></i>Alltagsbegleitung bieten wir an in</p>
+        <ul><li>Stadt Amberg</li><li>Landkreis Amberg-Sulzbach</li><li>Stadt Weiden</li><li>Landkreis Neustadt a. d. Waldnaab</li><li>Landkreis Schwandorf</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="steps-head rise"><h2>So einfach geht’s</h2><p class="lead">Egal welche Leistung: Vom ersten Anruf an begleiten wir Sie persönlich.</p></div>
+    <ol class="steps" data-group><li class="r"><h3>Sie rufen uns an</h3><p>Erzählen Sie uns kurz, worum es geht. Kostenlos und unverbindlich.</p></li><li class="r"><h3>Wir kommen zu Ihnen nach Hause</h3><p>Wir lernen Ihre Angehörigen kennen und besprechen in Ruhe, was gebraucht wird.</p></li><li class="r"><h3>Die Betreuungskraft zieht ein</h3><p>In 5 bis 10 Tagen oder zu Ihrem Wunschtermin. Wir bleiben die ganze Zeit Ihr Ansprechpartner.</p></li></ol>
+    <div class="steps-cta"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a></div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rise"><h2>Fragen zu unseren Leistungen</h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.</p></div>
+    <div class="rise"><div class="faq-list"><details><summary>Was bedeutet 24-Stunden-Pflege genau?<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">Eine Betreuungskraft wohnt mit im Haushalt Ihres Angehörigen und unterstützt im Alltag und bei der Grundpflege. Sie hat geregelte Pausen und Freizeit, ist aber im Haus und damit da, wenn sie gebraucht wird.</p></details><details><summary>Übernimmt die Betreuungskraft auch Pflege?<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">Ja, die Grundpflege wie Waschen, Anziehen und Hilfe beim Toilettengang. Medizinische Behandlungspflege wie Spritzen oder Wundversorgung übernimmt ein ambulanter Pflegedienst.</p></details><details><summary>Was müssen wir zuhause bereitstellen?<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">Ein eigenes Zimmer für die Betreuungskraft, einen Internetzugang sowie die Mitbenutzung von Bad und Küche.</p></details><details><summary>Wie oft wechselt die Betreuungskraft?<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">Üblich ist ein Wechsel alle 2 bis 3 Monate. Wir begleiten jeden Wechsel persönlich.</p></details></div></div>
+  </div>
+</section>
+
+<section class="section contact" id="kontakt"><div class="wrap"><div class="contact-inner" data-group>
+  <div class="r">
+    <h2>Sprechen wir über Ihre Situation</h2>
+    <p class="lead">Kostenlos und unverbindlich. Wir hören zu und sagen Ihnen ehrlich, was möglich ist.</p>
+    <a class="contact-phone" href="tel:+4996287409897" data-conversion="anruf">09628 7409897</a>
+    <p class="contact-meta">Mobil: <a href="tel:+491705248684" data-conversion="anruf">0170 5248684</a><br>Mo bis Do 9 bis 18 Uhr, Fr und Sa 9 bis 12 Uhr</p>
+  </div>
+  <div class="contact-actions r">
+    <a class="btn btn-light" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a>
+    <a class="btn btn-outline-light" href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Per WhatsApp schreiben</a>
+    <a class="btn btn-outline-light" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+  </div>
+</div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="startseite.html" aria-label="Betreuungsdienst Herzweg24, zur Startseite">
+  <img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Betreuungsdienst Herzweg24">
+</a><p>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2, 92260 Ammerthal</p></div>
+      <div><h3>Kontakt</h3><ul><li><a href="tel:+4996287409897" data-conversion="anruf">09628 7409897</a></li><li><a href="tel:+491705248684" data-conversion="anruf">0170 5248684</a></li><li><a href="mailto:info@herzweg24.de">info@herzweg24.de</a></li><li><a class="social" href="https://www.instagram.com/herzweg24" target="_blank" rel="noopener" aria-label="Herzweg24 auf Instagram (neuer Tab)"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li></ul></div>
+      <div><h3>Seiten</h3><ul><li><a href="leistungen.html">Leistungen</a></li><li><a href="startseite.html#kosten">Kosten</a></li><li><a href="leistungen.html#kurzzeitbetreuung">Kurzzeitpflege</a></li><li><a href="leistungen.html#alltagsbegleitung">Alltagsbegleitung</a></li><li><a href="startseite.html#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Betreuungsdienst Herzweg24 GbR</span><span><a href="#">Impressum</a><a href="#">Datenschutz</a></span></div>
+  </div>
+</footer>
+<nav class="mobile-bar" aria-label="Schnellkontakt">
+  <a class="call" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Anrufen</a>
+  <a href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</a>
+  <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Rückruf</a>
+</nav>
+<script>
+(function () {
+  var header = document.querySelector('.site-header'), toggle = document.querySelector('.menu-toggle'), nav = document.getElementById('nav');
+  function setOpen(o) { header.classList.toggle('open', o); document.documentElement.classList.toggle('menu-open', o); toggle.setAttribute('aria-expanded', o); toggle.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); toggle.firstElementChild.className = 'ph ' + (o ? 'ph-x' : 'ph-list'); }
+  var sen = document.createElement('div'); sen.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:48px;pointer-events:none'; document.body.prepend(sen);
+  new IntersectionObserver(function (e) { header.classList.toggle('scrolled', !e[0].isIntersecting); }).observe(sen);
+  toggle.addEventListener('click', function () { setOpen(!header.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+  document.addEventListener('click', function (e) { if (header.classList.contains('open') && !header.contains(e.target)) setOpen(false); });
+  // Hero: gestaffelt beim Laden. Restliche Inhalte: einmal beim Hineinscrollen, Staffelung innerhalb einer Gruppe.
+  var hero = document.querySelectorAll('.hero .rise');
+  hero.forEach(function (el, i) { el.style.setProperty('--i', i); });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { hero.forEach(function (el) { el.classList.add('in'); }); }); });
+  document.querySelectorAll('[data-group]').forEach(function (g) { g.querySelectorAll('.r').forEach(function (el, i) { el.classList.add('rise'); el.style.setProperty('--i', i); }); });
+  var items = document.querySelectorAll('main .rise:not(.hero .rise)');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
