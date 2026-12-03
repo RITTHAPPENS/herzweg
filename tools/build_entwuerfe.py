@@ -303,7 +303,7 @@ def entwurf_a():
       <div class="svc r"><h3>In der Betreuung</h3>{checks(BETREUUNG)}</div>
       <div class="svc-short r" id="kurzzeitbetreuung"><h3>Kurzzeitbetreuung zuhause</h3><p>Auch für ein paar Wochen, zum Beispiel acht Wochen nach einer OP, als Auszeit für pflegende Angehörige oder bis ein Heimplatz frei wird.</p>{btn_form("btn-light")}</div>
     </div>
-    <p class="svc-note">Medizinische Behandlungspflege wie Spritzen oder Wundversorgung übernimmt weiterhin Ihr ambulanter Pflegedienst.</p>
+    <p class="svc-note">Medizinische Behandlungspflege wie Spritzen oder Wundversorgung übernimmt weiterhin Ihr ambulanter Pflegedienst. <a href="leistungen.html#24-stunden-betreuung">Alles zur 24-Stunden-Betreuung</a></p>
   </div>
 </section>
 
@@ -829,6 +829,11 @@ F_CSS = A_CSS + """
 .everyday-box .kasse .ph { color: var(--red); font-size: 1.5rem; flex-shrink: 0; }
 .everyday-box .kasse strong { color: var(--ink); }
 .everyday .hero-actions { margin-top: 2rem; }
+.more-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--red-dark); text-decoration: none; padding: .75rem .25rem; }
+.more-link.light { color: #fff; }
+.more-link .ph { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .more-link:hover .ph { transform: translateX(3px); } }
+.short-copy .hero-actions { margin-top: 0; align-items: center; }
 @media (max-width: 960px) {
   .sit-cards, .svc-layout, .short-grid, .everyday-grid { grid-template-columns: 1fr; }
   .everyday-media { order: -1; }
@@ -892,7 +897,7 @@ def startseite():
       <h2>Kurzzeitbetreuung zuhause</h2>
       <p>Nicht jede Situation ist auf Dauer. Eine Betreuungskraft unterstützt auch für einen begrenzten Zeitraum, zum Beispiel für acht Wochen.</p>
       {checks(["Nach einer OP oder Krankheit", "Als Auszeit für pflegende Angehörige", "Bis ein Heimplatz frei wird"])}
-      {btn_form("btn-light")}
+      <div class="hero-actions">{btn_form("btn-light")}<a class="more-link light" href="leistungen.html#kurzzeitbetreuung">Mehr zur Kurzzeitbetreuung<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
     </div>
   </div>
 </section>
@@ -907,7 +912,7 @@ def startseite():
         {checks(ALLTAGSBEGLEITUNG)}
         <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
       </div>
-      <div class="hero-actions">{btn_call()}</div>
+      <div class="hero-actions">{btn_call()}<a class="more-link" href="leistungen.html#alltagsbegleitung">Mehr zur Alltagsbegleitung<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
     </div>
     <div class="everyday-media rise">
       <div class="photo">{img("einkauf-begleitung", "Alltagsbegleiterin hilft einer Seniorin beim Einkaufen", 1800, 1350)}</div>
@@ -1001,7 +1006,6 @@ L_CSS = F_CSS + """
 .main-nav > a[aria-current="page"] { color: var(--red-dark); }
 @media (min-width: 901px) { .main-nav > a[aria-current="page"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; } }
 .page-hero { background: var(--cream); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(4.5rem, 3rem + 5vw, 8rem); }
-.page-hero .eyebrow { display: inline-block; font-weight: 600; color: var(--red-dark); margin-bottom: 1rem; }
 .page-hero h1 { max-width: 19ch; font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.5rem); }
 .page-hero .lead { margin-top: 1.25rem; max-width: 48ch; color: #4f4744; }
 .offer-cards { list-style: none; margin: clamp(2.5rem, 4vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
@@ -1014,6 +1018,82 @@ L_CSS = F_CSS + """
 .offer-cards .more .ph { transition: transform 220ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .offer-cards a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(122 53 54 / .5); } .offer-cards a:hover .more .ph { transform: translateX(3px); } }
 .offer-cards a:active { transform: scale(.99); }
+.eyebrow { display: inline-block; font-weight: 600; color: var(--red-dark); margin-bottom: .9rem; }
+.eyebrow.light { color: rgb(255 255 255 / .85); }
+.compare-sec { padding-bottom: 0; }
+.compare-m { display: none; list-style: none; margin: 2rem 0 0; padding: 0; gap: .9rem; }
+.compare-m li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.3rem; }
+.compare-m .m-head { display: flex; align-items: center; justify-content: space-between; font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+.compare-m .m-head .ph { color: var(--red); }
+.compare-m dl { margin: 0; }
+.compare-m dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; padding: .7rem 0; }
+.compare-m dl div + div { border-top: 1px solid var(--line); }
+.compare-m dt { font-weight: 600; font-size: .95rem; }
+.compare-m dd { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.jump a { display: inline-flex; align-items: center; gap: .45rem; padding: .65rem 1.05rem; border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1rem; border: 1px solid var(--line); transition: border-color 200ms var(--ease-out), transform 160ms var(--ease-out); }
+.jump a .ph { color: var(--red); transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .jump a:hover { border-color: var(--red); } .jump a:hover .ph { transform: translateX(3px); } }
+.jump a:active { transform: scale(.97); }
+.page-split .hero-copy h1 { max-width: 15ch; }
+::selection { background: var(--red); color: #fff; }
+.compare-head { max-width: 44rem; }
+.compare-head .lead { margin-top: 1rem; }
+.compare { margin-top: 2.5rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.compare table { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 1.1rem 1.4rem; border-top: 1px solid var(--line); }
+.compare thead th { border-top: 0; background: var(--cream); font-family: var(--display); font-size: 1.1rem; }
+.compare thead th a { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); text-decoration: none; }
+.compare thead th a .ph { color: var(--red); font-size: 1rem; transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .compare thead th a:hover { color: var(--red-dark); } .compare thead th a:hover .ph { transform: translateX(3px); } }
+.compare thead td { border-top: 0; background: var(--cream); }
+.compare tbody th { font-weight: 600; width: 18%; color: var(--ink); }
+.compare td { color: var(--ink-soft); }
+.full .eyebrow { margin-bottom: .6rem; }
+.sub-head { margin-top: clamp(3rem, 5vw, 4.5rem); font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); }
+.task-grid { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.task-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+.task-grid li { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.everyday .task-grid li { border-top-color: rgb(36 31 30 / .14); }
+.everyday .info-card.white { background: #fff; border-color: transparent; }
+.task-grid .ph { font-size: 1.8rem; color: var(--red); }
+.task-grid h3 { font-size: 1.15rem; margin: .8rem 0 .4rem; }
+.task-grid p { color: var(--ink-soft); font-size: 1rem; }
+.task-note { display: flex; gap: .75rem; align-items: flex-start; margin-top: 1.25rem; color: var(--ink-soft); font-size: 1rem; max-width: 62rem; }
+.task-note .ph { color: var(--red); font-size: 1.45rem; flex-shrink: 0; }
+.task-note strong { color: var(--ink); }
+.two-col { margin-top: clamp(2.5rem, 4vw, 3.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.info-card { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 3vw, 2.25rem); }
+.info-card h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.25rem; margin-bottom: .8rem; }
+.info-card h3 .ph { color: var(--red); font-size: 1.5rem; }
+.info-card > p { color: var(--ink-soft); }
+.info-card .check-list { margin-top: 1rem; }
+.info-card .small, .small { font-size: .95rem; color: var(--ink-soft); margin-top: 1rem; }
+.chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; }
+.chip-list li { background: var(--cream); border-radius: 999px; padding: .45rem .95rem; font-size: .95rem; color: var(--ink); }
+.money { margin-top: clamp(2.5rem, 4vw, 3.5rem); display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; background: var(--cream); border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3rem); }
+.money h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); margin-bottom: .9rem; }
+.money p { color: var(--ink-soft); }
+.money p + p { margin-top: .9rem; }
+.money strong { color: var(--ink); }
+.pg-box { background: #fff; border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.pg-title { font-weight: 600; margin-bottom: .6rem; }
+.pg-box ul { list-style: none; margin: 0; padding: 0; }
+.pg-box li { display: flex; justify-content: space-between; padding: .6rem 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.pg-box li strong { color: var(--red-dark); }
+.pg-src { margin-top: .6rem; font-size: .85rem; color: var(--ink-soft); }
+.short-cases { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .9rem; }
+.short-cases li { color: rgb(255 255 255 / .92); }
+.short-cases strong { color: #fff; }
+.short-copy .short-money { font-size: .98rem; margin: 0 0 1.75rem; padding: 1rem 1.2rem; background: rgb(0 0 0 / .12); border-radius: 12px; }
+.short-copy .short-money strong { color: #fff; }
+.short-band .short-copy h2 { max-width: 16ch; }
+.everyday .everyday-grid { align-items: center; }
+.everyday-copy p + p { margin-top: 1rem; }
+.consult { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.consult .photo { aspect-ratio: 3 / 2; }
+.consult .lead { margin: 1rem 0; }
+.consult .hero-actions { margin-top: 2rem; }
 .full-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .full-grid .lead { margin-top: 1rem; }
 .full-grid p + p { margin-top: 1rem; }
@@ -1029,108 +1109,163 @@ L_CSS = F_CSS + """
 .short-copy .short-steps { margin: 0 0 2rem; color: rgb(255 255 255 / .92); }
 @media (max-width: 960px) {
   .offer-cards, .full-grid, .note-row { grid-template-columns: 1fr; }
+  .task-grid, .task-grid.three, .two-col, .money, .consult { grid-template-columns: 1fr; }
+  .compare { display: none; }
+  .compare-m { display: grid; }
   .full-grid .photo { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) { .offer-cards a, .offer-cards .more .ph { transition: none; } }
 """
 
 def leistungen():
-    offers = [("24-stunden-betreuung", "ph-clock", "24-Stunden-Betreuung", "Rund um die Uhr", "Eine Betreuungskraft zieht bei Ihren Angehörigen ein und unterstützt im Alltag und bei der Grundpflege."),
-              ("kurzzeitbetreuung", "ph-calendar-check", "Kurzzeitbetreuung zuhause", "Für einen begrenzten Zeitraum", "Nach einer OP, als Auszeit für pflegende Angehörige oder bis ein Heimplatz frei wird."),
-              ("alltagsbegleitung", "ph-hand-heart", "Alltagsbegleitung", "Stundenweise, über die Pflegekasse", "Gesellschaft, Begleitung und Entlastung. Abrechenbar über den Entlastungsbetrag, schon ab Pflegegrad 1.")]
+    offers = [("24-stunden-betreuung", "ph-clock", "24-Stunden-Betreuung", "Rund um die Uhr", "Eine Betreuungskraft zieht bei Ihren Angehörigen ein und ist im Alltag immer da."),
+              ("kurzzeitbetreuung", "ph-calendar-check", "Kurzzeitbetreuung zuhause", "Für einen begrenzten Zeitraum", "Wie die 24-Stunden-Betreuung, aber befristet. Zum Beispiel nach einer OP oder für Ihre Auszeit."),
+              ("alltagsbegleitung", "ph-hand-heart", "Alltagsbegleitung", "Stundenweise Besuche", "Für Menschen, die noch gut allein zurechtkommen, aber Gesellschaft und Begleitung brauchen.")]
+    jump = "".join(f'<a href="#{a}">{t}<i class="ph ph-arrow-right" aria-hidden="true"></i></a>' for a, ic, t, sc, d in offers)
     cards = "".join(f'<li class="r"><a href="#{a}"><i class="ph {ic} ph-ico" aria-hidden="true"></i><h2>{t}</h2><p class="scope">{sc}</p><p>{d}</p><span class="more">Mehr erfahren<i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li>' for a, ic, t, sc, d in offers)
-    steps = "".join(f'<li class="r"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
-    faq_l = [FAQ[0], FAQ[4], FAQ[2], FAQ[3]]
-    faq_html = '<div class="faq-list">' + "".join(f'<details><summary>{q}<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">{a}</p></details>' for q, a in faq_l) + "</div>"
+    cmp_rows = [("Umfang", "Rund um die Uhr im Haushalt", "Rund um die Uhr im Haushalt", "Einzelne Stunden, nach Absprache"),
+                ("Wohnt mit im Haus", "Ja", "Ja", "Nein"),
+                ("Dauer", "Unbefristet", "Befristet, z. B. acht Wochen", "Regelmäßig oder bei Bedarf"),
+                ("Passt, wenn", "Ihr Angehöriger dauerhaft nicht mehr allein leben kann, auch bei Demenz", "eine Übergangszeit zu überbrücken ist oder Sie selbst eine Pause brauchen", "Ihr Angehöriger noch selbstständig ist, aber nicht mehr alles allein schafft"),
+                ("Pflegekasse", "Pflegegeld ab Pflegegrad 2", "Pflegegeld ab Pflegegrad 2, evtl. Verhinderungspflege", "Entlastungsbetrag ab Pflegegrad 1")]
+    heads = ["24-Stunden-Betreuung", "Kurzzeitbetreuung zuhause", "Alltagsbegleitung"]
+    anchors = ["24-stunden-betreuung", "kurzzeitbetreuung", "alltagsbegleitung"]
+    thead = '<tr><td></td>' + "".join(f'<th scope="col"><a href="#{an}">{h}<i class="ph ph-arrow-right" aria-hidden="true"></i></a></th>' for h, an in zip(heads, anchors)) + '</tr>'
+    mcards = "".join(f'<li><a class="m-head" href="#{an}">{h}<i class="ph ph-arrow-right" aria-hidden="true"></i></a><dl>' + "".join(f'<div><dt>{r[0]}</dt><dd>{r[i + 1]}</dd></div>' for r in cmp_rows) + '</dl></li>' for i, (h, an) in enumerate(zip(heads, anchors)))
+    tbody = "".join('<tr><th scope="row">' + r[0] + '</th>' + "".join(f'<td data-label="{h}">{c}</td>' for h, c in zip(heads, r[1:])) + '</tr>' for r in cmp_rows)
+    tasks = [("ph-cooking-pot", "Haushalt und Versorgung", "Kochen, Wäsche, Ordnung halten und die Einkäufe erledigen. So läuft der Haushalt weiter wie gewohnt."),
+             ("ph-hand-heart", "Grundpflege", "Hilfe beim Waschen, Anziehen und beim Toilettengang, auch bei höherem Pflegegrad. Würdevoll und im eigenen Tempo."),
+             ("ph-person-simple-walk", "Gesellschaft und Tagesstruktur", "Gespräche, Spaziergänge und ein fester Rhythmus aus Mahlzeiten, Ruhe und Beschäftigung geben Halt."),
+             ("ph-brain", "Betreuung bei Demenz", "Menschen mit Demenz brauchen Orientierung und jemanden, der auch nachts im Haus ist. Genau das leistet eine Betreuungskraft.")]
+    task_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in tasks)
+    pg = [("2", "347"), ("3", "599"), ("4", "800"), ("5", "990")]
+    pg_html = "".join(f'<li><span>Pflegegrad {g}</span><strong>{v} €</strong></li>' for g, v in pg)
+    lfaq = [("Was ist der Unterschied zwischen Kurzzeitbetreuung zuhause und Kurzzeitpflege?", "Kurzzeitpflege ist eine Leistung der Pflegekasse in einer Pflegeeinrichtung, Ihr Angehöriger zieht dafür vorübergehend aus. Bei der Kurzzeitbetreuung zuhause bleibt er in seiner Wohnung und eine Betreuungskraft zieht für diese Zeit bei ihm ein."),
+            ("Arbeitet die Betreuungskraft mit dem Pflegedienst zusammen?", "Ja, das ergänzt sich gut. Der ambulante Pflegedienst übernimmt die Behandlungspflege wie Spritzen oder Verbandswechsel, die Betreuungskraft kümmert sich um Alltag und Grundpflege."),
+            ("Kann ich die Alltagsbegleitung über die Pflegekasse abrechnen?", "Ja. Wir sind als Angebot zur Unterstützung im Alltag zugelassen. Die Kosten können über den Entlastungsbetrag laufen, den es ab Pflegegrad 1 gibt. Das sind 2026 bis zu 131 Euro im Monat."),
+            ("Was passiert mit nicht genutztem Entlastungsbetrag?", "Er verfällt nicht sofort. Nicht genutzte Beträge eines Jahres können noch bis zum 30. Juni des Folgejahres eingesetzt werden."),
+            ("Können wir mit Alltagsbegleitung starten und später wechseln?", "Natürlich. Wenn mehr Unterstützung nötig wird, sprechen wir gemeinsam über eine Kurzzeit- oder 24-Stunden-Betreuung. Sie haben dann weiter dieselben Ansprechpartner."),
+            ("Wie läuft das Beratungsgespräch ab?", "Im Umkreis von etwa 50 km um Amberg kommen wir zu Ihnen nach Hause, sonst beraten wir Sie am Telefon. Wir lernen Ihren Angehörigen kennen, schauen uns die Situation an und sagen Ihnen ehrlich, welche Unterstützung sinnvoll ist. Erst danach entscheiden Sie."),
+            ("Welche Leistung ist die richtige für uns?", "Das finden wir am besten gemeinsam heraus. Rufen Sie uns an, erzählen Sie kurz von Ihrer Situation, und wir sagen Ihnen ehrlich, was wir empfehlen würden.")]
+    lfaq_html = '<div class="faq-list">' + "".join(f'<details><summary>{q}<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">{a}</p></details>' for q, a in lfaq) + "</div>"
     main = f"""
-<section class="page-hero hero">
-  <div class="wrap">
-    <span class="eyebrow rise">Unsere Leistungen</span>
-    <h1 class="rise">Betreuung zuhause, <span class="accent">so wie Ihre Familie sie braucht</span></h1>
-    <p class="lead rise">Rund um die Uhr, für ein paar Wochen oder stundenweise. Wir finden mit Ihnen heraus, welche Unterstützung passt, und begleiten Sie persönlich.</p>
-    <ul class="offer-cards" data-group>{cards}</ul>
+<section class="hero page-split">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rise">Betreuung zuhause, <span class="accent">so wie Ihre Familie sie braucht</span></h1>
+      <p class="lead rise">Rund um die Uhr, für ein paar Wochen oder stundenweise. Hier finden Sie alles zu unseren drei Leistungen, damit Sie in Ruhe vergleichen können.</p>
+      <nav class="jump rise" aria-label="Leistungen auf dieser Seite">{jump}</nav>
+    </div>
+    <div class="hero-media rise">{img("beratung-tisch", "Mutter und Tochter besprechen Unterlagen am Küchentisch", 1800, 1200, eager=True)}</div>
   </div>
 </section>
 
-<section class="section" id="24-stunden-betreuung">
+<section class="section compare-sec" aria-labelledby="vergleich">
+  <div class="wrap">
+    <div class="rise compare-head"><h2 id="vergleich">Welche Unterstützung passt zu Ihnen?</h2><p class="lead">Die drei Leistungen im direkten Vergleich. Unsicher? Im Beratungsgespräch finden wir es gemeinsam heraus.</p></div>
+    <div class="compare rise"><table><thead>{thead}</thead><tbody>{tbody}</tbody></table></div>
+    <ul class="compare-m" data-group>{mcards}</ul>
+  </div>
+</section>
+
+<section class="section full" id="24-stunden-betreuung">
   <div class="wrap">
     <div class="full-grid">
       <div class="rise">
         <h2><span class="nowrap">24-Stunden-Betreuung</span> zuhause</h2>
-        <p class="lead">Eine Betreuungskraft wohnt mit im Haushalt Ihres Angehörigen. So kann er oder sie im eigenen Zuhause bleiben, mit vertrauten Menschen und Gewohnheiten.</p>
-        <p>Die Betreuungskraft hat geregelte Pausen und Freizeit, ist aber im Haus und damit da, wenn sie gebraucht wird. Üblich ist ein Wechsel alle 2 bis 3 Monate. Jeden Wechsel begleiten wir persönlich.</p>
-        <div class="hero-actions">{btn_call()}{btn_form()}</div>
+        <p class="lead">Ihr Angehöriger bleibt in seinem Zuhause, mit seinen Möbeln, seinen Nachbarn und seinem Tagesablauf. Eine Betreuungskraft zieht bei ihm ein und ist da, wenn sie gebraucht wird.</p>
+        <p>Die Betreuungskraft hat ein eigenes Zimmer, geregelte Pausen und freie Zeit. Nach 2 bis 3 Monaten wechselt sie in der Regel mit einer Kollegin oder einem Kollegen. Jeden Wechsel planen und begleiten wir persönlich, damit Ihr Angehöriger nicht ohne Betreuung ist.</p>
       </div>
-      <div class="photo rise">{img("rollator-betreuerin", "Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer", 1800, 1350)}</div>
+      <div class="photo rise">{img("leistung-24h-kaffee", "Betreuerin und ältere Dame trinken zusammen Kaffee am Küchentisch", 1800, 1350)}</div>
     </div>
-    <div class="full-details rise">
-      <div class="svc-layout">
-        <div><h3><i class="ph ph-cooking-pot" aria-hidden="true"></i>Im Alltag</h3>{checks(ALLTAG)}</div>
-        <div><h3><i class="ph ph-heart" aria-hidden="true"></i>In der Betreuung</h3>{checks(BETREUUNG)}</div>
-        <div><h3><i class="ph ph-house" aria-hidden="true"></i>Das brauchen Sie zuhause</h3>{checks(["Ein eigenes Zimmer für die Betreuungskraft", "Einen Internetzugang", "Mitbenutzung von Bad und Küche"])}</div>
+
+    <h3 class="sub-head rise">Das übernimmt die Betreuungskraft</h3>
+    <ul class="task-grid" data-group>{task_html}</ul>
+    <p class="task-note rise"><i class="ph ph-first-aid" aria-hidden="true"></i><span><strong>Nicht dazu gehört die Behandlungspflege</strong>, also zum Beispiel Spritzen, Verbandswechsel oder das Stellen von Medikamenten nach ärztlicher Anordnung. Das bleibt Aufgabe Ihres ambulanten Pflegedienstes.</span></p>
+
+    <div class="two-col">
+      <div class="info-card rise">
+        <h3><i class="ph ph-users-three" aria-hidden="true"></i>Wer zu Ihnen kommt</h3>
+        <p>Unsere Betreuungskräfte kommen überwiegend aus Polen und Osteuropa. Sie arbeiten über feste Partneragenturen mit A1-Bescheinigung und sind in ihrem Heimatland sozialversichert. Das ist legal und sauber geregelt.</p>
+        {checks(["Ihre Wünsche zu Deutschkenntnissen, Führerschein oder Nichtraucher berücksichtigen wir", "Passt es menschlich nicht, tauschen wir zeitnah aus", "Wir bleiben die ganze Zeit Ihr Ansprechpartner"])}
       </div>
-      <div class="note-row">
-        <p><i class="ph ph-first-aid" aria-hidden="true"></i><span><strong>Keine Behandlungspflege.</strong> Spritzen oder Wundversorgung übernimmt weiterhin Ihr ambulanter Pflegedienst.</span></p>
-        <p><i class="ph ph-shield-check" aria-hidden="true"></i><span><strong>Legal und abgesichert.</strong> Unsere Betreuungskräfte arbeiten über feste Partneragenturen mit A1-Bescheinigung.</span></p>
+      <div class="info-card rise">
+        <h3><i class="ph ph-house" aria-hidden="true"></i>Das brauchen Sie zuhause</h3>
+        <p>Damit sich die Betreuungskraft wohlfühlt und gut arbeiten kann, braucht es nur wenig:</p>
+        {checks(["Ein eigenes, möbliertes Zimmer", "Einen Internetzugang, damit sie Kontakt zur Familie halten kann", "Die Mitbenutzung von Bad und Küche"])}
+        <p class="small">Die Betreuungskraft kann in der Regel 5 bis 10 Tagen nach dem Beratungsgespräch anreisen, oder zu Ihrem Wunschtermin.</p>
       </div>
+    </div>
+
+    <div class="money rise">
+      <div>
+        <h3>Was kostet die <span class="nowrap">24-Stunden-Betreuung</span>?</h3>
+        <p>Einen Pauschalpreis gibt es nicht, weil jede Situation anders ist. Der Preis hängt vor allem vom Pflegeaufwand, den Deutschkenntnissen, Einsätzen in der Nacht, einem Führerschein und davon ab, ob zwei Personen betreut werden. Nach dem Beratungsgespräch bekommen Sie ein klares Angebot.</p>
+        <p>Einen Teil können Sie über das <strong>Pflegegeld</strong> finanzieren, das die Pflegekasse ab Pflegegrad 2 monatlich auszahlt.</p>
+      </div>
+      <div class="pg-box"><p class="pg-title">Pflegegeld 2026 pro Monat</p><ul>{pg_html}</ul><p class="pg-src">Quelle: Bundesgesundheitsministerium</p></div>
     </div>
   </div>
 </section>
 
 <section class="short-band" id="kurzzeitbetreuung">
   <div class="short-grid rise">
-    <div class="photo">{img("sohn-vater", "Sohn hilft seinem Vater mit dem Rollator", 1800, 1350)}</div>
+    <div class="photo">{img("leistung-kurzzeit", "Betreuerin legt einem älteren Herrn im Rollstuhl lächelnd die Hand auf die Schulter", 1800, 1350)}</div>
     <div class="short-copy">
       <h2>Kurzzeitbetreuung zuhause</h2>
-      <p>Nicht jede Situation ist auf Dauer. Eine Betreuungskraft unterstützt auch für einen begrenzten Zeitraum, zum Beispiel für acht Wochen. Sie zieht genauso ein wie bei der 24-Stunden-Betreuung, nur eben befristet.</p>
-      {checks(["Nach einer OP oder Krankheit", "Als Auszeit für pflegende Angehörige", "Bis ein Heimplatz frei wird"])}
-      <p class="short-steps">Haben Sie schon einen Termin im Blick, zum Beispiel die Entlassung aus dem Krankenhaus? Dann planen wir darauf hin.</p>
+      <p>Manchmal braucht es Hilfe nur für eine bestimmte Zeit. Dann zieht eine Betreuungskraft für einige Wochen bei Ihrem Angehörigen ein, mit denselben Aufgaben wie bei der 24-Stunden-Betreuung. Anders als bei der Kurzzeitpflege im Heim muss niemand umziehen.</p>
+      <ul class="short-cases">
+        <li><strong>Nach Krankenhaus oder OP.</strong> Bis Ihr Angehöriger wieder auf den Beinen ist. Steht der Entlassungstermin fest, planen wir darauf hin.</li>
+        <li><strong>Wenn Sie eine Auszeit brauchen.</strong> Urlaub, eigene Krankheit oder einfach Erholung: Ihr Angehöriger ist in dieser Zeit gut versorgt.</li>
+        <li><strong>Bis ein Heimplatz frei wird.</strong> Die Wartezeit lässt sich zuhause überbrücken, ohne Notlösung.</li>
+      </ul>
+      <p class="short-money"><strong>Zuschüsse:</strong> Neben dem Pflegegeld kann die Verhinderungspflege greifen, wenn Sie als pflegende Angehörige verhindert sind. Dafür gibt es ab Pflegegrad 2 einen gemeinsamen Jahresbetrag mit der Kurzzeitpflege von bis zu 3.539 Euro. Was in Ihrem Fall möglich ist, klärt Ihre Pflegekasse.</p>
       {btn_form("btn-light")}
     </div>
   </div>
 </section>
 
 <section class="section everyday" id="alltagsbegleitung">
-  <div class="wrap everyday-grid">
-    <div class="everyday-copy rise">
-      <h2>Alltagsbegleitung mit Kassenzulassung</h2>
-      <p class="lead">Nicht jeder braucht gleich eine Betreuung rund um die Uhr. Unsere Alltagsbegleiter kommen stundenweise zu Ihren Angehörigen nach Hause.</p>
-      <div class="everyday-box">
-        <h3>Dabei unterstützen wir</h3>
-        {checks(ALLTAGSBEGLEITUNG)}
-        <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
-      </div>
-      <div class="hero-actions">{btn_call()}</div>
-    </div>
-    <div class="everyday-media rise">
-      <div class="photo">{img("einkauf-begleitung", "Alltagsbegleiterin hilft einer Seniorin beim Einkaufen", 1800, 1350)}</div>
-      <div class="everyday-area">
-        <p class="everyday-area-title"><i class="ph ph-map-pin" aria-hidden="true"></i>Alltagsbegleitung bieten wir an in</p>
-        <ul>{"".join(f"<li>{r}</li>" for r in ALLTAG_REGIONEN)}</ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
   <div class="wrap">
-    <div class="steps-head rise"><h2>So einfach geht’s</h2><p class="lead">Egal welche Leistung: Vom ersten Anruf an begleiten wir Sie persönlich.</p></div>
-    <ol class="steps" data-group>{steps}</ol>
-    <div class="steps-cta">{btn_call()}</div>
+    <div class="everyday-grid">
+      <div class="everyday-copy rise">
+        <h2>Alltagsbegleitung mit Kassenzulassung</h2>
+        <p class="lead">Für Menschen, die noch gut zuhause zurechtkommen, denen aber Gesellschaft, Begleitung oder ein wenig Hilfe fehlt. Unsere Alltagsbegleiter kommen stundenweise und regelmäßig vorbei.</p>
+        <p>Das tut nicht nur Ihrem Angehörigen gut. Auch Sie als Familie werden entlastet und wissen, dass jemand nach dem Rechten schaut.</p>
+      </div>
+      <div class="everyday-media rise"><div class="photo">{img("leistung-alltag-spaziergang", "Alltagsbegleiterin und Seniorin gehen Arm in Arm spazieren", 1800, 1350)}</div></div>
+    </div>
+    <ul class="task-grid three" data-group>
+      <li class="r"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><h3>Gesellschaft</h3><p>Gespräche, gemeinsame Spaziergänge, Spiele oder einfach Zeit miteinander. Gegen Einsamkeit im Alltag.</p></li>
+      <li class="r"><i class="ph ph-car-profile" aria-hidden="true"></i><h3>Begleitung</h3><p>Zum Arzt, zum Einkaufen oder zu Besorgungen. Mit jemandem an der Seite, der Zeit hat.</p></li>
+      <li class="r"><i class="ph ph-heart" aria-hidden="true"></i><h3>Entlastung</h3><p>Pflegende Angehörige bekommen regelmäßig freie Stunden für sich, Termine oder Erholung.</p></li>
+    </ul>
+    <div class="two-col">
+      <div class="info-card white rise">
+        <h3><i class="ph ph-shield-check" aria-hidden="true"></i>So zahlt die Pflegekasse</h3>
+        <p>Wir sind als Angebot zur Unterstützung im Alltag zugelassen. Die Kosten können deshalb über den <strong>Entlastungsbetrag</strong> laufen. Den gibt es schon ab Pflegegrad 1, 2026 sind es bis zu <strong>131 Euro im Monat</strong>.</p>
+        <p class="small">Nicht genutzte Beträge verfallen nicht sofort. Sie können noch bis zum 30. Juni des Folgejahres eingesetzt werden.</p>
+      </div>
+      <div class="info-card white rise">
+        <h3><i class="ph ph-map-pin" aria-hidden="true"></i>Hier sind wir unterwegs</h3>
+        <p>Alltagsbegleitung bieten wir aktuell in diesen Gebieten an:</p>
+        <ul class="chip-list">{"".join(f"<li>{r}</li>" for r in ALLTAG_REGIONEN)}</ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section faq" id="faq">
   <div class="wrap faq-grid">
     <div class="rise"><h2>Fragen zu unseren Leistungen</h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.</p></div>
-    <div class="rise">{faq_html}</div>
+    <div class="rise">{lfaq_html}</div>
   </div>
 </section>
 
 <section class="section contact" id="kontakt"><div class="wrap">{contact_block(dark=True)}</div></section>
 """
     return finalize(main, L_CSS, "leistungen", "Leistungen: 24-Stunden-Betreuung, Kurzzeitbetreuung, Alltagsbegleitung | Herzweg24",
-                    "24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung mit Kassenzulassung in der Oberpfalz. Persönlich begleitet von Herzweg24 aus Ammerthal.")
+                    "24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung mit Kassenzulassung in der Oberpfalz. Mit Vergleich, Aufgaben, Kosten und Zuschüssen.")
 
 INDEX = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

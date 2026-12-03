@@ -164,6 +164,11 @@
 .everyday-box .kasse .ph { color: var(--red); font-size: 1.5rem; flex-shrink: 0; }
 .everyday-box .kasse strong { color: var(--ink); }
 .everyday .hero-actions { margin-top: 2rem; }
+.more-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--red-dark); text-decoration: none; padding: .75rem .25rem; }
+.more-link.light { color: #fff; }
+.more-link .ph { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .more-link:hover .ph { transform: translateX(3px); } }
+.short-copy .hero-actions { margin-top: 0; align-items: center; }
 @media (max-width: 960px) {
   .sit-cards, .svc-layout, .short-grid, .everyday-grid { grid-template-columns: 1fr; }
   .everyday-media { order: -1; }
@@ -237,7 +242,7 @@
       <h2>Kurzzeitbetreuung zuhause</h2>
       <p>Nicht jede Situation ist auf Dauer. Eine Betreuungskraft unterstützt auch für einen begrenzten Zeitraum, zum Beispiel für acht Wochen.</p>
       <ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Nach einer OP oder Krankheit</li><li><i class="ph ph-check" aria-hidden="true"></i>Als Auszeit für pflegende Angehörige</li><li><i class="ph ph-check" aria-hidden="true"></i>Bis ein Heimplatz frei wird</li></ul>
-      <a class="btn btn-light" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+      <div class="hero-actions"><a class="btn btn-light" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a><a class="more-link light" href="leistungen.html#kurzzeitbetreuung">Mehr zur Kurzzeitbetreuung<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
     </div>
   </div>
 </section>
@@ -252,7 +257,7 @@
         <ul class="check-list"><li><i class="ph ph-check" aria-hidden="true"></i>Gesellschaft, Gespräche und Spaziergänge</li><li><i class="ph ph-check" aria-hidden="true"></i>Begleitung zu Arztterminen und Einkäufen</li><li><i class="ph ph-check" aria-hidden="true"></i>Entlastung für pflegende Angehörige</li></ul>
         <p class="kasse"><i class="ph ph-hand-heart" aria-hidden="true"></i><span><strong>Über die Pflegekasse abrechenbar.</strong> Die Kosten können über den Entlastungsbetrag laufen, schon ab Pflegegrad 1.</span></p>
       </div>
-      <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a></div>
+      <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a><a class="more-link" href="leistungen.html#alltagsbegleitung">Mehr zur Alltagsbegleitung<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
     </div>
     <div class="everyday-media rise">
       <div class="photo"><img src="assets/img/einkauf-begleitung.jpg" width="1800" height="1350" alt="Alltagsbegleiterin hilft einer Seniorin beim Einkaufen" loading="lazy" class=""></div>
