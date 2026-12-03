@@ -1097,6 +1097,7 @@ L_CSS = F_CSS + """
 .full-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .full-grid .lead { margin-top: 1rem; }
 .full-grid p + p { margin-top: 1rem; }
+.full-grid .lead + .lead, .everyday-copy .lead + .lead { margin-top: 1rem; }
 .full-grid .photo { aspect-ratio: 4 / 3; }
 .full-grid .hero-actions { margin-top: 2rem; }
 .full-details { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
@@ -1174,7 +1175,7 @@ def leistungen():
       <div class="rise">
         <h2><span class="nowrap">24-Stunden-Betreuung</span> zuhause</h2>
         <p class="lead">Ihr Angehöriger bleibt in seinem Zuhause, mit seinen Möbeln, seinen Nachbarn und seinem Tagesablauf. Eine Betreuungskraft zieht bei ihm ein und ist da, wenn sie gebraucht wird.</p>
-        <p>Die Betreuungskraft hat ein eigenes Zimmer, geregelte Pausen und freie Zeit. Nach 2 bis 3 Monaten wechselt sie in der Regel mit einer Kollegin oder einem Kollegen. Jeden Wechsel planen und begleiten wir persönlich, damit Ihr Angehöriger nicht ohne Betreuung ist.</p>
+        <p class="lead">Die Betreuungskraft hat ein eigenes Zimmer, geregelte Pausen und freie Zeit. Nach 2 bis 3 Monaten wechselt sie in der Regel mit einer Kollegin oder einem Kollegen. Jeden Wechsel planen und begleiten wir persönlich, damit Ihr Angehöriger nicht ohne Betreuung ist.</p>
       </div>
       <div class="photo rise">{img("leistung-24h-kaffee", "Betreuerin und ältere Dame trinken zusammen Kaffee am Küchentisch", 1800, 1350)}</div>
     </div>
@@ -1231,7 +1232,7 @@ def leistungen():
       <div class="everyday-copy rise">
         <h2>Alltagsbegleitung mit Kassenzulassung</h2>
         <p class="lead">Für Menschen, die noch gut zuhause zurechtkommen, denen aber Gesellschaft, Begleitung oder ein wenig Hilfe fehlt. Unsere Alltagsbegleiter kommen stundenweise und regelmäßig vorbei.</p>
-        <p>Das tut nicht nur Ihrem Angehörigen gut. Auch Sie als Familie werden entlastet und wissen, dass jemand nach dem Rechten schaut.</p>
+        <p class="lead">Das tut nicht nur Ihrem Angehörigen gut. Auch Sie als Familie werden entlastet und wissen, dass jemand nach dem Rechten schaut.</p>
       </div>
       <div class="everyday-media rise"><div class="photo">{img("leistung-alltag-spaziergang", "Alltagsbegleiterin und Seniorin gehen Arm in Arm spazieren", 1800, 1350)}</div></div>
     </div>
