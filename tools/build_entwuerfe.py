@@ -341,7 +341,7 @@ def entwurf_a():
       <p class="lead">Jede Situation ist anders, deshalb gibt es keinen Pauschalpreis. Nach dem Beratungsgespräch erhalten Sie ein klares Angebot.</p>
       <p class="hint"><strong>Gut zu wissen:</strong> Ab Pflegegrad 2 zahlt die Pflegekasse Pflegegeld. Viele Familien nutzen es, um einen Teil der Betreuung zu finanzieren.</p>
     </div>
-    <div class="factors rise"><h3>Der Preis hängt vor allem ab von</h3>{checks(["dem Pflegeaufwand", "den Deutschkenntnissen der Betreuungskraft", "Einsätzen in der Nacht", "einem Führerschein", "der Betreuung von zwei Personen"])}<a href="#kosten">Mehr zu Kosten und Zuschüssen</a></div>
+    <div class="factors rise"><h3>Der Preis hängt vor allem ab von</h3>{checks(["dem Pflegeaufwand", "den Deutschkenntnissen der Betreuungskraft", "Einsätzen in der Nacht", "einem Führerschein", "der Betreuung von zwei Personen"])}<a href="kosten.html">Mehr zu Kosten und Zuschüssen</a></div>
   </div>
 </section>
 
@@ -983,7 +983,7 @@ def startseite():
 
 # ---------------------------------------------------------------- Mehrseitige Navigation
 NAV = [("leistungen", "Leistungen", "leistungen.html"),
-       ("kosten", "Kosten", "startseite.html#kosten"),
+       ("kosten", "Kosten", "kosten.html"),
        ("kurzzeit", "Kurzzeitpflege", "leistungen.html#kurzzeitbetreuung"),
        ("alltag", "Alltagsbegleitung", "leistungen.html#alltagsbegleitung"),
        ("ueber", "Über uns", "startseite.html#ueber-uns")]
@@ -1203,6 +1203,7 @@ def leistungen():
         <h3>Was kostet die <span class="nowrap">24-Stunden-Betreuung</span>?</h3>
         <p>Einen Pauschalpreis gibt es nicht, weil jede Situation anders ist. Der Preis hängt vor allem vom Pflegeaufwand, den Deutschkenntnissen, Einsätzen in der Nacht, einem Führerschein und davon ab, ob zwei Personen betreut werden. Nach dem Beratungsgespräch bekommen Sie ein klares Angebot.</p>
         <p>Einen Teil können Sie über das <strong>Pflegegeld</strong> finanzieren, das die Pflegekasse ab Pflegegrad 2 monatlich auszahlt.</p>
+        <a class="more-link" href="kosten.html">Alles zu Kosten und Zuschüssen<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="pg-box"><p class="pg-title">Pflegegeld 2026 pro Monat</p><ul>{pg_html}</ul><p class="pg-src">Quelle: Bundesgesundheitsministerium</p></div>
     </div>
@@ -1268,6 +1269,193 @@ def leistungen():
     return finalize(main, L_CSS, "leistungen", "Leistungen: 24-Stunden-Betreuung, Kurzzeitbetreuung, Alltagsbegleitung | Herzweg24",
                     "24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung mit Kassenzulassung in der Oberpfalz. Mit Vergleich, Aufgaben, Kosten und Zuschüssen.")
 
+
+# ---------------------------------------------------------------- Kosten
+# PREIS_AB ist eine Schätzung (Marktspanne laut Verbraucherzentrale 2.800 bis 3.500 Euro), mit Herzweg24 abstimmen.
+PREIS_AB = 2800
+
+def eur(n):
+    return f"{n:,.0f}".replace(",", ".") + " €"
+
+K_CSS = L_CSS + """
+.price-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.price-card { background: var(--cream); border-radius: var(--radius); padding: clamp(2rem, 4vw, 3rem); }
+.price-card .from { font-weight: 600; color: var(--red-dark); }
+.price-card .amount { display: block; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); line-height: 1; letter-spacing: -.03em; margin: .35rem 0 .5rem; font-variant-numeric: tabular-nums; }
+.price-card .per { font-size: 1.1rem; color: var(--ink); }
+.price-card p.note { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgb(36 31 30 / .12); color: var(--ink-soft); font-size: 1rem; }
+.price-card .hero-actions { margin-top: 1.75rem; }
+.factor-list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
+.factor-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: .2rem 1rem; }
+.factor-list .ph { grid-row: span 2; font-size: 1.6rem; color: var(--red); margin-top: .1rem; }
+.factor-list strong { font-weight: 600; font-size: 1.1rem; }
+.factor-list span { color: var(--ink-soft); font-size: 1rem; }
+.aid-head { max-width: 46rem; }
+.aid-head .lead { margin-top: 1rem; }
+.aid-list { list-style: none; margin: clamp(2.5rem, 4vw, 3.5rem) 0 0; padding: 0; }
+.aid-list > li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.75rem, 3vw, 2.5rem) 0; border-top: 1px solid var(--line); }
+.aid-list .fig { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.05; letter-spacing: -.02em; color: var(--red-dark); font-variant-numeric: tabular-nums; }
+.aid-list .fig small { display: block; font-family: var(--font); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--ink); margin-top: .5rem; }
+.aid-list h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+.aid-list p { color: var(--ink-soft); }
+.aid-list p + p { margin-top: .75rem; }
+.aid-list .pg-inline { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; list-style: none; padding: 0; }
+.aid-list .pg-inline li { background: var(--cream); border-radius: 999px; padding: .4rem .9rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.aid-list .pg-inline strong { color: var(--red-dark); }
+.calc-band { padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); padding-inline: clamp(0rem, 2vw, 1.25rem); }
+.calc-grid { max-width: 1400px; margin-inline: auto; background: var(--red); color: #fff; border-radius: var(--radius); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6rem); }
+.calc-grid h2 { color: #fff; }
+.calc-copy p { color: rgb(255 255 255 / .92); margin-top: 1rem; max-width: 46ch; }
+.ledger { background: #fff; color: var(--ink); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); box-shadow: 0 24px 50px -30px rgb(40 10 10 / .55); }
+.ledger-title { font-weight: 600; margin-bottom: .75rem; }
+.ledger dl { margin: 0; }
+.ledger dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.ledger dt { color: var(--ink-soft); }
+.ledger dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.ledger dd.minus { color: var(--ink); }
+.ledger .total { border-top: 2px solid var(--ink); }
+.ledger .total dt { color: var(--ink); font-weight: 600; }
+.ledger .total dd { font-size: 1.35rem; color: var(--red-dark); }
+.ledger .small { margin-top: .9rem; }
+.incl .two-col { margin-top: 0; }
+.incl h2 { margin-bottom: clamp(2rem, 3vw, 2.75rem); max-width: 22ch; }
+.alltag-cost { margin-top: 1.25rem; display: flex; gap: 1rem; align-items: flex-start; background: var(--cream); border-radius: var(--radius); padding: 1.4rem 1.6rem; }
+.alltag-cost .ph { font-size: 1.6rem; color: var(--red); flex-shrink: 0; }
+.alltag-cost p { color: var(--ink-soft); }
+.alltag-cost strong { color: var(--ink); }
+.alltag-cost a { font-weight: 600; }
+@media (max-width: 960px) {
+  .price-grid, .aid-list > li, .calc-grid { grid-template-columns: 1fr; }
+  .aid-list > li { gap: .75rem; }
+  .calc-band { padding-inline: 0; }
+  .calc-grid { border-radius: 0; }
+}
+"""
+
+def kosten():
+    pg = [("2", 347), ("3", 599), ("4", 800), ("5", 990)]
+    factors = [("ph-hand-heart", "Der Pflegeaufwand", "Wie viel Unterstützung im Alltag und bei der Grundpflege nötig ist."),
+               ("ph-translate", "Die Deutschkenntnisse", "Gute Deutschkenntnisse sind gefragt und kosten etwas mehr."),
+               ("ph-bed", "Einsätze in der Nacht", "Ob Ihr Angehöriger auch nachts regelmäßig Hilfe braucht."),
+               ("ph-car-profile", "Ein Führerschein", "Wenn die Betreuungskraft fahren soll, zum Beispiel zum Arzt."),
+               ("ph-users-three", "Zwei Personen", "Wenn ein Ehepaar gemeinsam betreut wird.")]
+    factor_html = "".join(f'<li><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{d}</span></li>' for ic, t, d in factors)
+    pg_html = "".join(f'<li>Pflegegrad {g}: <strong>{eur(v)}</strong></li>' for g, v in pg)
+    beispiel_pg = 599
+    steuer_monat = round(min(PREIS_AB * 12 * 0.2, 4000) / 12)
+    nach_pg = PREIS_AB - beispiel_pg
+    effektiv = nach_pg - steuer_monat
+    kfaq = [("Gibt es einen Pauschalpreis?", "Nein. Jede Situation ist anders, deshalb rechnen wir nicht pauschal ab. Nach dem Beratungsgespräch bekommen Sie ein schriftliches Angebot, in dem alle Kosten stehen."),
+            ("Was kostet das Beratungsgespräch?", "Nichts. Das Gespräch mit uns ist kostenlos und unverbindlich. Sie entscheiden erst danach, ob und wie es weitergeht."),
+            ("Zahlt die Pflegekasse die 24-Stunden-Betreuung direkt?", "Nein, nicht direkt. Die Pflegekasse zahlt das Pflegegeld ab Pflegegrad 2 an Ihren Angehörigen aus. Dieses Geld können Sie für die Betreuung einsetzen."),
+            ("Kommen noch weitere Kosten dazu?", "Sie stellen ein eigenes Zimmer, einen Internetzugang und die Mitbenutzung von Bad und Küche. Alle weiteren Posten sehen Sie vorab im Angebot."),
+            ("Kann ich die Kosten von der Steuer absetzen?", "In vielen Fällen ja. Für Betreuung im Haushalt gibt es eine Steuerermäßigung von 20 Prozent der Kosten, höchstens 4.000 Euro im Jahr. Voraussetzung sind eine Rechnung und eine Überweisung. Was in Ihrem Fall gilt, klärt am besten Ihr Steuerberater."),
+            ("Was kostet die Alltagsbegleitung?", "Die Alltagsbegleitung rechnen wir stundenweise ab. Weil wir als Angebot zur Unterstützung im Alltag zugelassen sind, können die Kosten über den Entlastungsbetrag der Pflegekasse laufen, das sind 2026 bis zu 131 Euro im Monat ab Pflegegrad 1.")]
+    kfaq_html = '<div class="faq-list">' + "".join(f'<details><summary>{q}<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">{a}</p></details>' for q, a in kfaq) + "</div>"
+    main = f"""
+<section class="hero page-split">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rise">Was kostet <span class="accent nowrap">24-Stunden-Pflege</span>?</h1>
+      <p class="lead rise">Ehrlich und verständlich: womit Sie rechnen können, welche Zuschüsse es gibt und was am Ende wirklich bleibt.</p>
+      <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
+    </div>
+    <div class="hero-media rise">{img("kosten-paar-kueche", "Älteres Ehepaar bespricht Unterlagen am Küchentisch", 1800, 1200, eager=True)}</div>
+  </div>
+</section>
+
+<section class="section" id="preis">
+  <div class="wrap price-grid">
+    <div class="price-card rise">
+      <span class="from">24-Stunden-Betreuung</span>
+      <!-- Preis ist eine Schätzung, mit Herzweg24 abstimmen -->
+      <span class="amount">ab ca. {eur(PREIS_AB)}</span>
+      <span class="per">pro Monat, vor Abzug der Zuschüsse</span>
+      <p class="note">Den genauen Preis nennen wir Ihnen nach dem kostenlosen Beratungsgespräch in einem schriftlichen Angebot.</p>
+      <div class="hero-actions">{btn_call()}</div>
+    </div>
+    <div class="rise">
+      <h2>Wovon der Preis abhängt</h2>
+      <p class="lead">Jede Familie braucht etwas anderes. Diese Punkte machen den Unterschied:</p>
+      <ul class="factor-list">{factor_html}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section everyday" id="zuschuesse">
+  <div class="wrap">
+    <div class="aid-head rise"><h2>Diese Zuschüsse gibt es</h2><p class="lead">Viele Familien zahlen deutlich weniger, als sie anfangs denken. Diese Leistungen der Pflegekasse und des Finanzamts können Sie nutzen.</p></div>
+    <ul class="aid-list" data-group>
+      <li class="r">
+        <p class="fig">{eur(347)} bis {eur(990)}<small>pro Monat</small></p>
+        <div><h3>Pflegegeld</h3><p>Ab Pflegegrad 2 zahlt die Pflegekasse jeden Monat Pflegegeld an Ihren Angehörigen. Das Geld ist frei verwendbar und viele Familien setzen es für die Betreuung ein.</p><ul class="pg-inline">{pg_html}</ul></div>
+      </li>
+      <li class="r">
+        <p class="fig">bis {eur(3539)}<small>pro Jahr</small></p>
+        <div><h3>Verhinderungspflege</h3><p>Wenn Sie als pflegende Angehörige verhindert sind, etwa durch Urlaub oder Krankheit, übernimmt die Pflegekasse ab Pflegegrad 2 Kosten für eine Ersatzpflege, für bis zu acht Wochen im Jahr. Der Betrag ist ein gemeinsames Budget mit der Kurzzeitpflege.</p><p>Das Pflegegeld wird in dieser Zeit zur Hälfte weitergezahlt.</p></div>
+      </li>
+      <li class="r">
+        <p class="fig">bis {eur(4000)}<small>Steuerermäßigung pro Jahr</small></p>
+        <div><h3>Steuervorteil</h3><p>Kosten für Betreuung im Haushalt können Sie bei der Steuer geltend machen: 20 Prozent der Kosten, höchstens 4.000 Euro im Jahr. Wichtig sind eine Rechnung und die Zahlung per Überweisung.</p></div>
+      </li>
+      <li class="r">
+        <p class="fig">bis {eur(131)}<small>pro Monat, ab Pflegegrad 1</small></p>
+        <div><h3>Entlastungsbetrag</h3><p>Den Entlastungsbetrag gibt es für Angebote zur Unterstützung im Alltag. Bei uns können Sie ihn für die Alltagsbegleitung einsetzen. Nicht genutzte Beträge können Sie noch bis zum 30. Juni des Folgejahres verwenden.</p></div>
+      </li>
+    </ul>
+    <p class="task-note rise"><i class="ph ph-info" aria-hidden="true"></i><span>Stand 2026, Quelle Bundesgesundheitsministerium. Welche Leistungen Ihnen konkret zustehen, klärt Ihre Pflegekasse.</span></p>
+  </div>
+</section>
+
+<section class="calc-band" id="rechenbeispiel">
+  <div class="calc-grid rise">
+    <div class="calc-copy">
+      <h2>Ein Rechenbeispiel</h2>
+      <p>So kann es für eine Familie aussehen, deren Mutter Pflegegrad 3 hat. Ein Beispiel, kein Angebot: Ihr tatsächlicher Preis hängt von Ihrer Situation ab.</p>
+      <p>Die Steuerermäßigung kommt nicht monatlich, sondern mit der Steuererklärung. Hier ist sie auf den Monat umgerechnet.</p>
+    </div>
+    <div class="ledger">
+      <p class="ledger-title">Beispiel bei Pflegegrad 3</p>
+      <dl>
+        <div><dt>24-Stunden-Betreuung</dt><dd>{eur(PREIS_AB)}</dd></div>
+        <div><dt>Pflegegeld</dt><dd class="minus">− {eur(beispiel_pg)}</dd></div>
+        <div><dt>Steuerermäßigung, umgerechnet</dt><dd class="minus">− ca. {eur(steuer_monat)}</dd></div>
+        <div class="total"><dt>Bleibt pro Monat</dt><dd>ca. {eur(effektiv)}</dd></div>
+      </dl>
+      <p class="small">Ohne Verhinderungspflege und Entlastungsbetrag gerechnet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section incl">
+  <div class="wrap">
+    <h2 class="rise">Was im Preis steckt und was Sie beitragen</h2>
+    <div class="two-col">
+      <div class="info-card rise">
+        <h3><i class="ph ph-check" aria-hidden="true"></i>Das bekommen Sie von uns</h3>
+        {checks(["Persönliche Beratung bei Ihnen zuhause", "Eine Betreuungskraft, die zu Ihrer Familie passt", "Legale Beschäftigung über Partneragenturen mit A1-Bescheinigung", "Persönliche Begleitung bei jedem Wechsel", "Zeitnaher Austausch, wenn es menschlich nicht passt", "Feste Ansprechpartner, auch über die Bürozeiten hinaus"])}
+      </div>
+      <div class="info-card rise">
+        <h3><i class="ph ph-house" aria-hidden="true"></i>Das stellen Sie bereit</h3>
+        {checks(["Ein eigenes, möbliertes Zimmer", "Einen Internetzugang", "Die Mitbenutzung von Bad und Küche"])}
+        <div class="alltag-cost"><i class="ph ph-hand-heart" aria-hidden="true"></i><p><strong>Nur stundenweise Hilfe nötig?</strong> Die Alltagsbegleitung kann über den Entlastungsbetrag laufen. <a href="leistungen.html#alltagsbegleitung">Zur Alltagsbegleitung</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rise"><h2>Fragen zu Kosten und Abrechnung</h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.</p></div>
+    <div class="rise">{kfaq_html}</div>
+  </div>
+</section>
+
+<section class="section contact" id="kontakt"><div class="wrap">{contact_block(dark=True)}</div></section>
+"""
+    return finalize(main, K_CSS, "kosten", "Kosten 24-Stunden-Pflege: Preise, Pflegegeld und Zuschüsse | Herzweg24",
+                    "Was kostet 24-Stunden-Pflege? Preise, Pflegegeld 2026, Verhinderungspflege, Entlastungsbetrag und Steuervorteil verständlich erklärt. Mit Rechenbeispiel.")
+
 INDEX = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herzweg24 Startseite: Entwürfe</title><meta name="robots" content="noindex">
@@ -1289,6 +1477,7 @@ a.card:hover { border-color: var(--red); }
 <ul>
 <li><a class="card" href="startseite.html" style="border-color:var(--red)"><strong>Startseite (aktuelle Version)</strong><span>Zusammengeführt aus A, B und C, mit Kurzzeitpflege, Alltagsbegleitung und Infoband.</span></a></li>
 <li><a class="card" href="leistungen.html"><strong>Leistungen</strong><span>24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung.</span></a></li>
+<li><a class="card" href="kosten.html"><strong>Kosten</strong><span>Preise, Zuschüsse, Rechenbeispiel und Fragen zur Abrechnung.</span></a></li>
 <li><a class="card" href="entwurf-a.html"><strong>Entwurf A: Geteilter Hero</strong><span>Text links auf Creme, großes Foto rechts, ruhig und warm. Schrift Figtree.</span></a></li>
 <li><a class="card" href="entwurf-b.html"><strong>Entwurf B: Foto mit Karte</strong><span>Großes Foto mit weißer Textkarte, weiche Formen, Ablauf auf roter Fläche. Schrift Lexend.</span></a></li>
 <li><a class="card" href="entwurf-c.html"><strong>Entwurf C: Klar und kantig</strong><span>Große Überschrift, Fotomosaik, feine Linien, eckige Formen. Schrift Albert Sans.</span></a></li>
@@ -1301,5 +1490,6 @@ if __name__ == "__main__":
     (ROOT / "entwurf-c.html").write_text(entwurf_c(), encoding="utf-8")
     (ROOT / "startseite.html").write_text(startseite(), encoding="utf-8")
     (ROOT / "leistungen.html").write_text(leistungen(), encoding="utf-8")
+    (ROOT / "kosten.html").write_text(kosten(), encoding="utf-8")
     (ROOT / "index.html").write_text(INDEX, encoding="utf-8")
     print("ok")
