@@ -1302,7 +1302,7 @@ K_CSS = L_CSS + """
 .aid-list .pg-inline { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; list-style: none; padding: 0; }
 .aid-list .pg-inline li { background: var(--cream); border-radius: 999px; padding: .4rem .9rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .aid-list .pg-inline strong { color: var(--red-dark); }
-.calc-band { padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); padding-inline: clamp(0rem, 2vw, 1.25rem); }
+.calc-band { padding-top: clamp(4.5rem, 3rem + 5vw, 8rem); padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); padding-inline: clamp(0rem, 2vw, 1.25rem); }
 .calc-grid { max-width: 1400px; margin-inline: auto; background: var(--red); color: #fff; border-radius: var(--radius); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6rem); }
 .calc-grid h2 { color: #fff; }
 .calc-copy p { color: rgb(255 255 255 / .92); margin-top: 1rem; max-width: 46ch; }
@@ -1432,7 +1432,7 @@ def kosten():
     <h2 class="rise">Was im Preis steckt und was Sie beitragen</h2>
     <div class="two-col">
       <div class="info-card rise">
-        <h3><i class="ph ph-check" aria-hidden="true"></i>Das bekommen Sie von uns</h3>
+        <h3><i class="ph ph-handshake" aria-hidden="true"></i>Das bekommen Sie von uns</h3>
         {checks(["Persönliche Beratung bei Ihnen zuhause", "Eine Betreuungskraft, die zu Ihrer Familie passt", "Legale Beschäftigung über Partneragenturen mit A1-Bescheinigung", "Persönliche Begleitung bei jedem Wechsel", "Zeitnaher Austausch, wenn es menschlich nicht passt", "Feste Ansprechpartner, auch über die Bürozeiten hinaus"])}
       </div>
       <div class="info-card rise">
