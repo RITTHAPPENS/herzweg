@@ -773,6 +773,7 @@ def entwurf_c():
 # Zusammengeführt nach Kundenwunsch (28.11.2026): Grundgerüst und Stil aus A,
 # Situationen aus B, Leistungen und Kurzzeitpflege aus C, plus Alltagsbegleitung und Infoband.
 INFO = "Platz für aktuelle Infos, zum Beispiel Urlaubszeiten oder freie Plätze in der Kurzzeitpflege."
+KI_LABEL = '<span class="ki-label">KI-generiert</span>'
 ALLTAG_REGIONEN = ["Stadt Amberg", "Landkreis Amberg-Sulzbach", "Stadt Weiden", "Landkreis Neustadt a. d. Waldnaab", "Landkreis Schwandorf"]
 ALLTAGSBEGLEITUNG = ["Gesellschaft, Gespräche und Spaziergänge", "Begleitung zu Arztterminen und Einkäufen", "Entlastung für pflegende Angehörige"]
 
@@ -809,6 +810,9 @@ F_CSS = A_CSS + """
 .short-logo { position: absolute; top: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem); width: clamp(96px, 9vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px -12px rgb(36 31 30 / .45); }
 .short-logo img { width: 100%; height: 100%; }
 .everyday { background: var(--cream); }
+.photo, .sit-card .photo { position: relative; }
+.ki-label { position: absolute; right: .75rem; bottom: .75rem; z-index: 2; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(28, 24, 22, .72); color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .01em; line-height: 1; pointer-events: none; }
+.ki-label .ph { font-size: .85rem; }
 .everyday-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .everyday-copy .everyday-box { margin-top: 2rem; }
 .everyday-media .photo { aspect-ratio: 4 / 3; }
@@ -842,9 +846,9 @@ def startseite():
     facts = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{s}</span></li>'
                     for (t, s), ic in zip(FACTS, ["ph-hand-heart", "ph-house", "ph-calendar-check"]))
     pics = [("rollator-betreuerin", "Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer"),
-            ("fotoalbum", "Ältere Dame blättert in einem Fotoalbum"),
+            ("demenz-ki", "Nachdenkliche ältere Dame am Tisch (KI-generiertes Bild)"),
             ("kraft-ehepaar", "Ältere Frau tröstet ihren erschöpften Mann auf dem Sofa")]
-    sit = "".join(f'<article class="sit-card r"><div class="photo">{img(p, a, 1800, 1350)}</div><div class="txt"><h3>{t}</h3><p>{d}</p></div></article>'
+    sit = "".join(f'<article class="sit-card r"><div class="photo">{img(p, a, 1800, 1350)}{KI_LABEL if p.endswith("-ki") else ""}</div><div class="txt"><h3>{t}</h3><p>{d}</p></div></article>'
                   for (t, d), (p, a) in zip(SITUATIONS, pics))
     steps = "".join(f'<li class="r"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
     qa = "".join(f'<div><dt>{q}</dt><dd>{a}</dd></div>' for q, a in QUESTIONS)
@@ -856,7 +860,7 @@ def startseite():
       <p class="lead rise">{SUB}</p>
       <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
     </div>
-    <div class="hero-media rise">{img("beratung-tisch", "Tochter und Mutter besprechen Unterlagen am Küchentisch", 1800, 1200, eager=True)}</div>
+    <div class="hero-media rise">{img("beratung-ki", "Beraterin und ältere Dame besprechen Unterlagen am Tisch (KI-generiertes Bild)", 1536, 1024, eager=True)}{KI_LABEL}</div>
   </div>
 </section>
 <section class="facts" aria-label="Das Wichtigste auf einen Blick"><div class="wrap"><ul data-group>{facts}</ul></div></section>

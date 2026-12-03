@@ -146,6 +146,9 @@
 .short-logo { position: absolute; top: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem); width: clamp(96px, 9vw, 132px); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 10px 24px -12px rgb(36 31 30 / .45); }
 .short-logo img { width: 100%; height: 100%; }
 .everyday { background: var(--cream); }
+.photo, .sit-card .photo { position: relative; }
+.ki-label { position: absolute; right: .75rem; bottom: .75rem; z-index: 2; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(28, 24, 22, .72); color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .01em; line-height: 1; pointer-events: none; }
+.ki-label .ph { font-size: .85rem; }
 .everyday-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .everyday-copy .everyday-box { margin-top: 2rem; }
 .everyday-media .photo { aspect-ratio: 4 / 3; }
@@ -203,7 +206,7 @@
       <p class="lead rise">Wir vermitteln Betreuungskräfte, die bei Ihren Angehörigen einziehen. Persönlich begleitet von uns, einer Familie aus Ammerthal.</p>
       <div class="hero-actions rise"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a><a class="btn btn-ghost" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a></div>
     </div>
-    <div class="hero-media rise"><img src="assets/img/beratung-tisch.jpg" width="1800" height="1200" alt="Tochter und Mutter besprechen Unterlagen am Küchentisch" fetchpriority="high" class=""></div>
+    <div class="hero-media rise"><img src="assets/img/beratung-ki.jpg" width="1536" height="1024" alt="Beraterin und ältere Dame besprechen Unterlagen am Tisch (KI-generiertes Bild)" fetchpriority="high" class=""><span class="ki-label">KI-generiert</span></div>
   </div>
 </section>
 <section class="facts" aria-label="Das Wichtigste auf einen Blick"><div class="wrap"><ul data-group><li class="r"><i class="ph ph-hand-heart" aria-hidden="true"></i><strong>Familienbetrieb aus Ammerthal</strong><span>Elena, Alexandra und Ralf Fanderl</span></li><li class="r"><i class="ph ph-house" aria-hidden="true"></i><strong>Beratung bei Ihnen zuhause</strong><span>im Umkreis von ca. 50 km um Amberg</span></li><li class="r"><i class="ph ph-calendar-check" aria-hidden="true"></i><strong>In 5 bis 10 Tagen vor Ort</strong><span>oder zu Ihrem Wunschtermin</span></li></ul></div></section>
@@ -211,7 +214,7 @@
 <section class="section">
   <div class="wrap">
     <div class="center-head rise"><h2>Wenn es zuhause allein nicht mehr geht</h2><p class="lead">Eine 24-Stunden-Betreuung hilft, damit Ihre Angehörigen in ihrem Zuhause bleiben können.</p></div>
-    <div class="sit-cards" data-group><article class="sit-card r"><div class="photo"><img src="assets/img/rollator-betreuerin.jpg" width="1800" height="1350" alt="Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer" loading="lazy" class=""></div><div class="txt"><h3>Nach dem Krankenhaus</h3><p>Die Entlassung steht bevor, aber allein klappt der Alltag noch nicht.</p></div></article><article class="sit-card r"><div class="photo"><img src="assets/img/fotoalbum.jpg" width="1800" height="1350" alt="Ältere Dame blättert in einem Fotoalbum" loading="lazy" class=""></div><div class="txt"><h3>Bei Demenz</h3><p>Ihre Mutter oder Ihr Vater braucht Orientierung und jemanden, der rund um die Uhr da ist.</p></div></article><article class="sit-card r"><div class="photo"><img src="assets/img/kraft-ehepaar.jpg" width="1800" height="1350" alt="Ältere Frau tröstet ihren erschöpften Mann auf dem Sofa" loading="lazy" class=""></div><div class="txt"><h3>Wenn Ihre Kraft nicht mehr reicht</h3><p>Sie pflegen selbst und merken, dass es so nicht weitergehen kann.</p></div></article></div>
+    <div class="sit-cards" data-group><article class="sit-card r"><div class="photo"><img src="assets/img/rollator-betreuerin.jpg" width="1800" height="1350" alt="Betreuer stützt einen älteren Herrn mit Rollator im Wohnzimmer" loading="lazy" class=""></div><div class="txt"><h3>Nach dem Krankenhaus</h3><p>Die Entlassung steht bevor, aber allein klappt der Alltag noch nicht.</p></div></article><article class="sit-card r"><div class="photo"><img src="assets/img/demenz-ki.jpg" width="1800" height="1350" alt="Nachdenkliche ältere Dame am Tisch (KI-generiertes Bild)" loading="lazy" class=""><span class="ki-label">KI-generiert</span></div><div class="txt"><h3>Bei Demenz</h3><p>Ihre Mutter oder Ihr Vater braucht Orientierung und jemanden, der rund um die Uhr da ist.</p></div></article><article class="sit-card r"><div class="photo"><img src="assets/img/kraft-ehepaar.jpg" width="1800" height="1350" alt="Ältere Frau tröstet ihren erschöpften Mann auf dem Sofa" loading="lazy" class=""></div><div class="txt"><h3>Wenn Ihre Kraft nicht mehr reicht</h3><p>Sie pflegen selbst und merken, dass es so nicht weitergehen kann.</p></div></article></div>
   </div>
 </section>
 
