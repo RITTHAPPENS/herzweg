@@ -1064,12 +1064,13 @@ def nav_html(active):
                        f'<div class="subnav" id="subnav-leistungen">{subs}</div></div>')
         else:
             out.append(f'<a href="{u}"{cur}><span>{t}</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>')
-    out.append('<a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>')
+    kc = ' aria-current="page"' if active == "kontakt" else ''
+    out.append(f'<a href="kontakt.html" class="nav-mobile-only"{kc}><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>')
     return "".join(out)
 
 FOOT_LINKS = [("Leistungen", "leistungen.html"), ("24-Stunden-Betreuung", "leistungen.html#24-stunden-betreuung"),
               ("Kurzzeitbetreuung", "leistungen.html#kurzzeitbetreuung"), ("Alltagsbegleitung", "leistungen.html#alltagsbegleitung"),
-              ("Kosten", "kosten.html"), ("Betreuungskräfte", "betreuungskraefte.html"), ("Über uns", "ueber-uns.html"), ("Kontakt", "#kontakt")]
+              ("Kosten", "kosten.html"), ("Betreuungskräfte", "betreuungskraefte.html"), ("Über uns", "ueber-uns.html"), ("Kontakt", "kontakt.html")]
 
 def finalize(main, css, active, title, desc):
     info = f'<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></div></div>\n'
@@ -1806,6 +1807,135 @@ def betreuungskraefte():
     return finalize(main, BK_CSS, "bk", "Betreuungskräfte: wer zu Ihnen kommt | Herzweg24",
                     "Wer sind die Betreuungskräfte von Herzweg24? Herkunft, rechtliche Absicherung mit A1-Bescheinigung, Freizeit, Wünsche und Wechsel. Persönlich begleitet aus Ammerthal.")
 
+# ---------------------------------------------------------------- Kontakt
+MAPS = "https://www.google.com/maps/search/?api=1&query=Kotzheimer+Stra%C3%9Fe+2%2C+92260+Ammerthal"
+KT_CSS = U_CSS + """
+.kontakt-hero .hero-grid { align-items: center; min-height: 0; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
+.kontakt-hero .channels { margin-right: max(1.25rem, calc((100vw - 1200px) / 2)); }
+@media (max-width: 960px) { .kontakt-hero .channels { margin: 0 1.25rem; } }
+.kontakt-hero .hero-copy h1 { max-width: 17ch; }
+.kontakt-hero h1 .accent { display: block; }
+.channels { background: #fff; border-radius: var(--radius); padding: .5rem; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgb(122 53 54 / .45); }
+.status { display: flex; align-items: flex-start; gap: .65rem; margin: .4rem .4rem .5rem; padding: .85rem 1rem; border-radius: 12px; background: var(--cream); font-size: .98rem; line-height: 1.45; }
+.status .ph { flex: none; margin-top: .1rem; font-size: 1.15rem; color: var(--red); }
+.status strong { color: var(--ink); }
+.status[data-open="true"] .ph { color: var(--red-dark); }
+.channel { display: grid; grid-template-columns: 3rem 1fr auto; gap: .1rem 1rem; align-items: center; padding: 1rem 1rem; border-radius: 12px; color: var(--ink); text-decoration: none; transition: background-color 180ms var(--ease-out); }
+.channel + .channel { border-top: 1px solid var(--line); }
+.channel small { grid-column: 2; grid-row: 1; }
+.channel strong { grid-column: 2; grid-row: 2; }
+.channel .go { grid-column: 3; grid-row: 1 / 3; }
+.channel > .ph:first-child { grid-column: 1; grid-row: 1 / 3; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: var(--cream); color: var(--red); font-size: 1.35rem; }
+.channel small { font-size: .92rem; color: var(--ink-soft); }
+.channel strong { font-family: var(--display); font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.channel.main strong { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); }
+.channel .go { color: var(--red); font-size: 1.2rem; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .channel:hover { background: var(--cream); } .channel:hover .go { transform: translateX(3px); } }
+.channel:active { transform: scale(.99); }
+.channel:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.prep-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.prep-grid .lead { margin-top: 1rem; }
+.prep-list { list-style: none; margin: 0; padding: 0; counter-reset: prep; }
+.prep-list li { display: grid; grid-template-columns: 2.25rem 1fr; gap: .2rem .9rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.prep-list li:last-child { border-bottom: 1px solid var(--line); }
+.prep-list .ph { grid-row: span 2; font-size: 1.5rem; color: var(--red); margin-top: .1rem; }
+.prep-list strong { font-family: var(--display); font-size: 1.15rem; }
+.prep-list span { color: var(--ink-soft); }
+.prep-note { margin-top: 1.5rem; color: var(--ink-soft); }
+.region-band.visit-band { padding-top: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.visit-copy .chip-list { margin-top: 1.25rem; }
+.office .btn-row { display: grid; gap: .6rem; margin-top: 1.5rem; }
+@media (max-width: 960px) { .prep-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .channel { grid-template-columns: 2.5rem 1fr auto; gap: .1rem .8rem; padding: .9rem .7rem; } .channel > .ph:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.15rem; } }
+"""
+
+KT_JS = """<script>
+(function () {
+  var el = document.getElementById('status'); if (!el) return;
+  var p = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  var g = function (t) { var x = p.find(function (q) { return q.type === t; }); return x ? x.value : ''; };
+  var d = g('weekday').replace('.', ''), m = parseInt(g('hour'), 10) * 60 + parseInt(g('minute'), 10);
+  var end = { Mo: 18, Di: 18, Mi: 18, Do: 18, Fr: 12, Sa: 12 }[d];
+  var open = end && m >= 540 && m < end * 60;
+  el.dataset.open = open;
+  el.querySelector('span').innerHTML = open
+    ? '<strong>Wir sind gerade im Büro.</strong> Rufen Sie einfach an, heute bis ' + end + ' Uhr.'
+    : '<strong>Gerade außerhalb der Bürozeiten.</strong> Schreiben Sie uns per WhatsApp oder fordern Sie einen Rückruf an, wir melden uns.';
+})();
+</script>
+</body>"""
+
+def kontakt():
+    channels = f"""<div class="channels rise">
+  <p class="status" id="status" role="status"><i class="ph ph-clock" aria-hidden="true"></i><span>Mo bis Do 9 bis 18 Uhr, Fr und Sa 9 bis 12 Uhr</span></p>
+  <a class="channel main" href="{TEL}" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i><small>Telefon im Büro</small><strong>09628 7409897</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
+  <a class="channel" href="{WA}" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><small>WhatsApp oder Mobil</small><strong>0170 5248684</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
+  <a class="channel" href="mailto:info@herzweg24.de"><i class="ph ph-envelope-simple" aria-hidden="true"></i><small>E-Mail</small><strong>info@herzweg24.de</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
+  <a class="channel" href="{FORM}" target="_blank" rel="noopener" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><small>Wir rufen Sie zurück</small><strong>Rückruf anfordern</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
+</div>"""
+    prep = [("ph-users-three", "Wer Unterstützung braucht", "Und wie es ihm oder ihr gerade geht, im Alltag und gesundheitlich."),
+            ("ph-info", "Ob ein Pflegegrad vorliegt", "Oder ob er beantragt ist. Davon hängen die Zuschüsse der Pflegekasse ab."),
+            ("ph-calendar-check", "Ab wann Hilfe gebraucht wird", "Zum Beispiel ab der Entlassung aus dem Krankenhaus."),
+            ("ph-bed", "Wie die Wohnsituation ist", "Für die 24-Stunden-Betreuung braucht die Betreuungskraft ein eigenes Zimmer."),
+            ("ph-heart", "Was Ihnen wichtig ist", "Etwa Deutschkenntnisse, Führerschein oder Nichtraucher.")]
+    prep_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{d}</span></li>' for ic, t, d in prep)
+    kfaq = [("Kostet die Beratung etwas?", "Nein. Das erste Gespräch ist kostenlos und unverbindlich, am Telefon oder bei Ihnen zuhause."),
+            ("Wie schnell kann eine Betreuungskraft da sein?", "In der Regel 5 bis 10 Tage nach dem Beratungsgespräch. Wenn es eilt, sagen Sie es uns gleich beim ersten Anruf."),
+            ("Was, wenn ich außerhalb der Bürozeiten anrufe?", "Schreiben Sie uns per WhatsApp oder fordern Sie einen Rückruf an. Wir melden uns, sobald wir wieder im Büro sind."),
+            ("Kommen Sie auch zu uns nach Hause?", "Ja. Im Umkreis von etwa 50 km um Amberg beraten wir Sie gern vor Ort. Weiter entfernt beraten wir am Telefon und vermitteln ebenfalls.")]
+    kfaq_html = '<div class="faq-list">' + "".join(f'<details><summary>{q}<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">{a}</p></details>' for q, a in kfaq) + "</div>"
+    main = f"""
+<section class="hero page-split kontakt-hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rise">Rufen Sie uns an. <span class="accent">Wir nehmen uns Zeit.</span></h1>
+      <p class="lead rise">Kostenlos und unverbindlich. Am Telefon sprechen Sie direkt mit Alexandra, Elena oder Ralf, nicht mit einem Callcenter.</p>
+    </div>
+    {channels}
+  </div>
+</section>
+
+<section class="section" id="vorbereitung">
+  <div class="wrap prep-grid">
+    <div class="rise">
+      <h2>Das hilft uns beim ersten Gespräch</h2>
+      <p class="lead">Sie müssen nichts vorbereiten. Wenn Sie zu diesen Punkten schon etwas sagen können, finden wir schneller die passende Lösung.</p>
+      <p class="prep-note">Was noch offen ist, klären wir gemeinsam.</p>
+    </div>
+    <ul class="prep-list" data-group>{prep_html}</ul>
+  </div>
+</section>
+
+<section class="region-band visit-band" id="anfahrt">
+  <div class="region-grid rise">
+    <div class="region-copy visit-copy">
+      <h2>Unser Büro in Ammerthal</h2>
+      <p>Hier sitzen wir, planen die Einsätze und sind für Sie am Telefon. Für ein persönliches Gespräch kommen wir auch gern zu Ihnen nach Hause, im Umkreis von etwa 50 km um Amberg.</p>
+      <ul class="chip-list">{"".join(f"<li>{p.strip()}</li>" for p in PLACES.replace(" und ", ", ").split(","))}</ul>
+    </div>
+    <div class="office">
+      <h3><i class="ph ph-map-pin" aria-hidden="true"></i>Adresse und Bürozeiten</h3>
+      <address>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2<br>92260 Ammerthal</address>
+      <dl>
+        <div><dt>Mo bis Do</dt><dd>9 bis 18 Uhr</dd></div>
+        <div><dt>Fr und Sa</dt><dd>9 bis 12 Uhr</dd></div>
+      </dl>
+      <div class="btn-row"><a class="btn btn-primary" href="{MAPS}" target="_blank" rel="noopener"><i class="ph ph-car-profile" aria-hidden="true"></i>Route planen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rise"><h2>Kurz gefragt</h2><p class="lead">Alles Weitere besprechen wir am besten am Telefon.</p></div>
+    <div class="rise">{kfaq_html}</div>
+  </div>
+</section>
+"""
+    html = finalize(main, KT_CSS, "kontakt", "Kontakt: Beratung anfragen | Herzweg24 Ammerthal",
+                    "Herzweg24 erreichen: Telefon 09628 7409897, WhatsApp, E-Mail oder Rückruf. Büro in Ammerthal, Mo bis Do 9 bis 18 Uhr, Fr und Sa 9 bis 12 Uhr.")
+    return html.replace("</body>", KT_JS, 1)
+
 INDEX = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herzweg24 Startseite: Entwürfe</title><meta name="robots" content="noindex">
@@ -1830,6 +1960,7 @@ a.card:hover { border-color: var(--red); }
 <li><a class="card" href="kosten.html"><strong>Kosten</strong><span>Preise, Zuschüsse, Rechenbeispiel und Fragen zur Abrechnung.</span></a></li>
 <li><a class="card" href="ueber-uns.html"><strong>Über uns</strong><span>Team, Geschichte, Werte und Einsatzgebiet.</span></a></li>
 <li><a class="card" href="betreuungskraefte.html"><strong>Betreuungskräfte</strong><span>Wer zu Ihnen kommt, rechtliche Absicherung, Freizeit, Wünsche und Wechsel.</span></a></li>
+<li><a class="card" href="kontakt.html"><strong>Kontakt</strong><span>Alle Wege zu uns, Bürozeiten, Anfahrt und was beim ersten Gespräch hilft.</span></a></li>
 <li><a class="card" href="entwurf-a.html"><strong>Entwurf A: Geteilter Hero</strong><span>Text links auf Creme, großes Foto rechts, ruhig und warm. Schrift Figtree.</span></a></li>
 <li><a class="card" href="entwurf-b.html"><strong>Entwurf B: Foto mit Karte</strong><span>Großes Foto mit weißer Textkarte, weiche Formen, Ablauf auf roter Fläche. Schrift Lexend.</span></a></li>
 <li><a class="card" href="entwurf-c.html"><strong>Entwurf C: Klar und kantig</strong><span>Große Überschrift, Fotomosaik, feine Linien, eckige Formen. Schrift Albert Sans.</span></a></li>
@@ -1845,5 +1976,6 @@ if __name__ == "__main__":
     (ROOT / "kosten.html").write_text(kosten(), encoding="utf-8")
     (ROOT / "ueber-uns.html").write_text(ueber_uns(), encoding="utf-8")
     (ROOT / "betreuungskraefte.html").write_text(betreuungskraefte(), encoding="utf-8")
+    (ROOT / "kontakt.html").write_text(kontakt(), encoding="utf-8")
     (ROOT / "index.html").write_text(INDEX, encoding="utf-8")
     print("ok")
