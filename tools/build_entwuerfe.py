@@ -1815,6 +1815,15 @@ KT_CSS = U_CSS + """
 @media (max-width: 960px) { .kontakt-hero .channels { margin: 0 1.25rem; } }
 .kontakt-hero .hero-copy h1 { max-width: 17ch; }
 .kontakt-hero h1 .accent { display: block; }
+.people-row { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+.avatars { display: flex; flex: none; }
+.avatars img { width: 4rem; height: 4rem; border-radius: 999px; object-fit: cover; border: 3px solid var(--cream); box-shadow: 0 6px 16px -8px rgb(122 53 54 / .5); }
+.avatars img:first-child { width: 4.75rem; height: 4.75rem; position: relative; z-index: 2; }
+.avatars img + img { margin-left: -1rem; align-self: flex-end; }
+.avatars img:nth-child(2) { z-index: 1; }
+.people-row p { display: grid; gap: .1rem; line-height: 1.35; }
+.people-row strong { font-family: var(--display); font-size: 1.1rem; }
+.people-row span { color: var(--ink-soft); font-size: .98rem; }
 .channels { background: #fff; border-radius: var(--radius); padding: .5rem; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgb(122 53 54 / .45); }
 .status { display: flex; align-items: flex-start; gap: .65rem; margin: .4rem .4rem .5rem; padding: .85rem 1rem; border-radius: 12px; background: var(--cream); font-size: .98rem; line-height: 1.45; }
 .status .ph { flex: none; margin-top: .1rem; font-size: 1.15rem; color: var(--red); }
@@ -1889,7 +1898,11 @@ def kontakt():
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 class="rise">Rufen Sie uns an. <span class="accent">Wir nehmen uns Zeit.</span></h1>
-      <p class="lead rise">Kostenlos und unverbindlich. Am Telefon sprechen Sie direkt mit Alexandra, Elena oder Ralf, nicht mit einem Callcenter.</p>
+      <p class="lead rise">Kostenlos und unverbindlich. Am Telefon sprechen Sie direkt mit uns, nicht mit einem Callcenter.</p>
+      <div class="people-row rise">
+        <div class="avatars">{"".join(f'<img src="assets/img/{f}-rund.jpg" width="320" height="320" alt="{n}">' for n, r, f in [PEOPLE[2], PEOPLE[0], PEOPLE[1]])}</div>
+        <p><strong>Ralf, Alexandra und Elena Fanderl</strong><span>Ihr Familienbetrieb in Ammerthal</span></p>
+      </div>
     </div>
     {channels}
   </div>
