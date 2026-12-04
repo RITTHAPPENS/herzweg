@@ -409,10 +409,11 @@ fieldset.f-field { border: 0; margin: 0 0 1.35rem; padding: 0; min-width: 0; }
 .kontakt-hero h1 .accent { display: block; }
 .people-row { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
 .avatars { display: flex; flex: none; }
-.avatars img { width: 4rem; height: 4rem; border-radius: 999px; object-fit: cover; border: 3px solid var(--cream); box-shadow: 0 6px 16px -8px rgb(122 53 54 / .5); }
-.avatars img:first-child { width: 4.75rem; height: 4.75rem; position: relative; z-index: 2; }
-.avatars img + img { margin-left: -1rem; align-self: flex-end; }
-.avatars img:nth-child(2) { z-index: 1; }
+.avatars img { width: 4.25rem; height: 4.25rem; border-radius: 999px; object-fit: cover; border: 3px solid var(--cream); box-shadow: 0 6px 16px -8px rgb(122 53 54 / .5); }
+.avatars img { position: relative; }
+.avatars img + img { margin-left: -.85rem; }
+.avatars img:nth-child(1) { z-index: 3; }
+.avatars img:nth-child(2) { z-index: 2; }
 .people-row p { display: grid; gap: .1rem; line-height: 1.35; }
 .people-row strong { font-family: var(--display); font-size: 1.1rem; }
 .people-row span { color: var(--ink-soft); font-size: .98rem; }
