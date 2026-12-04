@@ -339,6 +339,69 @@
   .region-grid { border-radius: 0; }
 }
 
+.form-sec { scroll-margin-top: 6rem; }
+.form-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.form-grid .lead { margin-top: 1rem; }
+@media (min-width: 961px) { .form-intro { position: sticky; top: 7rem; } }
+.form-promise { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.form-promise li { display: flex; gap: .7rem; align-items: flex-start; color: var(--ink-soft); }
+.form-promise .ph { color: var(--red); font-size: 1.25rem; margin-top: .15rem; }
+.lead-form { background: #fff; border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.5rem); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgb(122 53 54 / .45); }
+.lead-form .req-note { font-size: .95rem; color: var(--ink-soft); margin-bottom: 1.5rem; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; column-gap: 1.25rem; }
+@supports (grid-template-rows: subgrid) { .f-row > .f-field { grid-row: span 3; grid-template-rows: subgrid; row-gap: .45rem; } .f-row .f-field > label { align-self: end; } }
+.f-field { display: grid; gap: .45rem; margin-bottom: 1.35rem; align-content: start; }
+.f-field > label, .f-field legend { font-weight: 600; color: var(--ink); font-size: 1rem; padding: 0; }
+.f-field .opt { font-weight: 400; color: var(--ink-soft); }
+.f-field input[type=text], .f-field input[type=tel], .f-field input[type=email], .f-field input[type=date], .f-field textarea {
+  width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink); background: #fff; border: 1.5px solid #b8a9a5; border-radius: 12px; padding: .8rem .95rem; min-height: 3.1rem;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.f-field textarea { min-height: 7.5rem; resize: vertical; line-height: 1.5; }
+.f-field input::placeholder, .f-field textarea::placeholder { color: #776966; }
+.f-field input:focus, .f-field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgb(174 84 82 / .2); }
+.f-field input[aria-invalid="true"], .f-field textarea[aria-invalid="true"] { border-color: var(--red-dark); background: #fff8f7; }
+.f-hint { font-size: .92rem; color: var(--ink-soft); }
+.f-error { display: none; align-items: center; gap: .4rem; font-size: .95rem; font-weight: 600; color: var(--red-dark); }
+.f-error .ph { font-size: 1.05rem; }
+.f-field.has-error .f-error { display: flex; }
+fieldset.f-field { border: 0; margin: 0 0 1.35rem; padding: 0; min-width: 0; }
+.choices { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .6rem; }
+.choice { position: relative; display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; border: 1.5px solid #b8a9a5; border-radius: 12px; cursor: pointer; font-weight: 500; line-height: 1.3; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.choice input { appearance: none; flex: none; width: 1.2rem; height: 1.2rem; margin: 0; border: 1.5px solid #8f7f7b; border-radius: 999px; display: grid; place-items: center; transition: border-color 160ms var(--ease-out); }
+.choice input::after { content: ""; width: .6rem; height: .6rem; border-radius: 999px; background: var(--red); transform: scale(0); transition: transform 180ms var(--ease-out); }
+.choice input:checked { border-color: var(--red); }
+.choice input:checked::after { transform: scale(1); }
+.choice:has(input:checked) { border-color: var(--red); background: var(--cream); }
+.choice:has(input:focus-visible) { box-shadow: 0 0 0 3px rgb(174 84 82 / .25); }
+@media (hover: hover) and (pointer: fine) { .choice:hover { border-color: var(--red); } }
+.f-field.has-error .choice { border-color: var(--red-dark); }
+.consent { display: grid; grid-template-columns: 1.35rem 1fr; gap: .75rem; align-items: start; cursor: pointer; font-weight: 400 !important; color: var(--ink-soft) !important; line-height: 1.5; }
+.consent input { appearance: none; width: 1.35rem; height: 1.35rem; margin: .1rem 0 0; border: 1.5px solid #8f7f7b; border-radius: 6px; display: grid; place-items: center; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.consent input::after { content: ""; width: .35rem; height: .65rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px) scale(0); transition: transform 160ms var(--ease-out); }
+.consent input:checked { background: var(--red); border-color: var(--red); }
+.consent input:checked::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+.consent input:focus-visible { box-shadow: 0 0 0 3px rgb(174 84 82 / .25); }
+.consent a { color: var(--red-dark); }
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.form-submit { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; }
+.form-submit .btn { min-width: 14rem; }
+.form-submit .btn[disabled] { opacity: .7; cursor: progress; }
+.form-submit small { color: var(--ink-soft); font-size: .92rem; }
+.form-alert { display: none; gap: .6rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 12px; background: #fff3f1; color: var(--red-dark); font-weight: 600; margin-bottom: 1.25rem; }
+.form-alert.show { display: flex; }
+.form-alert .ph { font-size: 1.2rem; margin-top: .1rem; }
+.form-done { display: none; text-align: left; }
+.form-done .ph-check { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: var(--cream); color: var(--red); font-size: 1.6rem; margin-bottom: 1.25rem; }
+.form-done h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); }
+.form-done p { color: var(--ink-soft); margin-top: .75rem; }
+.form-done .hero-actions { margin-top: 1.5rem; }
+.lead-form.sent form { display: none; }
+.lead-form.sent .form-done { display: block; animation: doneIn 420ms var(--ease-out) both; }
+@keyframes doneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lead-form.sent .form-done { animation: none; } .choice input::after, .consent input::after { transition: none; } }
+@media (max-width: 960px) { .form-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .f-row { grid-template-columns: 1fr; grid-template-rows: none; gap: 0; } .f-row > .f-field { grid-row: auto; grid-template-rows: none; } .choices { grid-template-columns: 1fr; } .form-submit .btn { width: 100%; } }
+
 .kontakt-hero .hero-grid { align-items: center; min-height: 0; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .kontakt-hero .channels { margin-right: max(1.25rem, calc((100vw - 1200px) / 2)); }
 @media (max-width: 960px) { .kontakt-hero .channels { margin: 0 1.25rem; } }
@@ -447,7 +510,7 @@
       </div>
     </nav>
     <a class="header-phone" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>09628 7409897</a>
-    <a class="btn btn-primary header-cta" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+    <a class="btn btn-primary header-cta" href="kontakt.html#anfrage" data-conversion="formular">Rückruf anfordern</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><i class="ph ph-list" aria-hidden="true"></i></button>
   </div>
 </header>
@@ -468,8 +531,95 @@
   <a class="channel main" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i><small>Telefon im Büro</small><strong>09628 7409897</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
   <a class="channel" href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><small>WhatsApp oder Mobil</small><strong>0170 5248684</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
   <a class="channel" href="mailto:info@herzweg24.de"><i class="ph ph-envelope-simple" aria-hidden="true"></i><small>E-Mail</small><strong>info@herzweg24.de</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
-  <a class="channel" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><small>Wir rufen Sie zurück</small><strong>Rückruf anfordern</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
+  <a class="channel" href="kontakt.html#anfrage" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><small>Wir rufen Sie zurück</small><strong>Kontaktformular</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
 </div>
+  </div>
+</section>
+
+
+<section class="section form-sec" id="anfrage">
+  <div class="wrap form-grid">
+    <div class="form-intro rise">
+      <h2>Kostenlose Kontaktanfrage</h2>
+      <p class="lead">Teilen Sie uns kurz mit, wie wir Sie erreichen können und wo die Betreuung benötigt wird. Wir melden uns persönlich und unverbindlich bei Ihnen.</p>
+      <ul class="form-promise">
+        <li><i class="ph ph-check" aria-hidden="true"></i>Kostenlos und unverbindlich</li>
+        <li><i class="ph ph-check" aria-hidden="true"></i>Sie sprechen direkt mit Ralf, Alexandra oder Elena</li>
+        <li><i class="ph ph-check" aria-hidden="true"></i>Ihre Angaben nutzen wir nur für Ihre Anfrage</li>
+      </ul>
+    </div>
+    <div class="lead-form rise" id="anfrage-form">
+      <form action="#" method="post" novalidate>
+        <p class="req-note">Alle Felder außer der Nachricht sind Pflichtfelder.</p>
+        <p class="form-alert" role="alert"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+        <div class="f-field" data-field="name" data-crm-label="Vor- Familienname">
+          <label for="f-name">Vor- und Familienname</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="f-error" id="e-name"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+        </div>
+        <div class="f-row">
+          <div class="f-field" data-field="telefon" data-crm-label="Telefonnummer des Ansprechpartners">
+            <label for="f-tel">Telefonnummer des Ansprechpartners</label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-tel">
+            <p class="f-error" id="e-tel"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+          </div>
+          <div class="f-field" data-field="email" data-crm-label="E-Mail-Adresse des Ansprechpartners">
+            <label for="f-mail">E-Mail-Adresse des Ansprechpartners</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail">
+            <p class="f-error" id="e-mail"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-field" data-field="einsatzort" data-crm-label="Einsatzort der Betreuung (PLZ und Ort)">
+            <label for="f-ort">Einsatzort der Betreuung (PLZ und Ort)</label>
+            <input id="f-ort" name="einsatzort" type="text" autocomplete="off" placeholder="z. B. 92260 Ammerthal" required aria-describedby="e-ort">
+            <p class="f-error" id="e-ort"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+          </div>
+          <div class="f-field" data-field="beginn" data-crm-label="Gewünschter Betreuungsbeginn">
+            <label for="f-beginn">Gewünschter Betreuungsbeginn</label>
+            <input id="f-beginn" name="beginn" type="date" required aria-describedby="e-beginn">
+            <p class="f-error" id="e-beginn"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+          </div>
+        </div>
+        <fieldset class="f-field" data-field="kontaktweg" data-crm-label="Wie dürfen wir Sie bevorzugt kontaktieren?" aria-describedby="e-weg">
+          <legend>Wie dürfen wir Sie bevorzugt kontaktieren?</legend>
+          <div class="choices" style="--n:3">
+            <label class="choice"><input type="radio" name="kontaktweg" value="Telefon">Telefon</label>
+            <label class="choice"><input type="radio" name="kontaktweg" value="E-Mail">E-Mail</label>
+            <label class="choice"><input type="radio" name="kontaktweg" value="Telefon oder E-Mail">Telefon oder E-Mail</label>
+          </div>
+          <p class="f-error" id="e-weg"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+        </fieldset>
+        <fieldset class="f-field" data-field="fragebogen" data-crm-label="Möchten Sie unseren ausführlichen Fragebogen erhalten?" aria-describedby="e-frage">
+          <legend>Möchten Sie unseren ausführlichen Fragebogen erhalten?</legend>
+          <div class="choices" style="--n:2">
+            <label class="choice"><input type="radio" name="fragebogen" value="Ja, bitte per E-Mail zusenden">Ja, bitte per E-Mail zusenden</label>
+            <label class="choice"><input type="radio" name="fragebogen" value="Nein, zunächst persönliche Beratung">Nein, zunächst persönliche Beratung</label>
+          </div>
+          <p class="f-error" id="e-frage"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+        </fieldset>
+        <div class="f-field" data-field="nachricht" data-crm-label="Ihre Nachricht oder weitere Hinweise">
+          <label for="f-msg">Ihre Nachricht oder weitere Hinweise <span class="opt">(optional)</span></label>
+          <textarea id="f-msg" name="nachricht" rows="4" aria-describedby="h-msg"></textarea>
+          <p class="f-hint" id="h-msg">Zum Beispiel Pflegegrad, Wohnsituation oder besondere Wünsche.</p>
+        </div>
+        <div class="f-field" data-field="datenschutz" data-crm-label="Datenschutzeinwilligung">
+          <label class="consent"><input type="checkbox" name="datenschutz" value="Ja" aria-describedby="e-ds"><span>Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
+          <p class="f-error" id="e-ds"><i class="ph ph-info" aria-hidden="true"></i><span></span></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="seite"><input type="hidden" name="gclid"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+        <div class="form-submit">
+          <button class="btn btn-primary" type="submit" data-conversion="formular">Anfrage absenden</button>
+        </div>
+      </form>
+      <div class="form-done" role="status">
+        <i class="ph ph-check" aria-hidden="true"></i>
+        <h3 tabindex="-1">Danke, Ihre Anfrage ist bei uns angekommen.</h3>
+        <p>Wir melden uns persönlich bei Ihnen, so wie Sie es gewünscht haben. Wenn es eilt, rufen Sie uns gern direkt an.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -525,7 +675,7 @@
 <nav class="mobile-bar" aria-label="Schnellkontakt">
   <a class="call" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Anrufen</a>
   <a href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</a>
-  <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Rückruf</a>
+  <a href="kontakt.html#anfrage" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Rückruf</a>
 </nav>
 <script>
 (function () {
@@ -550,6 +700,10 @@
 </script>
 <script>
 (function () {
+  // gclid und UTM-Parameter beim Einstieg merken, damit das Kontaktformular sie mitsenden kann
+  try { var q = new URLSearchParams(location.search), a = JSON.parse(sessionStorage.getItem('hw_attr') || '{}'), c = false;
+    ['gclid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) { a[k] = q.get(k); c = true; } });
+    if (c) sessionStorage.setItem('hw_attr', JSON.stringify(a)); } catch (e) {}
   document.querySelectorAll('.nav-group').forEach(function (g) {
     var b = g.querySelector('.sub-toggle');
     function set(o) { g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }
@@ -573,6 +727,71 @@
   el.querySelector('span').innerHTML = open
     ? '<strong>Wir sind gerade im Büro.</strong> Rufen Sie einfach an, heute bis ' + end + ' Uhr.'
     : '<strong>Gerade außerhalb der Bürozeiten.</strong> Schreiben Sie uns per WhatsApp oder fordern Sie einen Rückruf an, wir melden uns.';
+})();
+</script>
+<script>
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  var wrap = document.getElementById('anfrage-form'); if (!wrap) return;
+  var form = wrap.querySelector('form'), started = false;
+  var msgs = {
+    name: 'Bitte geben Sie Ihren Vor- und Familiennamen ein.',
+    telefon: 'Bitte geben Sie eine Telefonnummer ein, unter der wir Sie erreichen.',
+    email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.',
+    einsatzort: 'Bitte geben Sie PLZ und Ort an, wo die Betreuung gebraucht wird.',
+    beginn: 'Bitte wählen Sie ein Datum, ab wann die Betreuung beginnen soll.',
+    kontaktweg: 'Bitte wählen Sie, wie wir Sie kontaktieren dürfen.',
+    fragebogen: 'Bitte wählen Sie eine Option.',
+    datenschutz: 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu, damit wir Ihre Anfrage bearbeiten können.'
+  };
+  var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  form.beginn.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  // Herkunft der Anfrage für Google Ads und CRM (gclid/UTM werden beim ersten Seitenaufruf gemerkt)
+  try { var a = JSON.parse(sessionStorage.getItem('hw_attr') || '{}'); Object.keys(a).forEach(function (k) { if (form[k]) form[k].value = a[k]; }); } catch (e) {}
+  form.seite.value = document.referrer || location.href;
+  function check(name) {
+    var el = form[name], field = form.querySelector('[data-field="' + name + '"]'), ok = true, v;
+    if (name === 'kontaktweg' || name === 'fragebogen') ok = !!form.querySelector('input[name="' + name + '"]:checked');
+    else if (name === 'datenschutz') ok = el.checked;
+    else {
+      v = el.value.trim();
+      if (name === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      else if (name === 'telefon') ok = v.replace(/\D/g, '').length >= 6;
+      else if (name === 'einsatzort') ok = /\d{5}/.test(v) && /[A-Za-zÄÖÜäöüß]{2,}/.test(v);
+      else ok = v.length > 1;
+    }
+    field.classList.toggle('has-error', !ok);
+    field.querySelectorAll('input:not([type=radio]), textarea').forEach(function (i) { i.setAttribute('aria-invalid', !ok); });
+    if (!ok) field.querySelector('.f-error span').textContent = msgs[name];
+    return ok;
+  }
+  form.addEventListener('input', function (e) {
+    if (!started) { started = true; window.dataLayer.push({ event: 'form_start', form_id: 'kontaktanfrage' }); }
+    var f = e.target.closest('[data-field]'); if (f && f.classList.contains('has-error')) check(f.dataset.field);
+  });
+  form.addEventListener('focusout', function (e) {
+    var f = e.target.closest('[data-field]'); if (f && e.target.value && f.dataset.field !== 'kontaktweg' && f.dataset.field !== 'fragebogen') check(f.dataset.field);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.website.value) return;
+    var bad = Object.keys(msgs).filter(function (n) { return !check(n); }), alert = form.querySelector('.form-alert');
+    if (bad.length) {
+      alert.classList.add('show');
+      alert.querySelector('span').textContent = bad.length === 1 ? 'Ein Feld fehlt noch. Bitte prüfen Sie die markierte Angabe.' : bad.length + ' Angaben fehlen noch. Bitte prüfen Sie die markierten Felder.';
+      var first = form.querySelector('[data-field="' + bad[0] + '"] input, [data-field="' + bad[0] + '"] textarea'); first.focus();
+      window.dataLayer.push({ event: 'form_error', form_id: 'kontaktanfrage', fields: bad.join(',') });
+      return;
+    }
+    alert.classList.remove('show');
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.lastChild.textContent = 'Wird gesendet …';
+    // Prototyp: hier wird in WordPress an das Formular-Plugin gesendet (gleiche Feldnamen wie im Microsoft-Formular)
+    setTimeout(function () {
+      wrap.classList.add('sent');
+      wrap.querySelector('.form-done h3').focus();
+      window.dataLayer.push({ event: 'generate_lead', form_id: 'kontaktanfrage', kontaktweg: form.querySelector('input[name=kontaktweg]:checked').value, fragebogen: form.querySelector('input[name=fragebogen]:checked').value });
+    }, 700);
+  });
 })();
 </script>
 </body>

@@ -400,7 +400,7 @@
       </div>
     </nav>
     <a class="header-phone" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>09628 7409897</a>
-    <a class="btn btn-primary header-cta" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+    <a class="btn btn-primary header-cta" href="kontakt.html#anfrage" data-conversion="formular">Rückruf anfordern</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><i class="ph ph-list" aria-hidden="true"></i></button>
   </div>
 </header>
@@ -411,7 +411,7 @@
     <div class="hero-copy">
       <h1 class="rise">Ein Familienbetrieb <span class="accent">aus Ammerthal</span></h1>
       <p class="lead rise">Hinter Herzweg24 stehen Alexandra, Elena und Ralf Fanderl. Wir vermitteln Betreuung so, wie wir sie uns für unsere eigene Familie wünschen würden.</p>
-      <div class="hero-actions rise"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a><a class="btn btn-ghost" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a></div>
+      <div class="hero-actions rise"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a><a class="btn btn-ghost" href="kontakt.html#anfrage" data-conversion="formular">Rückruf anfordern</a></div>
     </div>
     <div class="hero-media rise"><img src="assets/img/team-gruppe.jpg" width="1800" height="1301" alt="Alexandra, Ralf und Elena Fanderl vor dem Herzweg24-Logo" fetchpriority="high" class=""></div>
   </div>
@@ -476,7 +476,7 @@
   <div class="contact-actions r">
     <a class="btn btn-light" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a>
     <a class="btn btn-outline-light" href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Per WhatsApp schreiben</a>
-    <a class="btn btn-outline-light" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular">Rückruf anfordern</a>
+    <a class="btn btn-outline-light" href="kontakt.html#anfrage" data-conversion="formular">Rückruf anfordern</a>
   </div>
 </div></div></section>
 </main>
@@ -495,7 +495,7 @@
 <nav class="mobile-bar" aria-label="Schnellkontakt">
   <a class="call" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Anrufen</a>
   <a href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</a>
-  <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EPrh1cgauUe2HvMaPHXPu1EsKyl7h5tHnTXdQtuc9rlUN0JQUEFRRExWUlhVMlFURk5WVlhBMkpTNy4u" target="_blank" rel="noopener" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Rückruf</a>
+  <a href="kontakt.html#anfrage" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Rückruf</a>
 </nav>
 <script>
 (function () {
@@ -520,6 +520,10 @@
 </script>
 <script>
 (function () {
+  // gclid und UTM-Parameter beim Einstieg merken, damit das Kontaktformular sie mitsenden kann
+  try { var q = new URLSearchParams(location.search), a = JSON.parse(sessionStorage.getItem('hw_attr') || '{}'), c = false;
+    ['gclid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) { a[k] = q.get(k); c = true; } });
+    if (c) sessionStorage.setItem('hw_attr', JSON.stringify(a)); } catch (e) {}
   document.querySelectorAll('.nav-group').forEach(function (g) {
     var b = g.querySelector('.sub-toggle');
     function set(o) { g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }
