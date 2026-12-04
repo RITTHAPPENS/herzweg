@@ -1520,11 +1520,14 @@ def ueber_uns():
     values_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in values)
     places = [p.strip() for p in PLACES.replace(" und ", ", ").split(",")]
     main = f"""
-<section class="about-hero hero">
-  <div class="wrap">
-    <h1 class="rise">Ein Familienbetrieb <span class="accent">aus Ammerthal</span></h1>
-    <p class="lead rise">Hinter Herzweg24 stehen Alexandra, Elena und Ralf Fanderl. Wir vermitteln Betreuung so, wie wir sie uns für unsere eigene Familie wünschen würden.</p>
-    <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
+<section class="hero page-split">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rise">Ein Familienbetrieb <span class="accent">aus Ammerthal</span></h1>
+      <p class="lead rise">Hinter Herzweg24 stehen Alexandra, Elena und Ralf Fanderl. Wir vermitteln Betreuung so, wie wir sie uns für unsere eigene Familie wünschen würden.</p>
+      <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
+    </div>
+    <div class="hero-media rise">{img("team-gruppe", "Alexandra, Ralf und Elena Fanderl vor dem Herzweg24-Logo", 1800, 1301, eager=True)}</div>
   </div>
 </section>
 
