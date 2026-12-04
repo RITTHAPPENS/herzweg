@@ -179,6 +179,49 @@
   .short-logo { position: static; display: block; width: 92px; margin-bottom: 1.5rem; }
   .infobar { font-size: .92rem; }
 }
+
+.nav-group { position: relative; display: flex; align-items: center; gap: .1rem; }
+.sub-toggle { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; padding: .3rem; margin: -.3rem 0; color: var(--ink); cursor: pointer; border-radius: 8px; }
+.sub-toggle .ph { font-size: .95rem; transition: transform 220ms var(--ease-out); }
+.nav-group.open .sub-toggle .ph { transform: rotate(180deg); }
+.main-nav .nav-top[aria-current="page"] { color: var(--red-dark); }
+.subnav { position: absolute; top: calc(100% + 1.1rem); left: -1.25rem; z-index: 5; width: 22rem; background: #fff; border-radius: var(--radius); padding: .5rem;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(122 53 54 / .45);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 180ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s linear 240ms; }
+.subnav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1.2rem; }
+.nav-group.open .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .nav-group:hover .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav-group:hover .sub-toggle .ph { transform: rotate(180deg); }
+  .subnav a:hover { background: var(--cream); }
+  .subnav a:hover .ph-arrow-right { transform: translateX(3px); }
+}
+.main-nav .subnav a { display: grid; grid-template-columns: 2.25rem 1fr; gap: .1rem .75rem; align-items: center; padding: .75rem .85rem; border-radius: 10px; transition: background-color 160ms var(--ease-out); }
+.subnav a:not(.sub-all) > .ph { grid-row: span 2; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: var(--cream); color: var(--red); font-size: 1.2rem; }
+.subnav strong { font-weight: 600; color: var(--ink); line-height: 1.3; }
+.subnav small { font-size: .9rem; color: var(--ink-soft); line-height: 1.35; }
+.main-nav .subnav a.sub-all { display: flex; justify-content: space-between; grid-template-columns: none; margin-top: .35rem; border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; padding-block: .85rem .7rem; font-weight: 600; color: var(--red-dark); }
+.sub-all .ph { font-size: 1.1rem; transition: transform 200ms var(--ease-out); }
+.subnav a:focus-visible, .sub-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (min-width: 901px) { .main-nav .nav-top[aria-current="page"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; } }
+@media (max-width: 900px) {
+  .nav-group { display: grid; grid-template-columns: 1fr auto; gap: 0; border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out); }
+  .site-header.open .nav-group { opacity: 1; transform: none; }
+  .main-nav .nav-group > a.nav-top { display: flex; align-items: center; padding: 1.05rem 0; font-family: var(--display); font-weight: 600; font-size: 1.4rem; letter-spacing: -.01em; color: var(--ink); }
+  .nav-top .nav-arrow { display: none; }
+  .sub-toggle { width: 3rem; height: 3rem; margin: 0 -.6rem 0 0; color: var(--red); }
+  .sub-toggle .ph { font-size: 1.3rem; }
+  .subnav { position: static; grid-column: 1 / -1; width: auto; display: none; padding: 0 0 .9rem; background: none; box-shadow: none; border-radius: 0; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .subnav::before { display: none; }
+  .nav-group.open .subnav { display: grid; }
+  .main-nav .subnav a { padding: .55rem 0; }
+  .subnav small { display: none; }
+  .subnav a:not(.sub-all) > .ph { width: 2rem; height: 2rem; font-size: 1.1rem; }
+  .subnav strong { font-size: 1.1rem; }
+  .main-nav .subnav a.sub-all { margin-top: .25rem; padding: .75rem 0 .2rem; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .subnav, .sub-toggle .ph, .nav-group { transition: none !important; transform: none !important; } }
 </style>
 </head>
 <body class="v-a v-final">
@@ -190,7 +233,7 @@
   <img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Betreuungsdienst Herzweg24">
 </a>
     <nav class="main-nav" id="nav" aria-label="Hauptnavigation">
-      <a href="leistungen.html"><span>Leistungen</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="kosten.html"><span>Kosten</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="leistungen.html#kurzzeitbetreuung"><span>Kurzzeitpflege</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="leistungen.html#alltagsbegleitung"><span>Alltagsbegleitung</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="ueber-uns.html"><span>Über uns</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>
+      <div class="nav-group"><a class="nav-top" href="leistungen.html"><span>Leistungen</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="subnav-leistungen" aria-label="Untermenü Leistungen"><i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="subnav" id="subnav-leistungen"><a href="leistungen.html#24-stunden-betreuung"><i class="ph ph-clock" aria-hidden="true"></i><strong>24-Stunden-Betreuung</strong><small>Eine Betreuungskraft zieht bei Ihnen ein</small></a><a href="leistungen.html#kurzzeitbetreuung"><i class="ph ph-calendar-check" aria-hidden="true"></i><strong>Kurzzeitbetreuung zuhause</strong><small>Für ein paar Wochen, z. B. nach einer OP</small></a><a href="leistungen.html#alltagsbegleitung"><i class="ph ph-hand-heart" aria-hidden="true"></i><strong>Alltagsbegleitung</strong><small>Stundenweise Besuche und Begleitung</small></a><a class="sub-all" href="leistungen.html">Alle Leistungen im Vergleich<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div></div><a href="kosten.html"><span>Kosten</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="betreuungskraefte.html"><span>Betreuungskräfte</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="ueber-uns.html"><span>Über uns</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a><a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>
       <div class="nav-extra">
         <a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>09628 7409897</a>
         <a class="btn btn-ghost" href="https://wa.me/491705248684" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Per WhatsApp schreiben</a>
@@ -342,7 +385,7 @@
   <img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Betreuungsdienst Herzweg24">
 </a><p>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2, 92260 Ammerthal</p></div>
       <div><h3>Kontakt</h3><ul><li><a href="tel:+4996287409897" data-conversion="anruf">09628 7409897</a></li><li><a href="tel:+491705248684" data-conversion="anruf">0170 5248684</a></li><li><a href="mailto:info@herzweg24.de">info@herzweg24.de</a></li><li><a class="social" href="https://www.instagram.com/herzweg24" target="_blank" rel="noopener" aria-label="Herzweg24 auf Instagram (neuer Tab)"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li></ul></div>
-      <div><h3>Seiten</h3><ul><li><a href="leistungen.html">Leistungen</a></li><li><a href="kosten.html">Kosten</a></li><li><a href="leistungen.html#kurzzeitbetreuung">Kurzzeitpflege</a></li><li><a href="leistungen.html#alltagsbegleitung">Alltagsbegleitung</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="betreuungskraefte.html">Betreuungskräfte</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+      <div><h3>Seiten</h3><ul><li><a href="leistungen.html">Leistungen</a></li><li><a href="leistungen.html#24-stunden-betreuung">24-Stunden-Betreuung</a></li><li><a href="leistungen.html#kurzzeitbetreuung">Kurzzeitbetreuung</a></li><li><a href="leistungen.html#alltagsbegleitung">Alltagsbegleitung</a></li><li><a href="kosten.html">Kosten</a></li><li><a href="betreuungskraefte.html">Betreuungskräfte</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
     </div>
     <div class="footer-bottom"><span>© 2026 Betreuungsdienst Herzweg24 GbR</span><span><a href="#">Impressum</a><a href="#">Datenschutz</a></span></div>
   </div>
@@ -371,6 +414,19 @@
   if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
   items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll('.nav-group').forEach(function (g) {
+    var b = g.querySelector('.sub-toggle');
+    function set(o) { g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(!g.classList.contains('open')); });
+    g.querySelectorAll('.subnav a').forEach(function (a) { a.addEventListener('click', function () { set(false); a.blur(); }); });
+    document.addEventListener('click', function (e) { if (!g.contains(e.target)) set(false); });
+    g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && g.classList.contains('open')) { set(false); b.focus(); } });
+  });
 })();
 </script>
 </body>

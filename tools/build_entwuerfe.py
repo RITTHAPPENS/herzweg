@@ -985,17 +985,99 @@ def startseite():
 # ---------------------------------------------------------------- Mehrseitige Navigation
 NAV = [("leistungen", "Leistungen", "leistungen.html"),
        ("kosten", "Kosten", "kosten.html"),
-       ("kurzzeit", "Kurzzeitpflege", "leistungen.html#kurzzeitbetreuung"),
-       ("alltag", "Alltagsbegleitung", "leistungen.html#alltagsbegleitung"),
+       ("bk", "Betreuungskräfte", "betreuungskraefte.html"),
        ("ueber", "Über uns", "ueber-uns.html")]
+SUBNAV = [("ph-clock", "24-Stunden-Betreuung", "Eine Betreuungskraft zieht bei Ihnen ein", "leistungen.html#24-stunden-betreuung"),
+          ("ph-calendar-check", "Kurzzeitbetreuung zuhause", "Für ein paar Wochen, z. B. nach einer OP", "leistungen.html#kurzzeitbetreuung"),
+          ("ph-hand-heart", "Alltagsbegleitung", "Stundenweise Besuche und Begleitung", "leistungen.html#alltagsbegleitung")]
+
+# Dropdown "Leistungen": Desktop per Hover, Fokus oder Klick auf den Pfeil, mobil als aufklappbare Zeile im Menü.
+NAV_CSS = """
+.nav-group { position: relative; display: flex; align-items: center; gap: .1rem; }
+.sub-toggle { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; padding: .3rem; margin: -.3rem 0; color: var(--ink); cursor: pointer; border-radius: 8px; }
+.sub-toggle .ph { font-size: .95rem; transition: transform 220ms var(--ease-out); }
+.nav-group.open .sub-toggle .ph { transform: rotate(180deg); }
+.main-nav .nav-top[aria-current="page"] { color: var(--red-dark); }
+.subnav { position: absolute; top: calc(100% + 1.1rem); left: -1.25rem; z-index: 5; width: 22rem; background: #fff; border-radius: var(--radius); padding: .5rem;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(122 53 54 / .45);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 180ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s linear 240ms; }
+.subnav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1.2rem; }
+.nav-group.open .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .nav-group:hover .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav-group:hover .sub-toggle .ph { transform: rotate(180deg); }
+  .subnav a:hover { background: var(--cream); }
+  .subnav a:hover .ph-arrow-right { transform: translateX(3px); }
+}
+.main-nav .subnav a { display: grid; grid-template-columns: 2.25rem 1fr; gap: .1rem .75rem; align-items: center; padding: .75rem .85rem; border-radius: 10px; transition: background-color 160ms var(--ease-out); }
+.subnav a:not(.sub-all) > .ph { grid-row: span 2; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: var(--cream); color: var(--red); font-size: 1.2rem; }
+.subnav strong { font-weight: 600; color: var(--ink); line-height: 1.3; }
+.subnav small { font-size: .9rem; color: var(--ink-soft); line-height: 1.35; }
+.main-nav .subnav a.sub-all { display: flex; justify-content: space-between; grid-template-columns: none; margin-top: .35rem; border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; padding-block: .85rem .7rem; font-weight: 600; color: var(--red-dark); }
+.sub-all .ph { font-size: 1.1rem; transition: transform 200ms var(--ease-out); }
+.subnav a:focus-visible, .sub-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (min-width: 901px) { .main-nav .nav-top[aria-current="page"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; } }
+@media (max-width: 900px) {
+  .nav-group { display: grid; grid-template-columns: 1fr auto; gap: 0; border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out); }
+  .site-header.open .nav-group { opacity: 1; transform: none; }
+  .main-nav .nav-group > a.nav-top { display: flex; align-items: center; padding: 1.05rem 0; font-family: var(--display); font-weight: 600; font-size: 1.4rem; letter-spacing: -.01em; color: var(--ink); }
+  .nav-top .nav-arrow { display: none; }
+  .sub-toggle { width: 3rem; height: 3rem; margin: 0 -.6rem 0 0; color: var(--red); }
+  .sub-toggle .ph { font-size: 1.3rem; }
+  .subnav { position: static; grid-column: 1 / -1; width: auto; display: none; padding: 0 0 .9rem; background: none; box-shadow: none; border-radius: 0; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .subnav::before { display: none; }
+  .nav-group.open .subnav { display: grid; }
+  .main-nav .subnav a { padding: .55rem 0; }
+  .subnav small { display: none; }
+  .subnav a:not(.sub-all) > .ph { width: 2rem; height: 2rem; font-size: 1.1rem; }
+  .subnav strong { font-size: 1.1rem; }
+  .main-nav .subnav a.sub-all { margin-top: .25rem; padding: .75rem 0 .2rem; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .subnav, .sub-toggle .ph, .nav-group { transition: none !important; transform: none !important; } }
+"""
+
+NAV_JS = """<script>
+(function () {
+  document.querySelectorAll('.nav-group').forEach(function (g) {
+    var b = g.querySelector('.sub-toggle');
+    function set(o) { g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(!g.classList.contains('open')); });
+    g.querySelectorAll('.subnav a').forEach(function (a) { a.addEventListener('click', function () { set(false); a.blur(); }); });
+    document.addEventListener('click', function (e) { if (!g.contains(e.target)) set(false); });
+    g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && g.classList.contains('open')) { set(false); b.focus(); } });
+  });
+})();
+</script>
+</body>"""
+
+def nav_html(active):
+    out = []
+    for k, t, u in NAV:
+        cur = ' aria-current="page"' if k == active else ''
+        if k == "leistungen":
+            subs = "".join(f'<a href="{su}"><i class="ph {ic}" aria-hidden="true"></i><strong>{st}</strong><small>{sd}</small></a>' for ic, st, sd, su in SUBNAV)
+            subs += f'<a class="sub-all" href="{u}">Alle Leistungen im Vergleich<i class="ph ph-arrow-right" aria-hidden="true"></i></a>'
+            out.append(f'<div class="nav-group"><a class="nav-top" href="{u}"{cur}><span>{t}</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>'
+                       f'<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="subnav-leistungen" aria-label="Untermenü Leistungen"><i class="ph ph-caret-down" aria-hidden="true"></i></button>'
+                       f'<div class="subnav" id="subnav-leistungen">{subs}</div></div>')
+        else:
+            out.append(f'<a href="{u}"{cur}><span>{t}</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>')
+    out.append('<a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>')
+    return "".join(out)
+
+FOOT_LINKS = [("Leistungen", "leistungen.html"), ("24-Stunden-Betreuung", "leistungen.html#24-stunden-betreuung"),
+              ("Kurzzeitbetreuung", "leistungen.html#kurzzeitbetreuung"), ("Alltagsbegleitung", "leistungen.html#alltagsbegleitung"),
+              ("Kosten", "kosten.html"), ("Betreuungskräfte", "betreuungskraefte.html"), ("Über uns", "ueber-uns.html"), ("Kontakt", "#kontakt")]
 
 def finalize(main, css, active, title, desc):
     info = f'<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></div></div>\n'
-    html = HEAD.format(css=css, body="v-a v-final") + info + HEADER + main + FOOTER
-    links = "".join(f'<a href="{u}"{' aria-current="page"' if k == active else ''}><span>{t}</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>' for k, t, u in NAV)
-    links += '<a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>'
+    html = HEAD.format(css=css + NAV_CSS, body="v-a v-final") + info + HEADER + main + FOOTER
+    links = nav_html(active)
     html = re.sub(r'(<nav class="main-nav" id="nav" aria-label="Hauptnavigation">\s*)(.*?)(\s*<div class="nav-extra">)', lambda m: m.group(1) + links + m.group(3), html, count=1, flags=re.S)
-    flinks = "".join(f'<li><a href="{u}">{t}</a></li>' for k, t, u in NAV) + '<li><a href="betreuungskraefte.html">Betreuungskräfte</a></li><li><a href="#kontakt">Kontakt</a></li>'
+    html = html.replace("</body>", NAV_JS, 1)
+    flinks = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in FOOT_LINKS)
     html = re.sub(r'(<h3>Seiten</h3><ul>)(.*?)(</ul>)', lambda m: m.group(1) + flinks + m.group(3), html, count=1, flags=re.S)
     html = html.replace('class="brand" href="#top"', 'class="brand" href="startseite.html"')
     html = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", html, count=1)
