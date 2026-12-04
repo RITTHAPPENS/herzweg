@@ -936,7 +936,7 @@ def startseite():
 <section class="section" id="betreuungskraefte">
   <div class="wrap qa-grid">
     <div class="photo rise">{img("team-duo", "Alexandra und Elena Fanderl am Stehtisch mit Herzweg24-Tassen", 1800, 1301)}</div>
-    <div class="rise"><h2>Was Familien uns zuerst fragen</h2><dl class="qa">{qa}</dl></div>
+    <div class="rise"><h2>Was Familien uns zuerst fragen</h2><dl class="qa">{qa}</dl><a class="more-link" href="betreuungskraefte.html">Mehr über unsere Betreuungskräfte<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
@@ -995,7 +995,7 @@ def finalize(main, css, active, title, desc):
     links = "".join(f'<a href="{u}"{' aria-current="page"' if k == active else ''}><span>{t}</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>' for k, t, u in NAV)
     links += '<a href="#kontakt" class="nav-mobile-only"><span>Kontakt</span><i class="ph ph-arrow-right nav-arrow" aria-hidden="true"></i></a>'
     html = re.sub(r'(<nav class="main-nav" id="nav" aria-label="Hauptnavigation">\s*)(.*?)(\s*<div class="nav-extra">)', lambda m: m.group(1) + links + m.group(3), html, count=1, flags=re.S)
-    flinks = "".join(f'<li><a href="{u}">{t}</a></li>' for k, t, u in NAV) + '<li><a href="#kontakt">Kontakt</a></li>'
+    flinks = "".join(f'<li><a href="{u}">{t}</a></li>' for k, t, u in NAV) + '<li><a href="betreuungskraefte.html">Betreuungskräfte</a></li><li><a href="#kontakt">Kontakt</a></li>'
     html = re.sub(r'(<h3>Seiten</h3><ul>)(.*?)(</ul>)', lambda m: m.group(1) + flinks + m.group(3), html, count=1, flags=re.S)
     html = html.replace('class="brand" href="#top"', 'class="brand" href="startseite.html"')
     html = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", html, count=1)
@@ -1190,6 +1190,7 @@ def leistungen():
         <h3><i class="ph ph-users-three" aria-hidden="true"></i>Wer zu Ihnen kommt</h3>
         <p>Unsere Betreuungskräfte kommen überwiegend aus Polen und Osteuropa. Sie arbeiten über feste Partneragenturen mit A1-Bescheinigung und sind in ihrem Heimatland sozialversichert. Das ist legal und sauber geregelt.</p>
         {checks(["Ihre Wünsche zu Deutschkenntnissen, Führerschein oder Nichtraucher berücksichtigen wir", "Passt es menschlich nicht, tauschen wir zeitnah aus", "Wir bleiben die ganze Zeit Ihr Ansprechpartner"])}
+        <a class="more-link" href="betreuungskraefte.html">Mehr über unsere Betreuungskräfte<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="info-card rise">
         <h3><i class="ph ph-house" aria-hidden="true"></i>Das brauchen Sie zuhause</h3>
@@ -1554,6 +1555,7 @@ def ueber_uns():
   <div class="wrap">
     <h2 class="rise">Darauf können Sie sich verlassen</h2>
     <ul class="values" data-group>{values_html}</ul>
+    <a class="more-link rise" href="betreuungskraefte.html">Wer unsere Betreuungskräfte sind<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>
 
@@ -1584,6 +1586,144 @@ def ueber_uns():
     return finalize(main, U_CSS, "ueber", "Über uns: Familienbetrieb aus Ammerthal | Herzweg24",
                     "Herzweg24 ist ein Familienbetrieb aus Ammerthal. Lernen Sie Alexandra, Elena und Ralf Fanderl kennen, Ihre festen Ansprechpartner für 24-Stunden-Betreuung in der Oberpfalz.")
 
+# ---------------------------------------------------------------- Betreuungskräfte
+BK_CSS = U_CSS + """
+.who-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.who-grid .lead + p, .who-grid p + p { margin-top: 1rem; }
+.who-grid p:not(.lead) { color: var(--ink-soft); }
+.legal-head { margin-top: clamp(3rem, 5vw, 4.5rem); max-width: 44rem; }
+.legal-head .sub-head { margin-top: 0; }
+.legal-head p { color: var(--ink-soft); margin-top: .6rem; }
+.legal-flow { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.legal-flow li { position: relative; background: var(--cream); border-radius: var(--radius); padding: clamp(1.4rem, 2.5vw, 2rem); }
+.legal-flow li > .ph { font-size: 1.8rem; color: var(--red); }
+.legal-flow h3 { font-size: 1.2rem; margin: .8rem 0 .4rem; }
+.legal-flow p { color: var(--ink-soft); font-size: 1rem; }
+.legal-flow .flow-arrow { position: absolute; top: 50%; left: calc(-1 * clamp(1.5rem, 3vw, 2.5rem)); width: clamp(1.5rem, 3vw, 2.5rem); text-align: center; transform: translateY(-50%); color: var(--red); font-size: 1.2rem; }
+.care-list { list-style: none; margin: 0; padding: 0; }
+.care-list li { display: grid; grid-template-columns: 2.25rem 1fr; gap: .2rem .9rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.care-list li:first-child { border-top: 0; padding-top: 0; }
+.care-list .ph { grid-row: span 2; font-size: 1.6rem; color: var(--red); }
+.care-list strong { font-family: var(--display); font-size: 1.1rem; }
+.care-list span { color: var(--ink-soft); font-size: 1rem; }
+.care-copy .night { margin-top: 1.75rem; padding: 1rem 1.2rem; background: rgb(0 0 0 / .12); border-radius: 12px; font-size: 1rem; }
+.care-copy .night strong { color: #fff; }
+.region-band.care-band { padding-top: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.wish-head { max-width: 44rem; }
+.wish-head .lead { margin-top: 1rem; }
+.change-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.change-grid .lead { margin-top: 1rem; }
+.change-grid .hero-actions { margin-top: 2rem; }
+@media (min-width: 961px) { .change-copy { position: sticky; top: 7rem; } }
+.change-list { list-style: none; margin: 0; padding: 0; }
+.change-list li { display: grid; grid-template-columns: 2.75rem 1fr; gap: .3rem 1rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+.change-list li:last-child { border-bottom: 1px solid var(--line); }
+.change-list .ph { grid-row: span 2; font-size: 1.9rem; color: var(--red); }
+.change-list h3 { font-size: 1.25rem; }
+.change-list p { color: var(--ink-soft); }
+@media (max-width: 960px) {
+  .who-grid, .legal-flow, .change-grid { grid-template-columns: 1fr; }
+  .legal-flow .flow-arrow { top: auto; bottom: 100%; left: 50%; width: auto; height: clamp(1.5rem, 3vw, 2.5rem); line-height: clamp(1.5rem, 3vw, 2.5rem); transform: translateX(-50%) rotate(90deg); }
+}
+"""
+
+def betreuungskraefte():
+    flow = [("ph-handshake", "Feste Partneragentur", "Die Betreuungskraft ist bei einer unserer festen Partneragenturen in ihrem Heimatland beschäftigt."),
+            ("ph-shield-check", "A1-Bescheinigung", "Die A1-Bescheinigung bestätigt, dass sie in ihrem Heimatland sozialversichert ist, auch während sie bei Ihnen in Deutschland arbeitet."),
+            ("ph-house", "Einsatz bei Ihnen", "Die Betreuungskraft zieht bei Ihrem Angehörigen ein. Wir vermitteln, stimmen alles ab und bleiben Ihr Ansprechpartner vor Ort.")]
+    flow_html = "".join(f'<li class="r">{"<i class=\"ph ph-arrow-right flow-arrow\" aria-hidden=\"true\"></i>" if i else ""}<i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for i, (ic, t, d) in enumerate(flow))
+    care = [("ph-clock", "Geregelte Pausen und Freizeit", "Jeden Tag, fest abgesprochen mit Ihrer Familie."),
+            ("ph-bed", "Ein eigenes Zimmer", "Möbliert, als Rückzugsort nur für sie."),
+            ("ph-chat-circle-text", "Internetzugang", "Damit sie Kontakt zu ihrer Familie zuhause halten kann."),
+            ("ph-cooking-pot", "Bad und Küche mitbenutzen", "Sie lebt mit im Haushalt, ganz selbstverständlich.")]
+    care_html = "".join(f'<li><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{d}</span></li>' for ic, t, d in care)
+    wishes = [("ph-translate", "Deutschkenntnisse", "Von einfacher Verständigung bis gutem Deutsch. Sagen Sie uns, wie wichtig Ihnen das Gespräch ist."),
+              ("ph-car-profile", "Führerschein", "Praktisch für Arzttermine, Einkäufe und Ausflüge, gerade auf dem Land."),
+              ("ph-heart", "Nichtraucher", "Wenn im Haus nicht geraucht werden soll, berücksichtigen wir das bei der Auswahl."),
+              ("ph-users-three", "Betreuung für zwei", "Zum Beispiel für ein Ehepaar, das gemeinsam zuhause bleiben möchte.")]
+    wish_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in wishes)
+    change = [("ph-calendar-check", "Anreise in 5 bis 10 Tagen", "So schnell kann eine Betreuungskraft nach dem Beratungsgespräch bei Ihnen sein. Gibt es einen festen Termin, etwa die Entlassung aus dem Krankenhaus, planen wir darauf hin."),
+              ("ph-arrows-clockwise", "Wechsel alle 2 bis 3 Monate", "Danach fährt die Betreuungskraft nach Hause und eine Kollegin oder ein Kollege übernimmt. Wir planen jeden Wechsel so, dass Ihr Angehöriger nicht ohne Betreuung ist."),
+              ("ph-hand-heart", "Wenn es menschlich nicht passt", "Das kommt vor und ist niemandes Schuld. Sagen Sie es uns, dann tauschen wir die Betreuungskraft zeitnah aus."),
+              ("ph-phone", "Wir bleiben erreichbar", "Bei Fragen oder Sorgen rufen Sie uns direkt an, auch über die Bürozeiten hinaus. Sie sprechen immer mit Alexandra, Elena oder Ralf.")]
+    change_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in change)
+    bfaq = [("Bei wem ist die Betreuungskraft angestellt?", "Bei einer unserer festen Partneragenturen in ihrem Heimatland. Von dort wird sie mit A1-Bescheinigung zu Ihnen entsandt. Herzweg24 vermittelt, stimmt alles mit Ihnen ab und begleitet die ganze Betreuung."),
+            ("Was ist eine A1-Bescheinigung?", "Ein Nachweis der Sozialversicherung im Heimatland. Er bestätigt, dass die Betreuungskraft dort renten-, kranken- und unfallversichert bleibt, während sie vorübergehend in Deutschland arbeitet."),
+            ("Bleibt immer dieselbe Betreuungskraft?", "Nach 2 bis 3 Monaten wechselt sie in der Regel mit einer Kollegin oder einem Kollegen. Jeden Wechsel planen und begleiten wir persönlich."),
+            ("Kann eine Betreuungskraft auch zwei Personen betreuen?", "Ja, zum Beispiel ein Ehepaar im selben Haushalt. Das besprechen wir im Beratungsgespräch, denn es wirkt sich auf den Preis aus."),
+            ("Was übernimmt die Betreuungskraft nicht?", "Medizinische Behandlungspflege wie Spritzen, Verbandswechsel oder das Stellen von Medikamenten nach ärztlicher Anordnung. Das übernimmt ein ambulanter Pflegedienst, mit dem sich die Betreuungskraft gut ergänzt.")]
+    bfaq_html = '<div class="faq-list">' + "".join(f'<details><summary>{q}<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">{a}</p></details>' for q, a in bfaq) + "</div>"
+    main = f"""
+<section class="hero page-split">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rise">Die Menschen, die <span class="accent">bei Ihren Angehörigen einziehen</span></h1>
+      <p class="lead rise">Eine Betreuungskraft lebt mit im Haus, teilt den Alltag und ist da, wenn sie gebraucht wird. Hier lesen Sie, wer zu Ihnen kommt, wie das geregelt ist und wie wir die passende Person finden.</p>
+      <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
+    </div>
+    <div class="hero-media rise">{img("betreuung-alltag-sofa", "Ältere Dame liest auf dem Sofa, im Hintergrund räumt die Betreuerin den Tisch ab", 1800, 1350, eager=True)}</div>
+  </div>
+</section>
+
+<section class="section" id="wer">
+  <div class="wrap">
+    <div class="who-grid">
+      <h2 class="rise">Wer zu Ihnen kommt</h2>
+      <div class="rise">
+        <p class="lead">Unsere Betreuungskräfte kommen überwiegend aus Polen und Osteuropa. Sie wohnen für die Zeit ihres Einsatzes bei Ihrem Angehörigen und kümmern sich um Haushalt, Grundpflege und Gesellschaft.</p>
+        <p>Bevor jemand anreist, lernen wir Ihre Familie beim Beratungsgespräch kennen. Danach suchen wir eine Betreuungskraft, die zu Ihrem Angehörigen, seinem Alltag und Ihren Wünschen passt.</p>
+      </div>
+    </div>
+    <div class="legal-head rise"><h3 class="sub-head">Legal und abgesichert</h3><p>Die Betreuung läuft über das sogenannte Entsendemodell. Das ist in der EU klar geregelt.</p></div>
+    <ol class="legal-flow" data-group>{flow_html}</ol>
+  </div>
+</section>
+
+<section class="region-band care-band" id="arbeitszeit">
+  <div class="region-grid rise">
+    <div class="care-copy region-copy">
+      <h2>Rund um die Uhr da heißt nicht rund um die Uhr arbeiten</h2>
+      <p>Die Betreuungskraft ist im Haus und damit da, wenn Ihr Angehöriger sie braucht. Damit sie das auf Dauer gut und gerne macht, braucht sie wie jeder Mensch Pausen, Ruhe und einen Ort für sich.</p>
+      <p class="night"><strong>Wird auch nachts regelmäßig Hilfe gebraucht?</strong> Dann sprechen wir das im Beratungsgespräch offen an. Einsätze in der Nacht planen wir gezielt ein, sie wirken sich auch auf den Preis aus.</p>
+    </div>
+    <div class="office">
+      <h3><i class="ph ph-house" aria-hidden="true"></i>Das gehört dazu</h3>
+      <ul class="care-list">{care_html}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section everyday" id="wuensche">
+  <div class="wrap">
+    <div class="wish-head rise"><h2>Das können Sie sich wünschen</h2><p class="lead">Jede Familie ist anders. Sagen Sie uns, was Ihnen wichtig ist, wir berücksichtigen es bei der Auswahl.</p></div>
+    <ul class="task-grid" data-group>{wish_html}</ul>
+    <p class="task-note rise"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Gut zu wissen:</strong> Deutschkenntnisse, Führerschein, Einsätze in der Nacht und die Betreuung von zwei Personen beeinflussen den Preis. <a href="kosten.html">Mehr zu Kosten und Zuschüssen</a></span></p>
+  </div>
+</section>
+
+<section class="section" id="wechsel">
+  <div class="wrap change-grid">
+    <div class="change-copy rise">
+      <h2>Anreise, Wechsel und Austausch</h2>
+      <p class="lead">Eine Betreuung läuft oft über Monate oder Jahre. Damit das gut klappt, begleiten wir jeden Schritt persönlich.</p>
+      <div class="hero-actions">{btn_call()}</div>
+    </div>
+    <ul class="change-list" data-group>{change_html}</ul>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rise"><h2>Fragen zu unseren Betreuungskräften</h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.</p></div>
+    <div class="rise">{bfaq_html}</div>
+  </div>
+</section>
+
+<section class="section contact" id="kontakt"><div class="wrap">{contact_block(dark=True)}</div></section>
+"""
+    return finalize(main, BK_CSS, "bk", "Betreuungskräfte: wer zu Ihnen kommt | Herzweg24",
+                    "Wer sind die Betreuungskräfte von Herzweg24? Herkunft, rechtliche Absicherung mit A1-Bescheinigung, Freizeit, Wünsche und Wechsel. Persönlich begleitet aus Ammerthal.")
+
 INDEX = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herzweg24 Startseite: Entwürfe</title><meta name="robots" content="noindex">
@@ -1607,6 +1747,7 @@ a.card:hover { border-color: var(--red); }
 <li><a class="card" href="leistungen.html"><strong>Leistungen</strong><span>24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung.</span></a></li>
 <li><a class="card" href="kosten.html"><strong>Kosten</strong><span>Preise, Zuschüsse, Rechenbeispiel und Fragen zur Abrechnung.</span></a></li>
 <li><a class="card" href="ueber-uns.html"><strong>Über uns</strong><span>Team, Geschichte, Werte und Einsatzgebiet.</span></a></li>
+<li><a class="card" href="betreuungskraefte.html"><strong>Betreuungskräfte</strong><span>Wer zu Ihnen kommt, rechtliche Absicherung, Freizeit, Wünsche und Wechsel.</span></a></li>
 <li><a class="card" href="entwurf-a.html"><strong>Entwurf A: Geteilter Hero</strong><span>Text links auf Creme, großes Foto rechts, ruhig und warm. Schrift Figtree.</span></a></li>
 <li><a class="card" href="entwurf-b.html"><strong>Entwurf B: Foto mit Karte</strong><span>Großes Foto mit weißer Textkarte, weiche Formen, Ablauf auf roter Fläche. Schrift Lexend.</span></a></li>
 <li><a class="card" href="entwurf-c.html"><strong>Entwurf C: Klar und kantig</strong><span>Große Überschrift, Fotomosaik, feine Linien, eckige Formen. Schrift Albert Sans.</span></a></li>
@@ -1621,5 +1762,6 @@ if __name__ == "__main__":
     (ROOT / "leistungen.html").write_text(leistungen(), encoding="utf-8")
     (ROOT / "kosten.html").write_text(kosten(), encoding="utf-8")
     (ROOT / "ueber-uns.html").write_text(ueber_uns(), encoding="utf-8")
+    (ROOT / "betreuungskraefte.html").write_text(betreuungskraefte(), encoding="utf-8")
     (ROOT / "index.html").write_text(INDEX, encoding="utf-8")
     print("ok")
