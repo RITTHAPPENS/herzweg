@@ -329,6 +329,7 @@ def entwurf_a():
       <p class="lead">Ein Familienbetrieb, entstanden aus eigener Erfahrung.</p>
       <p>Als in unserer Familie Pflege nötig wurde, haben wir erlebt, wie viele Fragen offen bleiben und wie schwer gute Hilfe zu finden ist. Deshalb haben wir Herzweg24 gegründet.</p>
       <p>Alexandra bringt über acht Jahre Erfahrung aus der Pflege mit, Elena ist Sozialpädagogin. Gemeinsam mit Ralf sind wir Ihre festen Ansprechpartner, auch über die Bürozeiten hinaus.</p>
+      <a class="more-link" href="ueber-uns.html">Mehr über uns<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
     </div>
     <figure class="team-photo rise"><div class="photo">{img("team-gruppe", "Alexandra, Ralf und Elena Fanderl vor dem Herzweg24-Logo", 1800, 1301)}</div><figcaption>Alexandra, Ralf und Elena Fanderl</figcaption></figure>
   </div>
@@ -986,7 +987,7 @@ NAV = [("leistungen", "Leistungen", "leistungen.html"),
        ("kosten", "Kosten", "kosten.html"),
        ("kurzzeit", "Kurzzeitpflege", "leistungen.html#kurzzeitbetreuung"),
        ("alltag", "Alltagsbegleitung", "leistungen.html#alltagsbegleitung"),
-       ("ueber", "Über uns", "startseite.html#ueber-uns")]
+       ("ueber", "Über uns", "ueber-uns.html")]
 
 def finalize(main, css, active, title, desc):
     info = f'<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></div></div>\n'
@@ -1456,6 +1457,130 @@ def kosten():
     return finalize(main, K_CSS, "kosten", "Kosten 24-Stunden-Pflege: Preise, Pflegegeld und Zuschüsse | Herzweg24",
                     "Was kostet 24-Stunden-Pflege? Preise, Pflegegeld 2026, Verhinderungspflege, Entlastungsbetrag und Steuervorteil verständlich erklärt. Mit Rechenbeispiel.")
 
+
+# ---------------------------------------------------------------- Über uns
+# Platzhalter: Kurzporträts und Geschichte mit Herzweg24 abstimmen.
+BIOS = [("Alexandra Fanderl", "Über 8 Jahre in der Pflege", "team-alexandra", "Alexandra kennt den Pflegealltag aus vielen Jahren Erfahrung. Sie weiß, worauf es zuhause wirklich ankommt, und schaut genau hin, welche Betreuungskraft zu Ihrer Familie passt."),
+        ("Elena Fanderl", "Sozialpädagogin", "team-elena", "Elena nimmt sich Zeit für Ihre Fragen und hat dabei die ganze Familie im Blick, nicht nur die Pflege. Gerade am Anfang, wenn vieles neu ist, ist sie für Sie da."),
+        ("Ralf Fanderl", "Mitinhaber", "team-ralf", "Ralf ist Mitinhaber von Herzweg24 und gemeinsam mit Alexandra und Elena Ihr fester Ansprechpartner, vom ersten Anruf bis lange nach dem Start.")]
+
+U_CSS = L_CSS + """
+.about-hero { background: var(--cream); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+.about-hero h1 { max-width: 16ch; font-size: clamp(2.3rem, 1.5rem + 2.8vw, 3.6rem); }
+.about-hero .lead { margin-top: 1.25rem; max-width: 50ch; }
+.about-hero .hero-actions { margin-top: 2rem; }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+.people li:nth-child(2) { margin-top: clamp(2rem, 5vw, 5rem); }
+.people .photo { aspect-ratio: 4 / 5; }
+.people .photo img { object-position: 50% 25%; }
+.people h3 { font-size: 1.35rem; margin-top: 1.25rem; }
+.people .role { color: var(--red-dark); font-weight: 600; margin: .2rem 0 .75rem; }
+.people p:not(.role) { color: var(--ink-soft); }
+.people-head { max-width: 40rem; margin-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+.people-head .lead { margin-top: 1rem; }
+.story { max-width: 46rem; margin-inline: auto; }
+.story .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.story .big .accent { color: var(--red); }
+.story p:not(.big) { margin-top: 1.25rem; color: var(--ink-soft); font-size: 1.1rem; }
+.values { list-style: none; margin: clamp(2.5rem, 4vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 6vw, 6rem); }
+.values li { border-top: 1px solid var(--line); padding-top: 1.5rem; display: grid; grid-template-columns: 2.75rem 1fr; gap: .3rem 1rem; }
+.values .ph { grid-row: span 2; font-size: 1.9rem; color: var(--red); }
+.values h3 { font-size: 1.25rem; }
+.values p { color: var(--ink-soft); }
+.region-band { padding-inline: clamp(0rem, 2vw, 1.25rem); padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem); }
+.region-grid { max-width: 1400px; margin-inline: auto; background: var(--red); color: #fff; border-radius: var(--radius); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6rem); }
+.region-grid h2 { color: #fff; }
+.region-copy > p { color: rgb(255 255 255 / .92); margin-top: 1rem; max-width: 48ch; }
+.region-copy .chip-list li { background: rgb(255 255 255 / .14); color: #fff; }
+.region-copy h3 { color: #fff; font-size: 1.1rem; margin-top: 2rem; }
+.office { background: #fff; color: var(--ink); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); align-self: start; }
+.office h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.25rem; margin-bottom: 1rem; }
+.office h3 .ph { color: var(--red); font-size: 1.5rem; }
+.office address { font-style: normal; line-height: 1.6; }
+.office dl { margin: 1.25rem 0 0; }
+.office dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.office dt { color: var(--ink-soft); }
+.office dd { margin: 0; font-weight: 600; text-align: right; }
+.office .hero-actions { margin-top: 1.5rem; }
+@media (max-width: 960px) {
+  .people, .values, .region-grid { grid-template-columns: 1fr; }
+  .people li:nth-child(2) { margin-top: 0; }
+  .people .photo { aspect-ratio: 4 / 4.2; }
+  .region-band { padding-inline: 0; }
+  .region-grid { border-radius: 0; }
+}
+"""
+
+def ueber_uns():
+    people = "".join(f'<li class="r"><div class="photo">{img(f, n, 960, 1200, eager=None)}</div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></li>' for n, r, f, b in BIOS)
+    values = [("ph-hand-heart", "Persönlich statt Hotline", "Sie haben feste Ansprechpartner, die Ihre Familie kennen. Auch über die Bürozeiten hinaus."),
+              ("ph-house", "Vor Ort bei Ihnen", "Im Umkreis von etwa 50 km um Amberg kommen wir zum Beratungsgespräch zu Ihnen nach Hause."),
+              ("ph-chat-circle-text", "Ehrlich beraten", "Wir sagen Ihnen offen, welche Unterstützung sinnvoll ist, und Sie bekommen ein klares, schriftliches Angebot."),
+              ("ph-arrows-clockwise", "Verlässlich begleitet", "Wir begleiten jeden Wechsel der Betreuungskraft persönlich. Passt es menschlich nicht, tauschen wir zeitnah aus.")]
+    values_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in values)
+    places = [p.strip() for p in PLACES.replace(" und ", ", ").split(",")]
+    main = f"""
+<section class="about-hero hero">
+  <div class="wrap">
+    <h1 class="rise">Ein Familienbetrieb <span class="accent">aus Ammerthal</span></h1>
+    <p class="lead rise">Hinter Herzweg24 stehen Alexandra, Elena und Ralf Fanderl. Wir vermitteln Betreuung so, wie wir sie uns für unsere eigene Familie wünschen würden.</p>
+    <div class="hero-actions rise">{btn_call()}{btn_form()}</div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="people-head rise"><h2>Die Menschen hinter Herzweg24</h2><p class="lead">Wenn Sie bei uns anrufen, sprechen Sie mit einem von uns dreien. Kein Callcenter, keine Warteschleife.</p></div>
+    <!-- Kurzporträts sind Platzhalter, mit Herzweg24 abstimmen -->
+    <ul class="people" data-group>{people}</ul>
+  </div>
+</section>
+
+<section class="section everyday" id="geschichte">
+  <div class="wrap">
+    <div class="story rise">
+      <!-- Geschichte ist ein Platzhalter, mit Herzweg24 abstimmen -->
+      <p class="big">Wir wissen, wie es sich anfühlt, wenn Pflege <span class="accent">plötzlich Thema</span> wird.</p>
+      <p>Als in unserer eigenen Familie Pflege nötig wurde, standen wir vor denselben Fragen wie viele Familien heute: Wer hilft uns? Was ist erlaubt? Was kostet das, und wem können wir vertrauen?</p>
+      <p>Gute Antworten waren schwer zu finden. Genau deshalb haben wir Herzweg24 gegründet. Wir möchten, dass Familien in der Oberpfalz eine Anlaufstelle haben, bei der sie ehrlich beraten und persönlich begleitet werden.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="werte">
+  <div class="wrap">
+    <h2 class="rise">Darauf können Sie sich verlassen</h2>
+    <ul class="values" data-group>{values_html}</ul>
+  </div>
+</section>
+
+<section class="region-band" id="einsatzgebiet">
+  <div class="region-grid rise">
+    <div class="region-copy">
+      <h2>Zuhause in der Oberpfalz</h2>
+      <p>Wir kommen aus Ammerthal und kennen die Region. Für die Beratung vor Ort fahren wir im Umkreis von etwa 50 km um Amberg zu Ihnen, darüber hinaus vermitteln wir ebenfalls und beraten Sie am Telefon.</p>
+      <h3>Beratung vor Ort, zum Beispiel in</h3>
+      <ul class="chip-list">{"".join(f"<li>{p}</li>" for p in places)}</ul>
+      <h3>Alltagsbegleitung bieten wir an in</h3>
+      <ul class="chip-list">{"".join(f"<li>{r}</li>" for r in ALLTAG_REGIONEN)}</ul>
+    </div>
+    <div class="office">
+      <h3><i class="ph ph-map-pin" aria-hidden="true"></i>So erreichen Sie uns</h3>
+      <address>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2<br>92260 Ammerthal</address>
+      <dl>
+        <div><dt>Mo bis Do</dt><dd>9 bis 18 Uhr</dd></div>
+        <div><dt>Fr und Sa</dt><dd>9 bis 12 Uhr</dd></div>
+      </dl>
+      <div class="hero-actions">{btn_call()}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="kontakt"><div class="wrap">{contact_block(dark=True)}</div></section>
+"""
+    return finalize(main, U_CSS, "ueber", "Über uns: Familienbetrieb aus Ammerthal | Herzweg24",
+                    "Herzweg24 ist ein Familienbetrieb aus Ammerthal. Lernen Sie Alexandra, Elena und Ralf Fanderl kennen, Ihre festen Ansprechpartner für 24-Stunden-Betreuung in der Oberpfalz.")
+
 INDEX = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herzweg24 Startseite: Entwürfe</title><meta name="robots" content="noindex">
@@ -1478,6 +1603,7 @@ a.card:hover { border-color: var(--red); }
 <li><a class="card" href="startseite.html" style="border-color:var(--red)"><strong>Startseite (aktuelle Version)</strong><span>Zusammengeführt aus A, B und C, mit Kurzzeitpflege, Alltagsbegleitung und Infoband.</span></a></li>
 <li><a class="card" href="leistungen.html"><strong>Leistungen</strong><span>24-Stunden-Betreuung, Kurzzeitbetreuung zuhause und Alltagsbegleitung.</span></a></li>
 <li><a class="card" href="kosten.html"><strong>Kosten</strong><span>Preise, Zuschüsse, Rechenbeispiel und Fragen zur Abrechnung.</span></a></li>
+<li><a class="card" href="ueber-uns.html"><strong>Über uns</strong><span>Team, Geschichte, Werte und Einsatzgebiet.</span></a></li>
 <li><a class="card" href="entwurf-a.html"><strong>Entwurf A: Geteilter Hero</strong><span>Text links auf Creme, großes Foto rechts, ruhig und warm. Schrift Figtree.</span></a></li>
 <li><a class="card" href="entwurf-b.html"><strong>Entwurf B: Foto mit Karte</strong><span>Großes Foto mit weißer Textkarte, weiche Formen, Ablauf auf roter Fläche. Schrift Lexend.</span></a></li>
 <li><a class="card" href="entwurf-c.html"><strong>Entwurf C: Klar und kantig</strong><span>Große Überschrift, Fotomosaik, feine Linien, eckige Formen. Schrift Albert Sans.</span></a></li>
@@ -1491,5 +1617,6 @@ if __name__ == "__main__":
     (ROOT / "startseite.html").write_text(startseite(), encoding="utf-8")
     (ROOT / "leistungen.html").write_text(leistungen(), encoding="utf-8")
     (ROOT / "kosten.html").write_text(kosten(), encoding="utf-8")
+    (ROOT / "ueber-uns.html").write_text(ueber_uns(), encoding="utf-8")
     (ROOT / "index.html").write_text(INDEX, encoding="utf-8")
     print("ok")
