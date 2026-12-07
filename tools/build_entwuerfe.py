@@ -81,7 +81,7 @@ FAQ = [("Was bedeutet 24-Stunden-Pflege genau?", "Eine Betreuungskraft wohnt mit
        ("Wie oft wechselt die Betreuungskraft?", "Üblich ist ein Wechsel alle 2 bis 3 Monate. Wir begleiten jeden Wechsel persönlich."),
        ("Übernimmt die Betreuungskraft auch Pflege?", "Ja, die Grundpflege wie Waschen, Anziehen und Hilfe beim Toilettengang. Medizinische Behandlungspflege wie Spritzen oder Wundversorgung übernimmt ein ambulanter Pflegedienst."),
        ("Wo beraten Sie vor Ort?", "Im Umkreis von etwa 50 km um Amberg, zum Beispiel in Sulzbach-Rosenberg, Schwandorf, Neumarkt und Weiden. Außerhalb davon vermitteln wir ebenfalls und beraten Sie telefonisch.")]
-PEOPLE = [("Alexandra Fanderl", "über 8 Jahre in der Pflege", "team-alexandra"), ("Elena Fanderl", "Sozialpädagogin", "team-elena"), ("Ralf Fanderl", "Mitinhaber", "team-ralf")]
+PEOPLE = [("Alexandra Fanderl", "über 8 Jahre in der Pflege", "team-alexandra"), ("Elena Fanderl", "Sozialpädagogin", "team-elena"), ("Ralf Fanderl", "Organisation und Verwaltung", "team-ralf")]
 PLACES = "Amberg, Ammerthal, Sulzbach-Rosenberg, Hirschau, Schwandorf, Burglengenfeld, Nabburg, Neumarkt i. d. OPf., Weiden i. d. OPf., Auerbach i. d. OPf. und Hersbruck"
 
 def checks(items):
@@ -99,7 +99,7 @@ FOOTER = f"""</main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div>{BRAND}<p>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2, 92260 Ammerthal</p></div>
+      <div>{BRAND}<p>Betreuungsdienst Herzweg24 GbR<br>Familienbetrieb aus Ammerthal</p></div>
       <div><h3>Kontakt</h3><ul><li><a href="{TEL}" data-conversion="anruf">09628 7409897</a></li><li><a href="tel:+491705248684" data-conversion="anruf">0170 5248684</a></li><li><a href="mailto:info@herzweg24.de">info@herzweg24.de</a></li><li><a class="social" href="https://www.instagram.com/herzweg24" target="_blank" rel="noopener" aria-label="Herzweg24 auf Instagram (neuer Tab)"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li></ul></div>
       <div><h3>Seiten</h3><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#kosten">Kosten</a></li><li><a href="#betreuungskraefte">Betreuungskräfte</a></li><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
     </div>
@@ -329,7 +329,7 @@ def entwurf_a():
       <h2>Wir sind Herzweg24</h2>
       <p class="lead">Ein Familienbetrieb, entstanden aus eigener Erfahrung.</p>
       <p>Als in unserer Familie Pflege nötig wurde, haben wir erlebt, wie viele Fragen offen bleiben und wie schwer gute Hilfe zu finden ist. Deshalb haben wir Herzweg24 gegründet.</p>
-      <p>Alexandra bringt über acht Jahre Erfahrung aus der Pflege mit, Elena ist Sozialpädagogin. Gemeinsam mit Ralf sind wir Ihre festen Ansprechpartner, auch über die Bürozeiten hinaus.</p>
+      <p>Alexandra bringt über acht Jahre Erfahrung aus der Pflege mit, Elena ist Sozialpädagogin. Gemeinsam mit Ralf sind wir Ihre festen Ansprechpartner, auch außerhalb der Telefonzeiten.</p>
       <a class="more-link" href="ueber-uns.html">Mehr über uns<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
     </div>
     <figure class="team-photo rise"><div class="photo">{img("team-gruppe", "Alexandra, Ralf und Elena Fanderl vor dem Herzweg24-Logo", 1800, 1301)}</div><figcaption>Alexandra, Ralf und Elena Fanderl</figcaption></figure>
@@ -775,7 +775,7 @@ def entwurf_c():
 # ---------------------------------------------------------------- Startseite (finale Version)
 # Zusammengeführt nach Kundenwunsch (28.11.2026): Grundgerüst und Stil aus A,
 # Situationen aus B, Leistungen und Kurzzeitpflege aus C, plus Alltagsbegleitung und Infoband.
-INFO = "Platz für aktuelle Infos, zum Beispiel Urlaubszeiten oder freie Plätze in der Kurzzeitpflege."
+INFO = '<strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a>'
 KI_LABEL = '<span class="ki-label">KI-generiert</span>'
 ALLTAG_REGIONEN = ["Stadt Amberg", "Landkreis Amberg-Sulzbach", "Stadt Weiden", "Landkreis Neustadt a. d. Waldnaab", "Landkreis Schwandorf"]
 ALLTAGSBEGLEITUNG = ["Gesellschaft, Gespräche und Spaziergänge", "Begleitung zu Arztterminen und Einkäufen", "Entlastung für pflegende Angehörige"]
@@ -784,6 +784,9 @@ F_CSS = A_CSS + """
 .infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
 .infobar .wrap { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.6rem; padding-block: .45rem; text-align: center; }
 .infobar .ph { font-size: 1.15rem; flex-shrink: 0; }
+.infobar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.infobar a:hover { text-decoration-thickness: 2px; }
+.infobar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 2px; }
 .center-head { text-align: center; max-width: 44rem; margin-inline: auto; }
 .center-head .lead { margin: 1rem auto 0; }
 .sit-cards { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
@@ -947,7 +950,7 @@ def startseite():
       <h2>Wir sind Herzweg24</h2>
       <p class="lead">Ein Familienbetrieb, entstanden aus eigener Erfahrung.</p>
       <p>Als in unserer Familie Pflege nötig wurde, haben wir erlebt, wie viele Fragen offen bleiben und wie schwer gute Hilfe zu finden ist. Deshalb haben wir Herzweg24 gegründet.</p>
-      <p>Alexandra bringt über acht Jahre Erfahrung aus der Pflege mit, Elena ist Sozialpädagogin. Gemeinsam mit Ralf sind wir Ihre festen Ansprechpartner, auch über die Bürozeiten hinaus.</p>
+      <p>Alexandra bringt über acht Jahre Erfahrung aus der Pflege mit, Elena ist Sozialpädagogin. Gemeinsam mit Ralf sind wir Ihre festen Ansprechpartner, auch außerhalb der Telefonzeiten.</p>
     </div>
     <figure class="team-photo rise"><div class="photo">{img("team-gruppe", "Alexandra, Ralf und Elena Fanderl vor dem Herzweg24-Logo", 1800, 1301)}</div><figcaption>Alexandra, Ralf und Elena Fanderl</figcaption></figure>
   </div>
@@ -1436,7 +1439,7 @@ def kosten():
     nach_pg = PREIS_AB - beispiel_pg
     effektiv = nach_pg - steuer_monat
     kfaq = [("Gibt es einen Pauschalpreis?", "Nein. Jede Situation ist anders, deshalb rechnen wir nicht pauschal ab. Nach dem Beratungsgespräch bekommen Sie ein schriftliches Angebot, in dem alle Kosten stehen."),
-            ("Was kostet das Beratungsgespräch?", "Nichts. Das Gespräch mit uns ist kostenlos und unverbindlich. Sie entscheiden erst danach, ob und wie es weitergeht."),
+            ("Was kostet das Beratungsgespräch?", "Das Erstgespräch mit uns ist kostenlos und unverbindlich. Sie entscheiden erst danach, ob und wie es weitergeht."),
             ("Zahlt die Pflegekasse die 24-Stunden-Betreuung direkt?", "Nein, nicht direkt. Die Pflegekasse zahlt das Pflegegeld ab Pflegegrad 2 an Ihren Angehörigen aus. Dieses Geld können Sie für die Betreuung einsetzen."),
             ("Kommen noch weitere Kosten dazu?", "Sie stellen ein eigenes Zimmer, einen Internetzugang und die Mitbenutzung von Bad und Küche. Alle weiteren Posten sehen Sie vorab im Angebot."),
             ("Kann ich die Kosten von der Steuer absetzen?", "In vielen Fällen ja. Für Betreuung im Haushalt gibt es eine Steuerermäßigung von 20 Prozent der Kosten, höchstens 4.000 Euro im Jahr. Voraussetzung sind eine Rechnung und eine Überweisung. Was in Ihrem Fall gilt, klärt am besten Ihr Steuerberater."),
@@ -1523,7 +1526,7 @@ def kosten():
     <div class="two-col">
       <div class="info-card rise">
         <h3><i class="ph ph-handshake" aria-hidden="true"></i>Das bekommen Sie von uns</h3>
-        {checks(["Persönliche Beratung bei Ihnen zuhause", "Eine Betreuungskraft, die zu Ihrer Familie passt", "Legale Beschäftigung über Partneragenturen mit A1-Bescheinigung", "Persönliche Begleitung bei jedem Wechsel", "Zeitnaher Austausch, wenn es menschlich nicht passt", "Feste Ansprechpartner, auch über die Bürozeiten hinaus"])}
+        {checks(["Persönliche Beratung bei Ihnen zuhause", "Eine Betreuungskraft, die zu Ihrer Familie passt", "Legale Beschäftigung über Partneragenturen mit A1-Bescheinigung", "Persönliche Begleitung bei jedem Wechsel", "Zeitnaher Austausch, wenn es menschlich nicht passt", "Feste Ansprechpartner, auch außerhalb der Telefonzeiten"])}
       </div>
       <div class="info-card rise">
         <h3><i class="ph ph-house" aria-hidden="true"></i>Das stellen Sie bereit</h3>
@@ -1551,7 +1554,7 @@ def kosten():
 # Platzhalter: Kurzporträts und Geschichte mit Herzweg24 abstimmen.
 BIOS = [("Alexandra Fanderl", "Über 8 Jahre in der Pflege", "team-alexandra", "Alexandra kennt den Pflegealltag aus vielen Jahren Erfahrung. Sie weiß, worauf es zuhause wirklich ankommt, und schaut genau hin, welche Betreuungskraft zu Ihrer Familie passt."),
         ("Elena Fanderl", "Sozialpädagogin", "team-elena", "Elena nimmt sich Zeit für Ihre Fragen und hat dabei die ganze Familie im Blick, nicht nur die Pflege. Gerade am Anfang, wenn vieles neu ist, ist sie für Sie da."),
-        ("Ralf Fanderl", "Mitinhaber", "team-ralf", "Ralf ist Mitinhaber von Herzweg24 und gemeinsam mit Alexandra und Elena Ihr fester Ansprechpartner, vom ersten Anruf bis lange nach dem Start.")]
+        ("Ralf Fanderl", "Organisation und Verwaltung", "team-ralf", "Ralf kümmert sich um Organisation und Verwaltung. Er sorgt dafür, dass im Hintergrund alles rund läuft, damit Alexandra und Elena sich ganz auf Sie und Ihre Familie konzentrieren können.")]
 
 U_CSS = L_CSS + """
 .about-hero { background: var(--cream); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
@@ -1602,7 +1605,7 @@ U_CSS = L_CSS + """
 
 def ueber_uns():
     people = "".join(f'<li class="r"><div class="photo">{img(f, n, 960, 1200, eager=None)}</div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></li>' for n, r, f, b in BIOS)
-    values = [("ph-hand-heart", "Persönlich statt Hotline", "Sie haben feste Ansprechpartner, die Ihre Familie kennen. Auch über die Bürozeiten hinaus."),
+    values = [("ph-hand-heart", "Persönlich statt Hotline", "Sie haben feste Ansprechpartner, die Ihre Familie kennen. Auch außerhalb der Telefonzeiten."),
               ("ph-house", "Vor Ort bei Ihnen", "Im Umkreis von etwa 50 km um Amberg kommen wir zum Beratungsgespräch zu Ihnen nach Hause."),
               ("ph-chat-circle-text", "Ehrlich beraten", "Wir sagen Ihnen offen, welche Unterstützung sinnvoll ist, und Sie bekommen ein klares, schriftliches Angebot."),
               ("ph-arrows-clockwise", "Verlässlich begleitet", "Wir begleiten jeden Wechsel der Betreuungskraft persönlich. Passt es menschlich nicht, tauschen wir zeitnah aus.")]
@@ -1658,8 +1661,7 @@ def ueber_uns():
       <ul class="chip-list">{"".join(f"<li>{r}</li>" for r in ALLTAG_REGIONEN)}</ul>
     </div>
     <div class="office">
-      <h3><i class="ph ph-map-pin" aria-hidden="true"></i>So erreichen Sie uns</h3>
-      <address>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2<br>92260 Ammerthal</address>
+      <h3><i class="ph ph-clock" aria-hidden="true"></i>Erreichbarkeit</h3>
       <dl>
         <div><dt>Mo bis Do</dt><dd>9 bis 18 Uhr</dd></div>
         <div><dt>Fr und Sa</dt><dd>9 bis 12 Uhr</dd></div>
@@ -1733,7 +1735,7 @@ def betreuungskraefte():
     change = [("ph-calendar-check", "Anreise in 5 bis 10 Tagen", "So schnell kann eine Betreuungskraft nach dem Beratungsgespräch bei Ihnen sein. Gibt es einen festen Termin, etwa die Entlassung aus dem Krankenhaus, planen wir darauf hin."),
               ("ph-arrows-clockwise", "Wechsel alle 2 bis 3 Monate", "Danach fährt die Betreuungskraft nach Hause und eine Kollegin oder ein Kollege übernimmt. Wir planen jeden Wechsel so, dass Ihr Angehöriger nicht ohne Betreuung ist."),
               ("ph-hand-heart", "Wenn es menschlich nicht passt", "Das kommt vor und ist niemandes Schuld. Sagen Sie es uns, dann tauschen wir die Betreuungskraft zeitnah aus."),
-              ("ph-phone", "Wir bleiben erreichbar", "Bei Fragen oder Sorgen rufen Sie uns direkt an, auch über die Bürozeiten hinaus. Sie sprechen immer mit Alexandra, Elena oder Ralf.")]
+              ("ph-phone", "Wir bleiben erreichbar", "Bei Fragen oder Sorgen rufen Sie uns direkt an, auch außerhalb der Telefonzeiten. Sie sprechen immer mit Alexandra, Elena oder Ralf.")]
     change_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in change)
     bfaq = [("Bei wem ist die Betreuungskraft angestellt?", "Bei einer unserer festen Partneragenturen in ihrem Heimatland. Von dort wird sie mit A1-Bescheinigung zu Ihnen entsandt. Herzweg24 vermittelt, stimmt alles mit Ihnen ab und begleitet die ganze Betreuung."),
             ("Was ist eine A1-Bescheinigung?", "Ein Nachweis der Sozialversicherung im Heimatland. Er bestätigt, dass die Betreuungskraft dort renten-, kranken- und unfallversichert bleibt, während sie vorübergehend in Deutschland arbeitet."),
@@ -1813,7 +1815,6 @@ def betreuungskraefte():
                     "Wer sind die Betreuungskräfte von Herzweg24? Herkunft, rechtliche Absicherung mit A1-Bescheinigung, Freizeit, Wünsche und Wechsel. Persönlich begleitet aus Ammerthal.")
 
 # ---------------------------------------------------------------- Kontakt
-MAPS = "https://www.google.com/maps/search/?api=1&query=Kotzheimer+Stra%C3%9Fe+2%2C+92260+Ammerthal"
 FORM_CSS = r"""
 .form-sec { scroll-margin-top: 6rem; }
 .form-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -2006,8 +2007,8 @@ KT_JS = """<script>
   var open = end && m >= 540 && m < end * 60;
   el.dataset.open = open;
   el.querySelector('span').innerHTML = open
-    ? '<strong>Wir sind gerade im Büro.</strong> Rufen Sie einfach an, heute bis ' + end + ' Uhr.'
-    : '<strong>Gerade außerhalb der Bürozeiten.</strong> Schreiben Sie uns per WhatsApp oder fordern Sie einen Rückruf an, wir melden uns.';
+    ? '<strong>Wir sind gerade erreichbar.</strong> Rufen Sie einfach an, heute bis ' + end + ' Uhr.'
+    : '<strong>Gerade außerhalb unserer Telefonzeiten.</strong> Schreiben Sie uns per WhatsApp oder fordern Sie einen Rückruf an, wir melden uns.';
 })();
 </script>
 </body>"""
@@ -2015,7 +2016,7 @@ KT_JS = """<script>
 def kontakt():
     channels = f"""<div class="channels rise">
   <p class="status" id="status" role="status"><i class="ph ph-clock" aria-hidden="true"></i><span>Mo bis Do 9 bis 18 Uhr, Fr und Sa 9 bis 12 Uhr</span></p>
-  <a class="channel main" href="{TEL}" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i><small>Telefon im Büro</small><strong>09628 7409897</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
+  <a class="channel main" href="{TEL}" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i><small>Telefon</small><strong>09628 7409897</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
   <a class="channel" href="{WA}" target="_blank" rel="noopener" data-conversion="whatsapp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><small>WhatsApp oder Mobil</small><strong>0170 5248684</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
   <a class="channel" href="mailto:info@herzweg24.de"><i class="ph ph-envelope-simple" aria-hidden="true"></i><small>E-Mail</small><strong>info@herzweg24.de</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
   <a class="channel" href="{FORM}" data-conversion="formular"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><small>Wir rufen Sie zurück</small><strong>Kontaktformular</strong><i class="ph ph-arrow-right go" aria-hidden="true"></i></a>
@@ -2028,8 +2029,8 @@ def kontakt():
     prep_html = "".join(f'<li class="r"><i class="ph {ic}" aria-hidden="true"></i><strong>{t}</strong><span>{d}</span></li>' for ic, t, d in prep)
     kfaq = [("Kostet die Beratung etwas?", "Nein. Das erste Gespräch ist kostenlos und unverbindlich, am Telefon oder bei Ihnen zuhause."),
             ("Wie schnell kann eine Betreuungskraft da sein?", "In der Regel 5 bis 10 Tage nach dem Beratungsgespräch. Wenn es eilt, sagen Sie es uns gleich beim ersten Anruf."),
-            ("Was, wenn ich außerhalb der Bürozeiten anrufe?", "Schreiben Sie uns per WhatsApp oder fordern Sie einen Rückruf an. Wir melden uns, sobald wir wieder im Büro sind."),
-            ("Kommen Sie auch zu uns nach Hause?", "Ja. Im Umkreis von etwa 50 km um Amberg beraten wir Sie gern vor Ort. Weiter entfernt beraten wir am Telefon und vermitteln ebenfalls.")]
+            ("Was, wenn ich außerhalb der Telefonzeiten anrufe?", "Schreiben Sie uns per WhatsApp oder nutzen Sie das Kontaktformular. Wir melden uns, sobald wir wieder erreichbar sind."),
+            ("Wo findet die Beratung statt?", "Bei Ihnen zuhause, im Umkreis von etwa 50 km um Amberg. Weiter entfernt beraten wir Sie am Telefon und vermitteln ebenfalls.")]
     kfaq_html = '<div class="faq-list">' + "".join(f'<details><summary>{q}<i class="ph ph-caret-down" aria-hidden="true"></i></summary><p class="answer">{a}</p></details>' for q, a in kfaq) + "</div>"
     main = f"""
 <section class="hero page-split kontakt-hero">
@@ -2147,18 +2148,17 @@ def kontakt():
 <section class="region-band visit-band" id="anfahrt">
   <div class="region-grid rise">
     <div class="region-copy visit-copy">
-      <h2>Unser Büro in Ammerthal</h2>
-      <p>Hier sitzen wir, planen die Einsätze und sind für Sie am Telefon. Für ein persönliches Gespräch kommen wir auch gern zu Ihnen nach Hause, im Umkreis von etwa 50 km um Amberg.</p>
+      <h2>Wir kommen zu Ihnen nach Hause</h2>
+      <p>Persönliche Termine finden bei Ihnen zuhause statt, im Umkreis von etwa 50 km um Amberg. So lernen wir Ihre Familie und die Wohnsituation gleich richtig kennen. Weiter entfernt beraten wir Sie am Telefon und vermitteln ebenfalls.</p>
       <ul class="chip-list">{"".join(f"<li>{p.strip()}</li>" for p in PLACES.replace(" und ", ", ").split(","))}</ul>
     </div>
     <div class="office">
-      <h3><i class="ph ph-map-pin" aria-hidden="true"></i>Adresse und Bürozeiten</h3>
-      <address>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2<br>92260 Ammerthal</address>
+      <h3><i class="ph ph-clock" aria-hidden="true"></i>Erreichbarkeit</h3>
       <dl>
         <div><dt>Mo bis Do</dt><dd>9 bis 18 Uhr</dd></div>
         <div><dt>Fr und Sa</dt><dd>9 bis 12 Uhr</dd></div>
       </dl>
-      <div class="btn-row"><a class="btn btn-primary" href="{MAPS}" target="_blank" rel="noopener"><i class="ph ph-car-profile" aria-hidden="true"></i>Route planen</a></div>
+      <div class="btn-row">{btn_call()}</div>
     </div>
   </div>
 </section>
@@ -2171,7 +2171,7 @@ def kontakt():
 </section>
 """
     html = finalize(main, KT_CSS, "kontakt", "Kontakt: Beratung anfragen | Herzweg24 Ammerthal",
-                    "Herzweg24 erreichen: Telefon 09628 7409897, WhatsApp, E-Mail oder Rückruf. Büro in Ammerthal, Mo bis Do 9 bis 18 Uhr, Fr und Sa 9 bis 12 Uhr.")
+                    "Herzweg24 erreichen: Telefon 09628 7409897, WhatsApp, E-Mail oder Rückruf. Erreichbar Mo bis Do 9 bis 18 Uhr, Fr und Sa 9 bis 12 Uhr.")
     return html.replace("</body>", KT_JS, 1).replace("</body>", FORM_JS, 1)
 
 INDEX = """<!doctype html>
@@ -2198,7 +2198,7 @@ a.card:hover { border-color: var(--red); }
 <li><a class="card" href="kosten.html"><strong>Kosten</strong><span>Preise, Zuschüsse, Rechenbeispiel und Fragen zur Abrechnung.</span></a></li>
 <li><a class="card" href="ueber-uns.html"><strong>Über uns</strong><span>Team, Geschichte, Werte und Einsatzgebiet.</span></a></li>
 <li><a class="card" href="betreuungskraefte.html"><strong>Betreuungskräfte</strong><span>Wer zu Ihnen kommt, rechtliche Absicherung, Freizeit, Wünsche und Wechsel.</span></a></li>
-<li><a class="card" href="kontakt.html"><strong>Kontakt</strong><span>Alle Wege zu uns, Bürozeiten, Anfahrt und was beim ersten Gespräch hilft.</span></a></li>
+<li><a class="card" href="kontakt.html"><strong>Kontakt</strong><span>Alle Wege zu uns, Erreichbarkeit, Kontaktformular und was beim ersten Gespräch hilft.</span></a></li>
 <li><a class="card" href="entwurf-a.html"><strong>Entwurf A: Geteilter Hero</strong><span>Text links auf Creme, großes Foto rechts, ruhig und warm. Schrift Figtree.</span></a></li>
 <li><a class="card" href="entwurf-b.html"><strong>Entwurf B: Foto mit Karte</strong><span>Großes Foto mit weißer Textkarte, weiche Formen, Ablauf auf roter Fläche. Schrift Lexend.</span></a></li>
 <li><a class="card" href="entwurf-c.html"><strong>Entwurf C: Klar und kantig</strong><span>Große Überschrift, Fotomosaik, feine Linien, eckige Formen. Schrift Albert Sans.</span></a></li>

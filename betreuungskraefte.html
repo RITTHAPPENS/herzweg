@@ -117,6 +117,9 @@
 .infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
 .infobar .wrap { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.6rem; padding-block: .45rem; text-align: center; }
 .infobar .ph { font-size: 1.15rem; flex-shrink: 0; }
+.infobar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.infobar a:hover { text-decoration-thickness: 2px; }
+.infobar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 2px; }
 .center-head { text-align: center; max-width: 44rem; margin-inline: auto; }
 .center-head .lead { margin: 1rem auto 0; }
 .sit-cards { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
@@ -423,7 +426,7 @@
 </head>
 <body class="v-a v-final">
 <a class="sr-only" href="#inhalt">Zum Inhalt springen</a>
-<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>Platz für aktuelle Infos, zum Beispiel Urlaubszeiten oder freie Plätze in der Kurzzeitpflege.</span></div></div>
+<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></div></div>
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="startseite.html" aria-label="Betreuungsdienst Herzweg24, zur Startseite">
@@ -498,7 +501,7 @@
       <p class="lead">Eine Betreuung läuft oft über Monate oder Jahre. Damit das gut klappt, begleiten wir jeden Schritt persönlich.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="tel:+4996287409897" data-conversion="anruf"><i class="ph ph-phone" aria-hidden="true"></i>Jetzt anrufen</a></div>
     </div>
-    <ul class="change-list" data-group><li class="r"><i class="ph ph-calendar-check" aria-hidden="true"></i><h3>Anreise in 5 bis 10 Tagen</h3><p>So schnell kann eine Betreuungskraft nach dem Beratungsgespräch bei Ihnen sein. Gibt es einen festen Termin, etwa die Entlassung aus dem Krankenhaus, planen wir darauf hin.</p></li><li class="r"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i><h3>Wechsel alle 2 bis 3 Monate</h3><p>Danach fährt die Betreuungskraft nach Hause und eine Kollegin oder ein Kollege übernimmt. Wir planen jeden Wechsel so, dass Ihr Angehöriger nicht ohne Betreuung ist.</p></li><li class="r"><i class="ph ph-hand-heart" aria-hidden="true"></i><h3>Wenn es menschlich nicht passt</h3><p>Das kommt vor und ist niemandes Schuld. Sagen Sie es uns, dann tauschen wir die Betreuungskraft zeitnah aus.</p></li><li class="r"><i class="ph ph-phone" aria-hidden="true"></i><h3>Wir bleiben erreichbar</h3><p>Bei Fragen oder Sorgen rufen Sie uns direkt an, auch über die Bürozeiten hinaus. Sie sprechen immer mit Alexandra, Elena oder Ralf.</p></li></ul>
+    <ul class="change-list" data-group><li class="r"><i class="ph ph-calendar-check" aria-hidden="true"></i><h3>Anreise in 5 bis 10 Tagen</h3><p>So schnell kann eine Betreuungskraft nach dem Beratungsgespräch bei Ihnen sein. Gibt es einen festen Termin, etwa die Entlassung aus dem Krankenhaus, planen wir darauf hin.</p></li><li class="r"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i><h3>Wechsel alle 2 bis 3 Monate</h3><p>Danach fährt die Betreuungskraft nach Hause und eine Kollegin oder ein Kollege übernimmt. Wir planen jeden Wechsel so, dass Ihr Angehöriger nicht ohne Betreuung ist.</p></li><li class="r"><i class="ph ph-hand-heart" aria-hidden="true"></i><h3>Wenn es menschlich nicht passt</h3><p>Das kommt vor und ist niemandes Schuld. Sagen Sie es uns, dann tauschen wir die Betreuungskraft zeitnah aus.</p></li><li class="r"><i class="ph ph-phone" aria-hidden="true"></i><h3>Wir bleiben erreichbar</h3><p>Bei Fragen oder Sorgen rufen Sie uns direkt an, auch außerhalb der Telefonzeiten. Sie sprechen immer mit Alexandra, Elena oder Ralf.</p></li></ul>
   </div>
 </section>
 
@@ -528,7 +531,7 @@
     <div class="footer-grid">
       <div><a class="brand" href="startseite.html" aria-label="Betreuungsdienst Herzweg24, zur Startseite">
   <img src="assets/img/logo-herzweg24-360.png" width="180" height="180" alt="Betreuungsdienst Herzweg24">
-</a><p>Betreuungsdienst Herzweg24 GbR<br>Kotzheimer Straße 2, 92260 Ammerthal</p></div>
+</a><p>Betreuungsdienst Herzweg24 GbR<br>Familienbetrieb aus Ammerthal</p></div>
       <div><h3>Kontakt</h3><ul><li><a href="tel:+4996287409897" data-conversion="anruf">09628 7409897</a></li><li><a href="tel:+491705248684" data-conversion="anruf">0170 5248684</a></li><li><a href="mailto:info@herzweg24.de">info@herzweg24.de</a></li><li><a class="social" href="https://www.instagram.com/herzweg24" target="_blank" rel="noopener" aria-label="Herzweg24 auf Instagram (neuer Tab)"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li></ul></div>
       <div><h3>Seiten</h3><ul><li><a href="leistungen.html">Leistungen</a></li><li><a href="leistungen.html#24-stunden-betreuung">24-Stunden-Betreuung</a></li><li><a href="leistungen.html#kurzzeitbetreuung">Kurzzeitbetreuung</a></li><li><a href="leistungen.html#alltagsbegleitung">Alltagsbegleitung</a></li><li><a href="kosten.html">Kosten</a></li><li><a href="betreuungskraefte.html">Betreuungskräfte</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
     </div>
