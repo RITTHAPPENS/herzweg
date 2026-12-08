@@ -114,9 +114,26 @@
   .qa-grid .photo { aspect-ratio: 4 / 3; }
 }
 
-.infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
-.infobar .wrap { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.6rem; padding-block: .45rem; text-align: center; }
+.infobar { position: relative; display: flex; align-items: center; background: var(--red-dark); color: #fff; font-size: .98rem; min-height: 2.6rem; overflow: hidden; }
 .infobar .ph { font-size: 1.15rem; flex-shrink: 0; }
+/* Laufband: zwei identische Gruppen, die Spur wandert um genau eine Gruppenbreite */
+.ticker { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+.ticker-group { display: flex; flex: none; }
+.ticker-item { display: inline-flex; align-items: center; gap: .55rem; padding: .45rem 0; margin-right: 6rem; white-space: nowrap; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.infobar:hover .ticker-track, .infobar:focus-within .ticker-track, .infobar.paused .ticker-track { animation-play-state: paused; }
+.ticker-toggle { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-right: .25rem; background: none; border: 0; color: #fff; cursor: pointer; border-radius: 999px; opacity: .85; transition: opacity 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.ticker-toggle .ph { font-size: 1rem; }
+.ticker-toggle:hover { opacity: 1; background: rgb(255 255 255 / .12); }
+.ticker-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -4px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker { -webkit-mask-image: none; mask-image: none; }
+  .ticker-track { animation: none; width: auto; justify-content: center; }
+  .ticker-group[aria-hidden], .ticker-item + .ticker-item, .ticker-toggle { display: none; }
+  .ticker-group { flex: 1; justify-content: center; }
+  .ticker-item { margin: 0; white-space: normal; text-align: center; padding-inline: 1rem; }
+}
 .infobar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 .infobar a:hover { text-decoration-thickness: 2px; }
 .infobar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 2px; }
@@ -396,7 +413,7 @@
 </head>
 <body class="v-a v-final">
 <a class="sr-only" href="#inhalt">Zum Inhalt springen</a>
-<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></div></div>
+<div class="infobar" role="region" aria-label="Aktuelle Information"><div class="ticker"><div class="ticker-track"><div class="ticker-group"><span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></span><span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></span><span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></span></div><div class="ticker-group" aria-hidden="true"><span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a tabindex="-1" href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></span><span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a tabindex="-1" href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></span><span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span><strong>Neu bei Herzweg24:</strong> Kurzzeitbetreuung zuhause, zum Beispiel nach einem Krankenhausaufenthalt. <a tabindex="-1" href="leistungen.html#kurzzeitbetreuung">Mehr erfahren</a></span></span></div></div></div><button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Laufband anhalten"><i class="ph ph-pause" aria-hidden="true"></i></button></div>
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="startseite.html" aria-label="Betreuungsdienst Herzweg24, zur Startseite">
@@ -568,6 +585,14 @@
 })();
 </script>
 <script>
+(function () {
+  var bar = document.querySelector('.infobar'), tb = bar && bar.querySelector('.ticker-toggle');
+  if (tb) tb.addEventListener('click', function () {
+    var p = bar.classList.toggle('paused');
+    tb.setAttribute('aria-pressed', p); tb.setAttribute('aria-label', p ? 'Laufband fortsetzen' : 'Laufband anhalten');
+    tb.querySelector('.ph').className = 'ph ' + (p ? 'ph-play' : 'ph-pause');
+  });
+})();
 (function () {
   // gclid und UTM-Parameter beim Einstieg merken, damit das Kontaktformular sie mitsenden kann
   try { var q = new URLSearchParams(location.search), a = JSON.parse(sessionStorage.getItem('hw_attr') || '{}'), c = false;

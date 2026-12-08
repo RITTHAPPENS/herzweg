@@ -781,9 +781,26 @@ ALLTAG_REGIONEN = ["Stadt Amberg", "Landkreis Amberg-Sulzbach", "Stadt Weiden", 
 ALLTAGSBEGLEITUNG = ["Gesellschaft, Gespräche und Spaziergänge", "Begleitung zu Arztterminen und Einkäufen", "Entlastung für pflegende Angehörige"]
 
 F_CSS = A_CSS + """
-.infobar { background: var(--red-dark); color: #fff; font-size: .98rem; }
-.infobar .wrap { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.6rem; padding-block: .45rem; text-align: center; }
+.infobar { position: relative; display: flex; align-items: center; background: var(--red-dark); color: #fff; font-size: .98rem; min-height: 2.6rem; overflow: hidden; }
 .infobar .ph { font-size: 1.15rem; flex-shrink: 0; }
+/* Laufband: zwei identische Gruppen, die Spur wandert um genau eine Gruppenbreite */
+.ticker { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+.ticker-group { display: flex; flex: none; }
+.ticker-item { display: inline-flex; align-items: center; gap: .55rem; padding: .45rem 0; margin-right: 6rem; white-space: nowrap; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.infobar:hover .ticker-track, .infobar:focus-within .ticker-track, .infobar.paused .ticker-track { animation-play-state: paused; }
+.ticker-toggle { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-right: .25rem; background: none; border: 0; color: #fff; cursor: pointer; border-radius: 999px; opacity: .85; transition: opacity 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.ticker-toggle .ph { font-size: 1rem; }
+.ticker-toggle:hover { opacity: 1; background: rgb(255 255 255 / .12); }
+.ticker-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -4px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker { -webkit-mask-image: none; mask-image: none; }
+  .ticker-track { animation: none; width: auto; justify-content: center; }
+  .ticker-group[aria-hidden], .ticker-item + .ticker-item, .ticker-toggle { display: none; }
+  .ticker-group { flex: 1; justify-content: center; }
+  .ticker-item { margin: 0; white-space: normal; text-align: center; padding-inline: 1rem; }
+}
 .infobar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 .infobar a:hover { text-decoration-thickness: 2px; }
 .infobar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 2px; }
@@ -1043,6 +1060,14 @@ NAV_CSS = """
 
 NAV_JS = """<script>
 (function () {
+  var bar = document.querySelector('.infobar'), tb = bar && bar.querySelector('.ticker-toggle');
+  if (tb) tb.addEventListener('click', function () {
+    var p = bar.classList.toggle('paused');
+    tb.setAttribute('aria-pressed', p); tb.setAttribute('aria-label', p ? 'Laufband fortsetzen' : 'Laufband anhalten');
+    tb.querySelector('.ph').className = 'ph ' + (p ? 'ph-play' : 'ph-pause');
+  });
+})();
+(function () {
   // gclid und UTM-Parameter beim Einstieg merken, damit das Kontaktformular sie mitsenden kann
   try { var q = new URLSearchParams(location.search), a = JSON.parse(sessionStorage.getItem('hw_attr') || '{}'), c = false;
     ['gclid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) { a[k] = q.get(k); c = true; } });
@@ -1081,7 +1106,11 @@ FOOT_LINKS = [("Leistungen", "leistungen.html"), ("24-Stunden-Betreuung", "leist
               ("Kosten", "kosten.html"), ("Betreuungskräfte", "betreuungskraefte.html"), ("Über uns", "ueber-uns.html"), ("Kontakt", "kontakt.html")]
 
 def finalize(main, css, active, title, desc):
-    info = f'<div class="infobar" role="note"><div class="wrap"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></div></div>\n'
+    item = f'<span class="ticker-item"><i class="ph ph-info" aria-hidden="true"></i><span>{INFO}</span></span>'
+    item_hidden = item.replace('<a ', '<a tabindex="-1" ')
+    info = (f'<div class="infobar" role="region" aria-label="Aktuelle Information"><div class="ticker">'
+            f'<div class="ticker-track"><div class="ticker-group">{item * 3}</div><div class="ticker-group" aria-hidden="true">{item_hidden * 3}</div></div></div>'
+            f'<button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Laufband anhalten"><i class="ph ph-pause" aria-hidden="true"></i></button></div>\n')
     html = HEAD.format(css=css + NAV_CSS, body="v-a v-final") + info + HEADER + main + FOOTER
     links = nav_html(active)
     html = re.sub(r'(<nav class="main-nav" id="nav" aria-label="Hauptnavigation">\s*)(.*?)(\s*<div class="nav-extra">)', lambda m: m.group(1) + links + m.group(3), html, count=1, flags=re.S)
